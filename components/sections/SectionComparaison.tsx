@@ -1,0 +1,219 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { Check, X } from "lucide-react";
+import RevealText from "@/components/ui/RevealText";
+import MagneticButton from "@/components/ui/MagneticButton";
+
+interface Critere {
+  label: string;
+  axiome: string;
+  agence: string;
+}
+
+const CRITERES: Critere[] = [
+  {
+    label: "Délai de livraison",
+    axiome: "7 jours",
+    agence: "4 à 8 semaines",
+  },
+  {
+    label: "Tarif moyen",
+    axiome: "300€ à 1000€",
+    agence: "2000€ à 10 000€",
+  },
+  {
+    label: "Interlocuteur",
+    axiome: "Jason, directement",
+    agence: "Chef de projet, développeur, commercial",
+  },
+  {
+    label: "Code livré",
+    axiome: "100% propriétaire",
+    agence: "Souvent sous CMS fermé",
+  },
+  {
+    label: "Réactivité",
+    axiome: "Réponse sous 24h",
+    agence: "Selon disponibilité",
+  },
+  {
+    label: "Contrat",
+    axiome: "Sans engagement",
+    agence: "Contrat longue durée",
+  },
+];
+
+interface LigneProps {
+  critere: Critere;
+  index: number;
+  isLast: boolean;
+}
+
+function LigneCritere({ critere, index, isLast }: LigneProps) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
+      animate={inView ? (reduced ? { opacity: 1 } : { opacity: 1, x: 0 }) : {}}
+      transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.08 }}
+      className="grid grid-cols-3"
+    >
+      <div
+        className="flex items-center px-6 py-4 font-sans text-sm text-muted"
+        style={{ borderBottom: isLast ? "none" : "1px solid #1F1F1F" }}
+      >
+        {critere.label}
+      </div>
+
+      <div
+        className="flex items-center gap-2 px-6 py-4"
+        style={{
+          backgroundColor: "rgba(79,127,255,0.05)",
+          borderLeft: "1px solid rgba(79,127,255,0.30)",
+          borderRight: "1px solid rgba(79,127,255,0.30)",
+          borderBottom: isLast ? "none" : "1px solid #1F1F1F",
+        }}
+      >
+        <Check size={14} className="shrink-0 text-accent" aria-hidden="true" />
+        <span className="font-sans text-sm font-medium text-primary">
+          {critere.axiome}
+        </span>
+      </div>
+
+      <div
+        className="flex items-center gap-2 px-6 py-4"
+        style={{ borderBottom: isLast ? "none" : "1px solid #1F1F1F" }}
+      >
+        <X
+          size={14}
+          className="shrink-0"
+          style={{ color: "rgba(136,136,136,0.50)" }}
+          aria-hidden="true"
+        />
+        <span className="font-sans text-sm text-muted">{critere.agence}</span>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function SectionComparaison() {
+  const reduced = useReducedMotion();
+  const headerRef = useRef<HTMLDivElement>(null);
+  const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
+
+  return (
+    <section
+      id="comparaison"
+      className="relative overflow-hidden bg-base py-24"
+    >
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2"
+        style={{
+          backgroundColor: "rgba(79,127,255,0.06)",
+          filter: "blur(140px)",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl px-6">
+        <motion.div
+          ref={headerRef}
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
+          animate={
+            headerInView
+              ? reduced
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0 }
+              : {}
+          }
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-16 flex flex-col items-center gap-4 text-center"
+        >
+          <span className="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">
+            Pourquoi Axiome
+          </span>
+          <RevealText>
+            <h2 className="font-display text-3xl font-bold text-primary">
+              Ce qui nous différencie
+            </h2>
+          </RevealText>
+          <p className="max-w-xl font-sans text-muted">
+            Une comparaison honnête.
+          </p>
+        </motion.div>
+
+        <div className="overflow-hidden rounded-xl border border-border">
+          <div className="grid grid-cols-3 border-b border-border">
+            <div className="px-6 py-4 font-sans text-xs text-muted" />
+
+            <div
+              className="flex flex-col items-center justify-center px-6 py-5"
+              style={{
+                backgroundColor: "rgba(79,127,255,0.05)",
+                borderLeft: "1px solid rgba(79,127,255,0.30)",
+                borderRight: "1px solid rgba(79,127,255,0.30)",
+              }}
+            >
+              <span
+                className="font-display text-base font-bold"
+                style={{
+                  background: "linear-gradient(to right, #4F7FFF, #7B61FF)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Axiome.
+              </span>
+            </div>
+
+            <div className="flex items-center justify-center px-6 py-5">
+              <span className="font-sans text-sm text-muted">
+                Agence classique
+              </span>
+            </div>
+          </div>
+
+          {CRITERES.map((critere, i) => (
+            <LigneCritere
+              key={critere.label}
+              critere={critere}
+              index={i}
+              isLast={i === CRITERES.length - 1}
+            />
+          ))}
+
+          <div className="grid grid-cols-3">
+            <div />
+
+            <div
+              style={{
+                backgroundColor: "rgba(79,127,255,0.05)",
+                borderLeft: "1px solid rgba(79,127,255,0.30)",
+                borderRight: "1px solid rgba(79,127,255,0.30)",
+              }}
+            >
+              <MagneticButton>
+                <a
+                  href="#contact"
+                  className="flex w-full items-center justify-center rounded-b-xl bg-accent py-4 font-sans text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-hover"
+                  suppressHydrationWarning
+                >
+                  Démarrer mon projet
+                </a>
+              </MagneticButton>
+            </div>
+
+            <div className="rounded-b-xl bg-surface" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

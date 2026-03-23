@@ -1,0 +1,223 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
+import RevealText from "@/components/ui/RevealText";
+
+interface Projet {
+  title: string;
+  categorie: string;
+  description: string;
+  tags: string[];
+  accent: string;
+  initiale: string;
+  gradientFrom: string;
+  gradientTo: string;
+}
+
+const PROJETS: Projet[] = [
+  {
+    title: "Électricité Moreau",
+    categorie: "Artisan / Pack Flash",
+    description:
+      "Site one-page pour un électricien indépendant en région parisienne. Formulaire de contact, lien WhatsApp, chargement sous 1 seconde.",
+    tags: ["Chargement rapide", "Compatible mobile", "Formulaire de contact"],
+    accent: "#4F7FFF",
+    initiale: "M",
+    gradientFrom: "#0f1729",
+    gradientTo: "#1a2a4a",
+  },
+  {
+    title: "Le Comptoir de Nina",
+    categorie: "Restaurant / Pack Vitrine",
+    description:
+      "Refonte complète pour une table bistronomique à Lyon. Menu dynamique, réservation en ligne, SEO local optimisé.",
+    tags: ["SEO local", "Menu en ligne", "Réservation intégrée"],
+    accent: "#7B61FF",
+    initiale: "N",
+    gradientFrom: "#1a0f29",
+    gradientTo: "#2d1a4a",
+  },
+  {
+    title: "Coaching par Léa",
+    categorie: "Coach / Pack IA Tech",
+    description:
+      "Site vitrine avec chatbot IA intégré pour qualifier les prospects automatiquement avant le premier appel.",
+    tags: ["Chatbot IA", "Qualification automatique", "Design premium"],
+    accent: "#4F7FFF",
+    initiale: "L",
+    gradientFrom: "#0f1a29",
+    gradientTo: "#1a2d4a",
+  },
+];
+
+interface MockUIProps {
+  accent: string;
+}
+
+function MockUI({ accent }: MockUIProps) {
+  return (
+    <div className="absolute inset-0 flex flex-col gap-2 p-3">
+      <div className="h-5 w-full rounded" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} />
+      <div className="flex gap-2 pt-1">
+        <div className="h-14 flex-1 rounded" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} />
+        <div className="h-14 w-1/3 rounded" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
+      </div>
+      <div className="h-8 w-2/3 rounded" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} />
+      <div
+        className="h-6 w-1/3 rounded"
+        style={{ backgroundColor: accent + "4D" }}
+      />
+    </div>
+  );
+}
+
+interface ProjetCardProps {
+  projet: Projet;
+  index: number;
+}
+
+function ProjetCard({ projet, index }: ProjetCardProps) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
+      animate={inView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
+      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.15 }}
+      className="group flex flex-col rounded-xl"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        border: `1px solid ${hovered ? projet.accent + "80" : "#1F1F1F"}`,
+        transform: hovered && !reduced ? "translateY(-6px)" : "translateY(0)",
+        boxShadow: hovered ? "0 20px 40px rgba(0,0,0,0.3)" : "none",
+        transition: "border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease",
+      }}
+    >
+      <div
+        className="relative flex h-48 items-center justify-center overflow-hidden rounded-t-xl"
+        style={{
+          background: `linear-gradient(135deg, ${projet.gradientFrom}, ${projet.gradientTo})`,
+        }}
+      >
+        <MockUI accent={projet.accent} />
+
+        {hovered && (
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: `radial-gradient(ellipse at center, ${projet.accent}26 0%, transparent 70%)`,
+              transition: "opacity 0.25s ease",
+            }}
+          />
+        )}
+
+        <span
+          className="relative z-10 font-display font-bold select-none"
+          style={{
+            fontSize: "2.5rem",
+            color: projet.accent + "26",
+          }}
+        >
+          {projet.initiale}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col rounded-b-xl bg-surface p-6">
+        <p
+          className="mb-2 font-mono text-xs tracking-widest"
+          style={{ color: projet.accent }}
+        >
+          {projet.categorie}
+        </p>
+        <p className="mb-3 font-display text-lg font-semibold text-primary">
+          {projet.title}
+        </p>
+        <p className="mb-4 font-sans text-sm leading-relaxed text-muted">
+          {projet.description}
+        </p>
+        <div className="mb-4 flex flex-wrap gap-2">
+          {projet.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded bg-border px-2 py-1 font-mono text-xs text-muted"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <a
+          href="#"
+          className="mt-auto flex items-center justify-end gap-1 font-mono text-xs text-muted transition-colors duration-200 hover:text-accent"
+        >
+          Voir le projet
+          <ExternalLink size={14} />
+        </a>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function SectionPortfolio() {
+  const reduced = useReducedMotion();
+  const headerRef = useRef<HTMLDivElement>(null);
+  const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
+
+  return (
+    <section id="portfolio" className="relative overflow-hidden bg-base px-6 py-24">
+      <div
+        className="pointer-events-none absolute left-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
+        style={{
+          backgroundColor: "rgba(79, 127, 255, 0.05)",
+          filter: "blur(120px)",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute right-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
+        style={{
+          backgroundColor: "rgba(123, 97, 255, 0.05)",
+          filter: "blur(120px)",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <motion.div
+          ref={headerRef}
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
+          animate={
+            headerInView
+              ? reduced
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0 }
+              : {}
+          }
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-16 flex flex-col items-center gap-4 text-center"
+        >
+          <RevealText>
+            <h2 className="font-display text-3xl font-bold text-primary">
+              Quelques réalisations
+            </h2>
+          </RevealText>
+          <p className="max-w-xl font-sans text-muted">
+            Trois secteurs, trois univers visuels, une même exigence technique.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {PROJETS.map((projet, i) => (
+            <ProjetCard key={projet.title} projet={projet} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
