@@ -22,9 +22,15 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div>
-            <p className="font-display text-xl font-bold text-primary">
-              Axiome<span className="text-accent">.</span>
-            </p>
+            <div className="flex items-center gap-2">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="32" height="32" rx="6" fill="#4F7FFF"/>
+                <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontFamily="Georgia, serif" fontSize="18" fontWeight="700" fill="white">A.</text>
+              </svg>
+              <p className="font-display text-xl font-bold text-primary">
+                Axiome<span className="text-accent">.</span>
+              </p>
+            </div>
             <p className="mt-2 font-sans text-sm text-muted">
               Studio web nouvelle génération pour TPE et indépendants.
             </p>

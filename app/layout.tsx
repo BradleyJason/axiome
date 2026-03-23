@@ -11,6 +11,11 @@ export const metadata: Metadata = {
   title: "Axiome Web Studio",
   description:
     "Studio de création web premium pour TPE et indépendants. Sites modernes, livrés en 7 jours.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

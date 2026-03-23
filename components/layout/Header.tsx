@@ -42,8 +42,14 @@ export default function Header() {
     >
       <ScrollProgressBar />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#" className="font-display text-xl font-bold text-primary">
-          Axiome<span className="text-accent">.</span>
+        <a href="#" className="flex items-center gap-2">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#4F7FFF"/>
+            <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontFamily="Georgia, serif" fontSize="18" fontWeight="700" fill="white">A.</text>
+          </svg>
+          <span className="font-display text-xl font-bold text-primary">
+            Axiome<span className="text-accent">.</span>
+          </span>
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">
