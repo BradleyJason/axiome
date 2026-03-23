@@ -79,3 +79,11 @@ body {
 .gradient-accent {
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
 }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

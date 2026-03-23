@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
 
@@ -106,22 +106,14 @@ function TemoignageCard({ temoignage, index, animated = true }: TemoignageCardPr
 function CarouselMobile({ temoignages }: { temoignages: Temoignage[] }) {
   const reduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [step, setStep] = useState(0);
-  const x = useMotionValue(0);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const calculate = () => setStep(window.innerWidth * 0.85 + 16);
-    calculate();
-    window.addEventListener("resize", calculate);
-    return () => window.removeEventListener("resize", calculate);
-  }, []);
-
-  const handleDragEnd = () => {
-    if (!step) return;
-    const current = x.get();
-    const index = Math.round(-current / step);
-    const clamped = Math.max(0, Math.min(temoignages.length - 1, index));
-    setActiveIndex(clamped);
+  const handleScroll = () => {
+    if (!containerRef.current) return;
+    const { scrollLeft, offsetWidth } = containerRef.current;
+    const cardWidth = offsetWidth * 0.85 + 16;
+    const index = Math.round(scrollLeft / cardWidth);
+    setActiveIndex(Math.max(0, Math.min(temoignages.length - 1, index)));
   };
 
   if (reduced) {
@@ -136,22 +128,24 @@ function CarouselMobile({ temoignages }: { temoignages: Temoignage[] }) {
 
   return (
     <div>
-      <div className="overflow-hidden">
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: -(temoignages.length - 1) * step, right: 0 }}
-          dragElastic={0.08}
-          dragMomentum={false}
-          onDragEnd={handleDragEnd}
-          style={{ x }}
-          className="flex cursor-grab flex-row gap-4 active:cursor-grabbing"
-        >
-          {temoignages.map((t, i) => (
-            <div key={t.nom} style={{ width: "85vw", flexShrink: 0 }}>
-              <TemoignageCard temoignage={t} index={i} animated={false} />
-            </div>
-          ))}
-        </motion.div>
+      <div
+        ref={containerRef}
+        onScroll={handleScroll}
+        className="scrollbar-hide flex flex-row gap-4 overflow-x-auto pb-4"
+        style={{
+          WebkitOverflowScrolling: "touch",
+          scrollSnapType: "x mandatory",
+          scrollBehavior: "smooth",
+        }}
+      >
+        {temoignages.map((t, i) => (
+          <div
+            key={t.nom}
+            style={{ width: "85vw", flexShrink: 0, scrollSnapAlign: "start" }}
+          >
+            <TemoignageCard temoignage={t} index={i} animated={false} />
+          </div>
+        ))}
       </div>
 
       <div className="mt-6 flex justify-center gap-2">
@@ -174,7 +168,7 @@ function CarouselMobile({ temoignages }: { temoignages: Temoignage[] }) {
 export default function SectionTemoignages() {
   const reduced = useReducedMotion();
   const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
+  const headerInView = useInView(headerRef, { once: true, margin: "-50px" });
 
   return (
     <section id="temoignages" className="relative overflow-hidden bg-surface py-24">

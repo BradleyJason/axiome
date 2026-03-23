@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -77,29 +77,48 @@ export default function Header() {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-border bg-surface px-6 py-4 md:hidden">
-          <nav className="flex flex-col gap-4">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-menu"
+            initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            animate={reduced ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+            exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            variants={{
+              open: { height: "auto", opacity: 1, transition: { duration: 0.3, ease: "easeOut" } },
+              closed: { height: 0, opacity: 0, transition: { duration: 0.2, ease: "easeIn" } },
+            }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="overflow-hidden border-t border-border bg-surface md:hidden"
+          >
+            <nav className="flex flex-col gap-4 px-6 py-4">
+              {NAV_LINKS.map((link, i) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut", delay: i * 0.05 }}
+                  className="font-sans text-sm text-muted transition-colors duration-200 hover:text-primary"
+                >
+                  {link.label}
+                </motion.a>
+              ))}
+              <motion.a
+                href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="font-sans text-sm text-muted transition-colors duration-200 hover:text-primary"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut", delay: NAV_LINKS.length * 0.05 }}
+                className="mt-2 rounded-md bg-accent px-4 py-2 text-center font-sans text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-hover"
               >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 rounded-md bg-accent px-4 py-2 text-center font-sans text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-hover"
-            >
-              Prendre contact
-            </a>
-          </nav>
-        </div>
-      )}
+                Prendre contact
+              </motion.a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

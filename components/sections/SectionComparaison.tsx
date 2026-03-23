@@ -54,7 +54,7 @@ interface LigneProps {
 function LigneCritere({ critere, index, isLast }: LigneProps) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
     <motion.div
@@ -65,14 +65,14 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
       className="grid grid-cols-3"
     >
       <div
-        className="flex items-center px-6 py-4 font-sans text-sm text-muted"
+        className="flex items-center px-3 py-3 font-sans text-xs text-muted md:px-6 md:py-4 md:text-sm"
         style={{ borderBottom: isLast ? "none" : "1px solid #1F1F1F" }}
       >
         {critere.label}
       </div>
 
       <div
-        className="flex items-center gap-2 px-6 py-4"
+        className="flex min-w-[120px] items-center gap-2 px-3 py-3 md:min-w-[280px] md:px-6 md:py-4"
         style={{
           backgroundColor: "rgba(79,127,255,0.05)",
           borderLeft: "1px solid rgba(79,127,255,0.30)",
@@ -81,13 +81,13 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
         }}
       >
         <Check size={14} className="shrink-0 text-accent" aria-hidden="true" />
-        <span className="font-sans text-sm font-medium text-primary">
+        <span className="font-sans text-xs font-medium text-primary md:text-sm">
           {critere.axiome}
         </span>
       </div>
 
       <div
-        className="flex items-center gap-2 px-6 py-4"
+        className="flex min-w-[120px] items-center gap-2 px-3 py-3 md:min-w-[280px] md:px-6 md:py-4"
         style={{ borderBottom: isLast ? "none" : "1px solid #1F1F1F" }}
       >
         <X
@@ -96,7 +96,7 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
           style={{ color: "rgba(136,136,136,0.50)" }}
           aria-hidden="true"
         />
-        <span className="font-sans text-sm text-muted">{critere.agence}</span>
+        <span className="font-sans text-xs text-muted md:text-sm">{critere.agence}</span>
       </div>
     </motion.div>
   );
@@ -105,7 +105,7 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
 export default function SectionComparaison() {
   const reduced = useReducedMotion();
   const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
+  const headerInView = useInView(headerRef, { once: true, margin: "-50px" });
 
   return (
     <section
@@ -148,12 +148,13 @@ export default function SectionComparaison() {
           </p>
         </motion.div>
 
-        <div className="overflow-hidden rounded-xl border border-border">
+        <div className="overflow-x-auto">
+        <div className="min-w-[480px] overflow-hidden rounded-xl border border-border">
           <div className="grid grid-cols-3 border-b border-border">
-            <div className="px-6 py-4 font-sans text-xs text-muted" />
+            <div className="px-3 py-3 font-sans text-xs text-muted md:px-6 md:py-4" />
 
             <div
-              className="flex flex-col items-center justify-center px-6 py-5"
+              className="flex flex-col items-center justify-center px-3 py-4 md:px-6 md:py-5"
               style={{
                 backgroundColor: "rgba(79,127,255,0.05)",
                 borderLeft: "1px solid rgba(79,127,255,0.30)",
@@ -173,8 +174,8 @@ export default function SectionComparaison() {
               </span>
             </div>
 
-            <div className="flex items-center justify-center px-6 py-5">
-              <span className="font-sans text-sm text-muted">
+            <div className="flex items-center justify-center px-3 py-4 md:px-6 md:py-5">
+              <span className="font-sans text-xs text-muted md:text-sm">
                 Agence classique
               </span>
             </div>
@@ -212,6 +213,7 @@ export default function SectionComparaison() {
 
             <div className="rounded-b-xl bg-surface" />
           </div>
+        </div>
         </div>
       </div>
     </section>
