@@ -70,6 +70,26 @@ export default function SectionHero() {
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 text-center">
       <BackgroundGrid />
 
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          right: "-5%",
+          top: "50%",
+          transform: "translateY(-50%)",
+          fontFamily: "var(--font-geist), sans-serif",
+          fontWeight: 900,
+          fontSize: "40vw",
+          lineHeight: 1,
+          color: "rgba(255,255,255,0.015)",
+          pointerEvents: "none",
+          userSelect: "none",
+          zIndex: 0,
+        }}
+      >
+        A.
+      </div>
+
       <motion.div
         className="absolute -left-[200px] -top-[100px] h-[600px] w-[600px] rounded-full pointer-events-none z-0"
         style={{

@@ -173,6 +173,85 @@ SectionContact
 
 ---
 
+## Exigences Design Frontend (Frontend Design Skill)
+
+### Philosophie générale
+
+Chaque interface produite doit être visuellement distinctive,
+mémorable et irréprochable. Éviter absolument les esthétiques
+génériques produites par les outils IA. Chaque site doit avoir
+une direction artistique forte, intentionnelle et unique.
+
+Avant de coder une section, se poser ces questions :
+- Quel problème cette interface résout-elle ?
+- Quel est le ton exact : brutal/minimaliste, luxe/raffiné,
+  éditorial, industriel, organique, rétro-futuriste ?
+- Qu'est-ce qui rendra cette interface INOUBLIABLE ?
+- Qu'est-ce qui différencie ce design de tout ce qui existe ?
+
+### Typographie
+
+- Choisir des polices distinctives et caractérielles
+- Éviter absolument : Inter, Roboto, Arial, system fonts
+  utilisés seuls sans intention forte
+- Associer toujours une police display forte avec
+  une police de corps raffinée
+- La typographie doit amplifier l'identité du projet
+
+### Couleurs
+
+- S'engager dans une palette cohérente et assumée
+- Les couleurs dominantes avec des accents tranchants
+  surpassent les palettes timides et équilibrées
+- Utiliser des variables CSS pour la cohérence
+- Éviter : dégradés violets sur fond blanc (cliché IA)
+
+### Composition spatiale
+
+- Layouts asymétriques et inattendus
+- Chevauchements d'éléments
+- Flux diagonaux
+- Éléments qui cassent la grille
+- Espace négatif généreux OU densité contrôlée
+- Jamais de layouts prévisibles et génériques
+
+### Arrière-plans et profondeur visuelle
+
+- Créer une atmosphère, pas un fond uni
+- Utiliser selon le contexte :
+  gradient meshes, textures de bruit, patterns géométriques,
+  transparences superposées, ombres dramatiques,
+  bordures décoratives, grain overlay, curseurs custom
+- Les effets doivent correspondre à l'identité du projet
+
+### Animations et interactions
+
+- Animations au chargement orchestrées avec stagger
+- Scroll-triggered animations surprenantes
+- Hover states qui délectent
+- Un chargement de page bien orchestré vaut mieux
+  que des micro-interactions dispersées
+- Correspondre la complexité des animations
+  à la vision esthétique du projet
+
+### Ce qu'il faut absolument éviter
+
+- Polices génériques sans intention : Inter seul, Roboto, Arial
+- Clichés IA : dégradé violet/bleu sur fond blanc
+- Layouts prévisibles et composants cookie-cutter
+- Designs sans caractère ni contexte spécifique
+- Reproduire le même design d'un projet à l'autre
+- Space Grotesk utilisé systématiquement
+
+### Règle fondamentale
+
+Chaque projet doit avoir une direction artistique unique.
+Ne jamais converger vers des choix communs entre les projets.
+Varier : thème clair/sombre, typographie, ambiance, layout.
+Un designer humain expert ne ferait jamais deux sites pareils.
+
+---
+
 ## Règles rédactionnelles
 
 - Langue : français exclusivement

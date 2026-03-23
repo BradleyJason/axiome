@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { inter, geist, geistMono } from "@/lib/fonts";
+import { plusJakartaSans, geist, geistMono } from "@/lib/fonts";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CTAFlottant from "@/components/ui/CTAFlottant";
@@ -21,7 +21,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${plusJakartaSans.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <body>
         <GrainTexture />
