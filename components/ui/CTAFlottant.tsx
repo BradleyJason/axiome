@@ -53,13 +53,22 @@ export default function CTAFlottant() {
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, x: 100 }}
-          animate={reduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, x: 100 }}
-          transition={{
-            enter: { duration: 0.4, ease: "easeOut" },
-            exit: { duration: 0.3, ease: "easeIn" },
-          }}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          variants={
+            reduced
+              ? {
+                  hidden: { opacity: 0 },
+                  visible: { opacity: 1, transition: { duration: 0.4 } },
+                  exit: { opacity: 0, transition: { duration: 0.3 } },
+                }
+              : {
+                  hidden: { opacity: 0, x: 100 },
+                  visible: { opacity: 1, x: 0, transition: { duration: 0.4, ease: "easeOut" } },
+                  exit: { opacity: 0, x: 100, transition: { duration: 0.3, ease: "easeIn" } },
+                }
+          }
           className="fixed bottom-6 right-6 z-50"
         >
           <MagneticButton>
