@@ -14,6 +14,7 @@ interface Projet {
   initiale: string;
   gradientFrom: string;
   gradientTo: string;
+  href: string;
 }
 
 const PROJETS: Projet[] = [
@@ -27,6 +28,7 @@ const PROJETS: Projet[] = [
     initiale: "M",
     gradientFrom: "#0f1729",
     gradientTo: "#1a2a4a",
+    href: "https://electricite-moreau.vercel.app",
   },
   {
     title: "Le Comptoir de Nina",
@@ -38,6 +40,7 @@ const PROJETS: Projet[] = [
     initiale: "N",
     gradientFrom: "#1a0f29",
     gradientTo: "#2d1a4a",
+    href: "#",
   },
   {
     title: "Coaching par Léa",
@@ -49,6 +52,7 @@ const PROJETS: Projet[] = [
     initiale: "L",
     gradientFrom: "#0f1a29",
     gradientTo: "#1a2d4a",
+    href: "#",
   },
 ];
 
@@ -84,20 +88,30 @@ function ProjetCard({ projet, index }: ProjetCardProps) {
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [hovered, setHovered] = useState(false);
 
+  const isExternal = projet.href !== "#";
+
   return (
     <motion.div
       ref={ref}
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
       animate={inView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
       transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.15 }}
-      className="group flex flex-col rounded-xl"
+    >
+    <a
+      href={projet.href}
+      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="group flex flex-col rounded-xl cursor-pointer"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
+        display: "flex",
+        flexDirection: "column",
         border: `1px solid ${hovered ? projet.accent + "80" : "#1F1F1F"}`,
         transform: hovered && !reduced ? "translateY(-6px)" : "translateY(0)",
         boxShadow: hovered ? "0 20px 40px rgba(0,0,0,0.3)" : "none",
         transition: "border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease",
+        borderRadius: "0.75rem",
+        textDecoration: "none",
       }}
     >
       <div
@@ -152,14 +166,12 @@ function ProjetCard({ projet, index }: ProjetCardProps) {
             </span>
           ))}
         </div>
-        <a
-          href="#"
-          className="mt-auto flex items-center justify-end gap-1 font-mono text-xs text-muted transition-colors duration-200 hover:text-accent"
-        >
+        <span className="mt-auto flex items-center justify-end gap-1 font-mono text-xs text-muted transition-colors duration-200 group-hover:text-accent">
           Voir le projet
           <ExternalLink size={14} />
-        </a>
+        </span>
       </div>
+    </a>
     </motion.div>
   );
 }
