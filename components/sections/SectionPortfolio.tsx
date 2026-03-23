@@ -35,7 +35,7 @@ const PROJETS: Projet[] = [
     title: "Le Comptoir de Nina",
     categorie: "Restaurant / Pack Vitrine",
     description:
-      "Refonte complète pour une table bistronomique à Lyon. Menu dynamique, réservation en ligne, SEO local optimisé.",
+      "Refonte complète pour une table bistronomique à Lyon. Identité Neo-Bistrot Lyonnais, menu en ligne, réservation intégrée, SEO local optimisé.",
     tags: ["SEO local", "Menu en ligne", "Réservation intégrée"],
     accent: "#7B61FF",
     initiale: "N",
