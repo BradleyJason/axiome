@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface Projet {
   title: string;
@@ -83,7 +84,7 @@ interface ProjetCardProps {
 }
 
 function ProjetCard({ projet, index }: ProjetCardProps) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [hovered, setHovered] = useState(false);
@@ -93,9 +94,9 @@ function ProjetCard({ projet, index }: ProjetCardProps) {
   return (
     <motion.div
       ref={ref}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      animate={inView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
-      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.15 }}
+      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+      animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
     >
     <a
       href={projet.href}
@@ -107,7 +108,7 @@ function ProjetCard({ projet, index }: ProjetCardProps) {
         display: "flex",
         flexDirection: "column",
         border: `1px solid ${hovered ? projet.accent + "80" : "#1F1F1F"}`,
-        transform: hovered && !reduced ? "translateY(-6px)" : "translateY(0)",
+        transform: hovered && shouldAnimate ? "translateY(-6px)" : "translateY(0)",
         boxShadow: hovered ? "0 20px 40px rgba(0,0,0,0.3)" : "none",
         transition: "border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease",
         borderRadius: "0.75rem",
@@ -177,14 +178,14 @@ function ProjetCard({ projet, index }: ProjetCardProps) {
 }
 
 export default function SectionPortfolio() {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
     <section id="portfolio" className="relative overflow-hidden bg-base px-6 py-24">
       <div
-        className="pointer-events-none absolute left-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
+        className="hidden md:block pointer-events-none absolute left-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
         style={{
           backgroundColor: "rgba(79, 127, 255, 0.05)",
           filter: "blur(120px)",
@@ -192,7 +193,7 @@ export default function SectionPortfolio() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute right-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
+        className="hidden md:block pointer-events-none absolute right-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
         style={{
           backgroundColor: "rgba(123, 97, 255, 0.05)",
           filter: "blur(120px)",
@@ -203,15 +204,9 @@ export default function SectionPortfolio() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
           ref={headerRef}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={
-            headerInView
-              ? reduced
-                ? { opacity: 1 }
-                : { opacity: 1, y: 0 }
-              : {}
-          }
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
           <RevealText>

@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Check, X } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface Critere {
   label: string;
@@ -52,16 +53,16 @@ interface LigneProps {
 }
 
 function LigneCritere({ critere, index, isLast }: LigneProps) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
     <motion.div
       ref={ref}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
-      animate={inView ? (reduced ? { opacity: 1 } : { opacity: 1, x: 0 }) : {}}
-      transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.08 }}
+      initial={shouldAnimate ? { opacity: 0, x: -10 } : { opacity: 1, x: 0 }}
+      animate={shouldAnimate ? (inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }) : { opacity: 1, x: 0 }}
+      transition={{ duration: shouldAnimate ? 0.4 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.08 : 0 }}
       className="grid grid-cols-3"
     >
       <div
@@ -103,7 +104,7 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
 }
 
 export default function SectionComparaison() {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-50px" });
 
@@ -113,7 +114,7 @@ export default function SectionComparaison() {
       className="relative overflow-hidden bg-base py-24"
     >
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2"
+        className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2"
         style={{
           backgroundColor: "rgba(79,127,255,0.06)",
           filter: "blur(140px)",
@@ -124,15 +125,9 @@ export default function SectionComparaison() {
       <div className="relative z-10 mx-auto max-w-4xl px-6">
         <motion.div
           ref={headerRef}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={
-            headerInView
-              ? reduced
-                ? { opacity: 1 }
-                : { opacity: 1, y: 0 }
-              : {}
-          }
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
           <span className="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">

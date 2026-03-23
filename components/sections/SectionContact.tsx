@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useRef, FormEvent } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Mail, Clock, MapPin, Send, ChevronDown, Quote, CircleCheck, Loader2 } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface ContactInfo {
   icon: typeof Mail;
@@ -89,7 +90,7 @@ export default function SectionContact() {
   const [errors, setErrors] = useState<Partial<FormState>>({});
   const [submitHovered, setSubmitHovered] = useState(false);
 
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const headerRef = useRef<HTMLDivElement>(null);
@@ -147,7 +148,7 @@ export default function SectionContact() {
   return (
     <section id="contact" className="relative overflow-hidden bg-surface px-6 py-24">
       <div
-        className="pointer-events-none absolute z-0"
+        className="hidden md:block pointer-events-none absolute z-0"
         style={{
           width: "500px",
           height: "500px",
@@ -163,9 +164,9 @@ export default function SectionContact() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
           ref={headerRef}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
           <span className="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">
@@ -184,15 +185,15 @@ export default function SectionContact() {
 
         <div ref={ref} className="grid grid-cols-1 gap-12 md:grid-cols-[3fr_2fr]">
           <motion.div
-            initial={reduced ? { opacity: 0 } : { opacity: 0, x: -20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            initial={shouldAnimate ? { opacity: 0, x: -20 } : { opacity: 1, x: 0 }}
+            animate={shouldAnimate ? (inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }) : { opacity: 1, x: 0 }}
+            transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           >
             {submitted ? (
               <motion.div
-                initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : { opacity: 1, scale: 1 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
+                transition={{ duration: shouldAnimate ? 0.4 : 0, ease: "easeOut" }}
                 className="flex h-full flex-col items-center justify-center rounded-xl border border-border bg-base p-12 text-center gap-4"
               >
                 <CircleCheck size={48} className="text-accent" />
@@ -348,7 +349,7 @@ export default function SectionContact() {
                   }}
                   suppressHydrationWarning={true}
                 >
-                  {!sending && submitHovered && !reduced && (
+                  {!sending && submitHovered && shouldAnimate && (
                     <motion.span
                       initial={{ x: "-100%", opacity: 0.4 }}
                       animate={{ x: "200%", opacity: 0 }}
@@ -373,9 +374,9 @@ export default function SectionContact() {
           </motion.div>
 
           <motion.div
-            initial={reduced ? { opacity: 0 } : { opacity: 0, x: 20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, ease: "easeOut", delay: 0.15 }}
+            initial={shouldAnimate ? { opacity: 0, x: 20 } : { opacity: 1, x: 0 }}
+            animate={shouldAnimate ? (inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }) : { opacity: 1, x: 0 }}
+            transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? 0.15 : 0 }}
             className="flex flex-col gap-4"
           >
             {CONTACT_INFOS.map((info) => (

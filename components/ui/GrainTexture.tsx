@@ -1,4 +1,16 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 export default function GrainTexture() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.matchMedia("(max-width: 768px)").matches);
+  }, []);
+
+  if (isMobile) return null;
+
   return (
     <div
       style={{
@@ -12,11 +24,7 @@ export default function GrainTexture() {
       }}
       aria-hidden="true"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="100%"
-        height="100%"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
         <filter id="grain">
           <feTurbulence
             type="fractalNoise"

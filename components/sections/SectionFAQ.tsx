@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface FAQItem {
   question: string;
@@ -55,7 +56,7 @@ interface AccordionItemProps {
 }
 
 function AccordionItem({ item, index, isOpen, onToggle }: AccordionItemProps) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [hovered, setHovered] = useState(false);
@@ -63,9 +64,9 @@ function AccordionItem({ item, index, isOpen, onToggle }: AccordionItemProps) {
   return (
     <motion.div
       ref={ref}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.08 }}
+      initial={shouldAnimate ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
+      animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }) : { opacity: 1, y: 0 }}
+      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.08 : 0 }}
       className="border-b border-border"
     >
       <button
@@ -125,14 +126,14 @@ function AccordionItem({ item, index, isOpen, onToggle }: AccordionItemProps) {
 
 export default function SectionFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
     <section id="faq" className="relative overflow-hidden bg-base px-6 py-24">
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2"
+        className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2"
         style={{
           backgroundColor: "rgba(79, 127, 255, 0.05)",
           filter: "blur(150px)",
@@ -143,9 +144,9 @@ export default function SectionFAQ() {
       <div className="relative z-10 mx-auto max-w-3xl">
         <motion.div
           ref={headerRef}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
           <span className="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">

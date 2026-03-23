@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState, MouseEvent } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Check, Info, Zap, Layout, Bot, LucideIcon } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface Pack {
   title: string;
@@ -66,7 +67,7 @@ interface CardProps {
 }
 
 function PackCard({ pack, index }: CardProps) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
@@ -88,10 +89,10 @@ function PackCard({ pack, index }: CardProps) {
   return (
     <motion.div
       ref={ref}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      animate={inView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
-      whileHover={reduced ? {} : { y: -4 }}
-      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
+      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+      animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+      whileHover={shouldAnimate ? { y: -4 } : {}}
+      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: index * 0.1 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative flex flex-col overflow-hidden rounded-xl p-8"
@@ -122,7 +123,7 @@ function PackCard({ pack, index }: CardProps) {
       {pack.featured && (
         <motion.div
           className="pointer-events-none absolute inset-0 z-0 rounded-xl"
-          animate={reduced ? {} : { opacity: [0.6, 1, 0.6] }}
+          animate={shouldAnimate ? { opacity: [0.6, 1, 0.6] } : {}}
           transition={{ duration: 2, ease: "easeInOut", repeat: Infinity }}
           style={{ border: "1px solid #4F7FFF" }}
         />
@@ -170,14 +171,14 @@ function PackCard({ pack, index }: CardProps) {
 }
 
 export default function SectionServices() {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
     <section id="offres" className="relative bg-base px-6 pt-24 pb-24 overflow-hidden">
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2"
+        className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2"
         style={{
           backgroundColor: "rgba(79, 127, 255, 0.05)",
           filter: "blur(150px)",
@@ -187,9 +188,9 @@ export default function SectionServices() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
           ref={headerRef}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={headerInView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
           <RevealText>

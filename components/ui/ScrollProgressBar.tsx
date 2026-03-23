@@ -6,11 +6,20 @@ export default function ScrollProgressBar() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const current = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      setProgress(current);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const current =
+            scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+          setProgress(Math.min(current, 100));
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });

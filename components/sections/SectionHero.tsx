@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface FadeUpProps {
   children: React.ReactNode;
@@ -10,13 +11,13 @@ interface FadeUpProps {
 }
 
 function FadeUp({ children, delay = 0 }: FadeUpProps) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
 
   return (
     <motion.div
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut", delay }}
+      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? delay : 0 }}
     >
       {children}
     </motion.div>
@@ -64,7 +65,7 @@ function BackgroundGrid() {
 }
 
 export default function SectionHero() {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
 
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 text-center">
@@ -91,21 +92,21 @@ export default function SectionHero() {
       </div>
 
       <motion.div
-        className="absolute -left-[200px] -top-[100px] h-[600px] w-[600px] rounded-full pointer-events-none z-0"
+        className="hidden md:block absolute -left-[200px] -top-[100px] h-[600px] w-[600px] rounded-full pointer-events-none z-0"
         style={{
           background: "radial-gradient(circle, rgba(79,127,255,0.12) 0%, transparent 70%)",
           filter: "blur(120px)",
         }}
-        animate={reduced ? {} : { scale: [1, 1.05, 1] }}
+        animate={shouldAnimate ? { scale: [1, 1.05, 1] } : {}}
         transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
       />
       <motion.div
-        className="absolute -bottom-[50px] -right-[150px] h-[500px] w-[500px] rounded-full pointer-events-none z-0"
+        className="hidden md:block absolute -bottom-[50px] -right-[150px] h-[500px] w-[500px] rounded-full pointer-events-none z-0"
         style={{
           background: "radial-gradient(circle, rgba(123,97,255,0.10) 0%, transparent 70%)",
           filter: "blur(100px)",
         }}
-        animate={reduced ? {} : { scale: [1, 1.05, 1] }}
+        animate={shouldAnimate ? { scale: [1, 1.05, 1] } : {}}
         transition={{ duration: 4, ease: "easeInOut", repeat: Infinity, delay: 2 }}
       />
 
@@ -177,7 +178,7 @@ export default function SectionHero() {
           onClick={() => document.getElementById("offres")?.scrollIntoView({ behavior: "smooth" })}
           aria-label="Voir les offres"
           className="cursor-pointer"
-          animate={reduced ? {} : { y: [0, 8, 0] }}
+          animate={shouldAnimate ? { y: [0, 8, 0] } : {}}
           transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity }}
         >
           <ChevronDown size={20} className="text-muted" />

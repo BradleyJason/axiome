@@ -15,13 +15,19 @@ export default function AnimatedCounter({
   duration = 2,
 }: AnimatedCounterProps) {
   const reduced = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
-  const [displayed, setDisplayed] = useState(reduced ? value : 0);
+  const [displayed, setDisplayed] = useState(value);
 
   useEffect(() => {
-    if (!inView || reduced) return;
+    setIsMobile(window.matchMedia("(max-width: 768px)").matches);
+  }, []);
 
+  useEffect(() => {
+    if (!inView || reduced || isMobile) return;
+
+    setDisplayed(0);
     const start = performance.now();
     const durationMs = duration * 1000;
 
@@ -34,7 +40,7 @@ export default function AnimatedCounter({
     };
 
     requestAnimationFrame(tick);
-  }, [inView, reduced, value, duration]);
+  }, [inView, reduced, isMobile, value, duration]);
 
   return (
     <span ref={ref}>

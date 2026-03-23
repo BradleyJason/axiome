@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface Temoignage {
   nom: string;
@@ -43,26 +44,26 @@ interface TemoignageCardProps {
 }
 
 function TemoignageCard({ temoignage, index, animated = true }: TemoignageCardProps) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [hovered, setHovered] = useState(false);
 
-  const shouldAnimate = animated && !reduced;
+  const cardShouldAnimate = animated && shouldAnimate;
   const isVisible = !animated || inView;
 
   return (
     <motion.div
       ref={ref}
-      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1 }}
+      initial={cardShouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, ease: "easeOut", delay: animated ? index * 0.15 : 0 }}
+      transition={{ duration: cardShouldAnimate ? 0.5 : 0, ease: "easeOut", delay: animated ? index * 0.15 : 0 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="flex h-full flex-col rounded-xl bg-base p-8"
       style={{
         border: `1px solid ${hovered ? "rgba(79,127,255,0.30)" : "#1F1F1F"}`,
-        transform: hovered && !reduced ? "translateY(-4px)" : "translateY(0)",
+        transform: hovered && shouldAnimate ? "translateY(-4px)" : "translateY(0)",
         transition: "border-color 0.25s ease, transform 0.25s ease",
       }}
     >
@@ -104,7 +105,7 @@ function TemoignageCard({ temoignage, index, animated = true }: TemoignageCardPr
 }
 
 function CarouselMobile({ temoignages }: { temoignages: Temoignage[] }) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -116,7 +117,7 @@ function CarouselMobile({ temoignages }: { temoignages: Temoignage[] }) {
     setActiveIndex(Math.max(0, Math.min(temoignages.length - 1, index)));
   };
 
-  if (reduced) {
+  if (!shouldAnimate) {
     return (
       <div className="flex flex-col gap-6">
         {temoignages.map((t, i) => (
@@ -166,14 +167,14 @@ function CarouselMobile({ temoignages }: { temoignages: Temoignage[] }) {
 }
 
 export default function SectionTemoignages() {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-50px" });
 
   return (
     <section id="temoignages" className="relative overflow-hidden bg-surface py-24">
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2"
+        className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2"
         style={{ backgroundColor: "rgba(123,97,255,0.05)", filter: "blur(150px)" }}
         aria-hidden="true"
       />
@@ -181,9 +182,9 @@ export default function SectionTemoignages() {
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <motion.div
           ref={headerRef}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={headerInView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
           <span className="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">

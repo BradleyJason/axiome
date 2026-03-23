@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import RevealText from "@/components/ui/RevealText";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface Stat {
   value: number;
@@ -43,6 +44,7 @@ const LAST_LINE = TERMINAL_LINES[TERMINAL_LINES.length - 1].text;
 
 function TypingLastLine({ inView }: { inView: boolean }) {
   const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const [displayed, setDisplayed] = useState(reduced ? LAST_LINE : "");
 
   useEffect(() => {
@@ -64,7 +66,7 @@ function TypingLastLine({ inView }: { inView: boolean }) {
     <span className="font-mono text-sm text-accent">
       {displayed}
       <motion.span
-        animate={reduced ? {} : { opacity: [1, 0, 1] }}
+        animate={shouldAnimate ? { opacity: [1, 0, 1] } : {}}
         transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
         className="ml-0.5 inline-block h-4 w-0.5 bg-accent"
       />
@@ -73,7 +75,7 @@ function TypingLastLine({ inView }: { inView: boolean }) {
 }
 
 export default function SectionAPropos() {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const statsRef = useRef<HTMLDivElement>(null);
@@ -82,7 +84,7 @@ export default function SectionAPropos() {
   return (
     <section id="apropos" className="relative overflow-hidden bg-surface px-6 py-24">
       <div
-        className="pointer-events-none absolute z-0"
+        className="hidden md:block pointer-events-none absolute z-0"
         style={{
           width: "400px",
           height: "400px",
@@ -97,9 +99,9 @@ export default function SectionAPropos() {
 
       <div ref={ref} className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-16 md:grid-cols-2">
         <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, x: -20 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, x: -20 } : { opacity: 1, x: 0 }}
+          animate={shouldAnimate ? (inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }) : { opacity: 1, x: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="flex flex-col"
         >
           <span className="mb-4 inline-block self-start rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">
@@ -148,15 +150,15 @@ export default function SectionAPropos() {
 
           <div ref={statsRef} className="mt-10 flex gap-4">
             {STATS.map((stat, i) => (
-              <StatCard key={stat.label} stat={stat} index={i} inView={statsInView} reduced={!!reduced} />
+              <StatCard key={stat.label} stat={stat} index={i} inView={statsInView} shouldAnimate={shouldAnimate} />
             ))}
           </div>
         </motion.div>
 
         <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, x: 20 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut", delay: 0.15 }}
+          initial={shouldAnimate ? { opacity: 0, x: 20 } : { opacity: 1, x: 0 }}
+          animate={shouldAnimate ? (inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }) : { opacity: 1, x: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? 0.15 : 0 }}
         >
           <div
             className="w-full rounded-xl border border-border bg-base p-6"
@@ -207,17 +209,17 @@ interface StatCardProps {
   stat: Stat;
   index: number;
   inView: boolean;
-  reduced: boolean;
+  shouldAnimate: boolean;
 }
 
-function StatCard({ stat, index, inView, reduced }: StatCardProps) {
+function StatCard({ stat, index, inView, shouldAnimate }: StatCardProps) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <motion.div
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
+      initial={shouldAnimate ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
+      animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }) : { opacity: 1, y: 0 }}
+      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.1 : 0 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="flex flex-1 flex-col rounded-lg p-4"

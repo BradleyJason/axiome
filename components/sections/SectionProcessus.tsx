@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, Fragment, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { MessageSquare, Layout, Code2, Rocket, LucideIcon } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface Etape {
   number: string;
@@ -54,7 +55,7 @@ interface EtapeCardProps {
 }
 
 function EtapeCard({ etape, index }: EtapeCardProps) {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [hovered, setHovered] = useState(false);
@@ -63,9 +64,9 @@ function EtapeCard({ etape, index }: EtapeCardProps) {
   return (
     <motion.div
       ref={ref}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      animate={inView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
-      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.15 }}
+      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+      animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
       className="relative flex flex-col"
     >
       <span
@@ -89,9 +90,9 @@ function EtapeCard({ etape, index }: EtapeCardProps) {
         </p>
 
         <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
-          animate={inView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.15 }}
+          initial={shouldAnimate ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
+          animate={shouldAnimate ? (inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }) : { opacity: 1, scale: 1 }}
+          transition={{ duration: shouldAnimate ? 0.4 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           className="mb-4 w-fit cursor-default rounded-lg p-3 transition-colors duration-200"
@@ -102,7 +103,7 @@ function EtapeCard({ etape, index }: EtapeCardProps) {
             boxShadow: hovered
               ? "0 0 20px rgba(79,127,255,0.2)"
               : "none",
-            transform: hovered && !reduced ? "scale(1.05)" : "scale(1)",
+            transform: hovered && shouldAnimate ? "scale(1.05)" : "scale(1)",
             transition:
               "background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
           }}
@@ -122,14 +123,14 @@ function EtapeCard({ etape, index }: EtapeCardProps) {
 }
 
 export default function SectionProcessus() {
-  const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
     <section id="processus" className="relative overflow-hidden bg-surface px-6 py-24">
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[300px] w-[900px] -translate-x-1/2 -translate-y-1/2"
+        className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[300px] w-[900px] -translate-x-1/2 -translate-y-1/2"
         style={{
           backgroundColor: "rgba(123, 97, 255, 0.06)",
           filter: "blur(160px)",
@@ -140,11 +141,9 @@ export default function SectionProcessus() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
           ref={headerRef}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={
-            headerInView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}
-          }
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
           <RevealText>
