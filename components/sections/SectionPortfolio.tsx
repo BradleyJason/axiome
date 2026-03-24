@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
@@ -16,6 +17,8 @@ interface Projet {
   gradientFrom: string;
   gradientTo: string;
   href: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 const PROJETS: Projet[] = [
@@ -30,6 +33,8 @@ const PROJETS: Projet[] = [
     gradientFrom: "#0f1729",
     gradientTo: "#1a2a4a",
     href: "https://electricite-moreau.vercel.app",
+    imageSrc: "/images/portfolio-electricite-moreau.png",
+    imageAlt: "Électricité Moreau - Site vitrine artisan",
   },
   {
     title: "Le Comptoir de Nina",
@@ -41,7 +46,9 @@ const PROJETS: Projet[] = [
     initiale: "N",
     gradientFrom: "#1a0f29",
     gradientTo: "#2d1a4a",
-    href: "#",
+    href: "https://comptoir-nina.vercel.app",
+    imageSrc: "/images/portfolio-comptoir-nina.png",
+    imageAlt: "Le Comptoir de Nina - Site restaurant Lyon",
   },
   {
     title: "Coaching par Léa",
@@ -116,32 +123,58 @@ function ProjetCard({ projet, index }: ProjetCardProps) {
       }}
     >
       <div
-        className="relative flex h-48 items-center justify-center overflow-hidden rounded-t-xl"
-        style={{
+        className="relative h-48 overflow-hidden rounded-t-xl"
+        style={!projet.imageSrc ? {
           background: `linear-gradient(135deg, ${projet.gradientFrom}, ${projet.gradientTo})`,
-        }}
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        } : undefined}
       >
-        <MockUI accent={projet.accent} />
-
-        {hovered && (
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: `radial-gradient(ellipse at center, ${projet.accent}26 0%, transparent 70%)`,
-              transition: "opacity 0.25s ease",
-            }}
-          />
+        {projet.imageSrc ? (
+          <>
+            <Image
+              src={projet.imageSrc}
+              alt={projet.imageAlt ?? projet.title}
+              fill
+              style={{
+                objectFit: "cover",
+                objectPosition: "top",
+                transform: hovered && shouldAnimate ? "scale(1.03)" : "scale(1)",
+                transition: "transform 0.4s ease",
+              }}
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundColor: hovered ? "rgba(0,0,0,0.10)" : "transparent",
+                transition: "background-color 0.4s ease",
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <MockUI accent={projet.accent} />
+            {hovered && (
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: `radial-gradient(ellipse at center, ${projet.accent}26 0%, transparent 70%)`,
+                  transition: "opacity 0.25s ease",
+                }}
+              />
+            )}
+            <span
+              className="relative z-10 font-display font-bold select-none"
+              style={{
+                fontSize: "2.5rem",
+                color: projet.accent + "26",
+              }}
+            >
+              {projet.initiale}
+            </span>
+          </>
         )}
-
-        <span
-          className="relative z-10 font-display font-bold select-none"
-          style={{
-            fontSize: "2.5rem",
-            color: projet.accent + "26",
-          }}
-        >
-          {projet.initiale}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col rounded-b-xl bg-surface p-6">
