@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, Fragment, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, Fragment, useState, useEffect } from "react";
+import Image from "next/image";
+import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { MessageSquare, Layout, Code2, Rocket, LucideIcon } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
 import { useAnimationConfig } from "@/lib/useAnimationConfig";
@@ -29,7 +30,7 @@ const ETAPES: Etape[] = [
     icon: Layout,
     title: "Maquette validée",
     description:
-      "Vous visualisez le résultat avant qu'une seule ligne de code soit écrite. Deux allers-retours inclus.",
+      "Vous visualisez le résultat avant qu'une seule ligne de code soit écrite. 2 cycles de révisions inclus dans tous les packs.",
   },
   {
     number: "03",
@@ -127,8 +128,46 @@ export default function SectionProcessus() {
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
+  const enableParallax = !prefersReducedMotion && !isMobile;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const imageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    enableParallax ? ["0%", "20%"] : ["0%", "0%"]
+  );
+
   return (
-    <section id="processus" className="relative overflow-hidden bg-surface px-6 py-24">
+    <section ref={sectionRef} id="processus" className="relative overflow-hidden bg-surface px-6 py-24">
+      <motion.div
+        className="absolute inset-0 w-full h-full opacity-60"
+        style={{ y: imageY }}
+      >
+        <Image
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80"
+          alt=""
+          fill
+          style={{ objectFit: "cover", objectPosition: "center" }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.75) 100%)" }}
+        />
+      </motion.div>
+
       <div
         className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[300px] w-[900px] -translate-x-1/2 -translate-y-1/2"
         style={{
@@ -148,7 +187,7 @@ export default function SectionProcessus() {
         >
           <RevealText>
             <h2 className="font-display text-3xl font-bold text-primary">
-              De zéro à en ligne en 7 jours
+              De zéro à en ligne en 5 à 15 jours selon le pack
             </h2>
           </RevealText>
           <p className="max-w-xl font-sans text-muted">

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import MagneticButton from "@/components/ui/MagneticButton";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 interface NavLink {
   label: string;
@@ -12,7 +14,7 @@ interface NavLink {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { label: "Offres", href: "#offres" },
+  { label: "Offres", href: "/offres" },
   { label: "Réalisations", href: "#portfolio" },
   { label: "Processus", href: "#processus" },
   { label: "Contact", href: "#contact" },
@@ -21,6 +23,7 @@ const NAV_LINKS: NavLink[] = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isLight, setIsLight] = useState(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -29,35 +32,50 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const check = () => setIsLight(document.documentElement.classList.contains("light"));
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <motion.header
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
       animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 bg-base/80 backdrop-blur-md"
+      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
       style={{
-        borderBottom: scrolled ? "1px solid #1F1F1F" : "1px solid transparent",
-        transition: "border-color 0.2s ease",
+        backgroundColor: isLight ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.85)",
+        borderBottom: scrolled
+          ? isLight ? "1px solid #E4E4E7" : "1px solid #1F1F1F"
+          : "1px solid transparent",
+        transition: "border-color 0.2s ease, background-color 0.2s ease",
       }}
     >
       <ScrollProgressBar />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="32" height="32" rx="6" fill="#4F7FFF"/>
             <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontFamily="Georgia, serif" fontSize="18" fontWeight="700" fill="white">A.</text>
           </svg>
-          <span className="font-display text-xl font-bold text-primary">
+          <span
+            className="font-display text-xl font-bold"
+            style={{ color: isLight ? "#09090B" : "#F0F0F0" }}
+          >
             Axiome<span className="text-accent">.</span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="font-sans text-sm text-muted transition-colors duration-200 hover:text-primary"
+              className="font-sans text-sm transition-colors duration-200 hover:text-primary"
+              style={{ color: isLight ? "#71717A" : "rgba(255,255,255,0.70)" }}
             >
               {link.label}
             </a>
@@ -65,6 +83,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
+          <ThemeToggle />
           <MagneticButton className="hidden md:block">
             <a
               href="#contact"
@@ -75,8 +94,9 @@ export default function Header() {
           </MagneticButton>
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="text-muted transition-colors duration-200 hover:text-primary md:hidden"
+            className="transition-colors duration-200 hover:text-primary md:hidden"
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            style={{ color: isLight ? "#71717A" : "rgba(255,255,255,0.60)" }}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

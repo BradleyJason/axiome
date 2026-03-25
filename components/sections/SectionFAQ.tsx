@@ -15,7 +15,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Est-ce que je dois fournir les textes et photos ?",
     reponse:
-      "Oui, vous fournissez vos contenus via un formulaire simple. Si vous n'avez pas de photos, je peux créer des visuels sur mesure adaptés à votre secteur. Le délai de 7 jours démarre à la réception de tous les éléments.",
+      "Oui, vous fournissez vos contenus via un formulaire simple. Si vous n'avez pas de photos, je peux créer des visuels sur mesure adaptés à votre secteur. Le délai démarre à la réception de tous les éléments.",
   },
   {
     question: "Que se passe-t-il après la livraison ?",
@@ -28,9 +28,9 @@ const FAQ_ITEMS: FAQItem[] = [
       "Chaque offre inclut 2 cycles de révisions complets. Une révision = une liste de retours que j'intègre en une fois. Au-delà, les modifications sont facturées 75€/h.",
   },
   {
-    question: "Pourquoi 7 jours et pas plus ?",
+    question: "Quels sont les délais selon le pack choisi ?",
     reponse:
-      "Parce que la rapidité est une promesse, pas un hasard. Mon workflow de production est optimisé pour livrer vite sans sacrifier la qualité. Plus vite votre site est en ligne, plus vite il travaille pour vous.",
+      "Pack Flash (one-page) : 5 jours ouvrés. Pack Vitrine (multi-pages) : 10 jours ouvrés. Pack IA Tech (avec chatbot) : 15 jours ouvrés. Ces délais démarrent à la réception de l'intégralité de vos contenus (textes, photos, logo). Ils sont contractuels.",
   },
   {
     question: "Est-ce que mon site sera visible sur Google ?",

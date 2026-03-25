@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -67,6 +68,15 @@ function BackgroundGrid() {
 
 export default function SectionHero() {
   const { shouldAnimate } = useAnimationConfig();
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsLight(document.documentElement.classList.contains("light"));
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 text-center">
@@ -81,7 +91,9 @@ export default function SectionHero() {
       <div
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
-          background: "linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.60) 50%, rgba(0,0,0,0.80) 100%)",
+          background: isLight
+            ? "linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.40) 50%, rgba(255,255,255,0.55) 100%)"
+            : "linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.60) 50%, rgba(0,0,0,0.80) 100%)",
         }}
       />
       <BackgroundGrid />
@@ -127,18 +139,27 @@ export default function SectionHero() {
 
       <div className="relative z-10 flex max-w-3xl flex-col items-center gap-8">
         <FadeUp delay={0}>
-          <span className="inline-flex items-center gap-2 rounded-sm border border-border px-3 py-1 font-mono text-xs tracking-widest text-muted uppercase">
+          <span
+            className="inline-flex items-center gap-2 rounded-sm border px-3 py-1 font-mono text-xs tracking-widest uppercase"
+            style={isLight
+              ? { borderColor: "#D4D4D8", color: "#52525B" }
+              : { borderColor: "#1F1F1F", color: "#888888" }
+            }
+          >
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            Studio web nouvelle génération
+            STUDIO WEB - PARIS & FRANCE ENTIÈRE
           </span>
         </FadeUp>
 
         <FadeUp delay={0.15}>
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-primary sm:text-5xl">
-            Votre site pro, moderne et performant,{" "}
+          <h1
+            className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl"
+            style={{ color: isLight ? "#09090B" : "#F0F0F0" }}
+          >
+            Un site professionnel, moderne et performant.{" "}
             <span
               style={{
                 background: "linear-gradient(to right, #4F7FFF, #7B61FF)",
@@ -147,16 +168,19 @@ export default function SectionHero() {
                 backgroundClip: "text",
               }}
             >
-              livré en 7 jours
+              Livré en 5 à 15 jours.
             </span>{" "}
-            pour le prix d&apos;un smartphone.
+            Garanti.
           </h1>
         </FadeUp>
 
         <FadeUp delay={0.25}>
-          <p className="max-w-xl font-sans text-lg leading-relaxed text-muted">
-            Axiome conçoit des sites web pour artisans, indépendants et TPE.
-            Design premium, code propre, résultats mesurables.
+          <p
+            className="max-w-xl font-sans text-lg leading-relaxed"
+            style={{ color: isLight ? "#71717A" : "#888888" }}
+          >
+            Axiome conçoit des sites web pour artisans, commercants et TPE.
+            La qualité technique des grandes agences, livrée en 2 semaines maximum.
           </p>
         </FadeUp>
 
@@ -179,8 +203,6 @@ export default function SectionHero() {
             </a>
           </div>
         </FadeUp>
-
-
       </div>
 
       <motion.div

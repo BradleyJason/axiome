@@ -319,9 +319,9 @@ export default function SectionContact() {
                       suppressHydrationWarning={true}
                     >
                       <option value="">Sélectionner une offre</option>
-                      <option value="flash">Pack Flash (300€ - 450€ HT)</option>
-                      <option value="vitrine">Pack Vitrine (500€ - 800€ HT)</option>
-                      <option value="ia">Pack IA Tech (1000€+ HT)</option>
+                      <option value="flash">Pack Flash (400€ - 550€ HT)</option>
+                      <option value="vitrine">Pack Vitrine (650€ - 900€ HT)</option>
+                      <option value="ia">Pack IA Tech (dès 1200€ HT)</option>
                       <option value="unknown">Je ne sais pas encore</option>
                     </select>
                     <ChevronDown

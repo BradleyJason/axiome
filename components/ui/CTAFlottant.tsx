@@ -69,7 +69,7 @@ export default function CTAFlottant() {
                   exit: { opacity: 0, x: 100, transition: { duration: 0.3, ease: "easeIn" } },
                 }
           }
-          className="fixed bottom-6 right-6 z-50"
+          className="fixed bottom-6 left-6 z-50"
         >
           <MagneticButton>
             <a

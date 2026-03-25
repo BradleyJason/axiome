@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import Image from "next/image";
+import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
 import { useAnimationConfig } from "@/lib/useAnimationConfig";
@@ -26,7 +27,7 @@ const TEMOIGNAGES: Temoignage[] = [
     metier: "Gérante, Le Comptoir de Nina",
     initiales: "SA",
     texte:
-      "Notre ancien site datait de 2015. Le nouveau est moderne, rapide et nos clients peuvent réserver directement. Le délai de 7 jours m'a surprise, c'était tenu.",
+      "Notre ancien site datait de 2015. Le nouveau est moderne, rapide et nos clients peuvent réserver directement. Le délai de 10 jours annoncé a été parfaitement tenu.",
   },
   {
     nom: "Thomas Girard",
@@ -171,8 +172,46 @@ export default function SectionTemoignages() {
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-50px" });
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
+  const enableParallax = !prefersReducedMotion && !isMobile;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const imageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    enableParallax ? ["0%", "20%"] : ["0%", "0%"]
+  );
+
   return (
-    <section id="temoignages" className="relative overflow-hidden bg-surface py-24">
+    <section ref={sectionRef} id="temoignages" className="relative overflow-hidden bg-surface py-24">
+      <motion.div
+        className="absolute inset-0 w-full h-full opacity-45"
+        style={{ y: imageY }}
+      >
+        <Image
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"
+          alt=""
+          fill
+          style={{ objectFit: "cover", objectPosition: "center" }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ backgroundColor: "rgba(0,0,0,0.88)" }}
+        />
+      </motion.div>
+
       <div
         className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[800px] -translate-x-1/2 -translate-y-1/2"
         style={{ backgroundColor: "rgba(123,97,255,0.05)", filter: "blur(150px)" }}

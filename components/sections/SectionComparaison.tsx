@@ -16,17 +16,17 @@ interface Critere {
 const CRITERES: Critere[] = [
   {
     label: "Délai de livraison",
-    axiome: "7 jours",
+    axiome: "5 à 15 jours",
     agence: "4 à 8 semaines",
   },
   {
     label: "Tarif moyen",
-    axiome: "300€ à 1000€",
+    axiome: "400€ à 1800€",
     agence: "2000€ à 10 000€",
   },
   {
     label: "Interlocuteur",
-    axiome: "Jason, directement",
+    axiome: "Jason, ingénieur IA",
     agence: "Chef de projet, développeur, commercial",
   },
   {

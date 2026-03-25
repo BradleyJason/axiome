@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import RevealText from "@/components/ui/RevealText";
 import { useAnimationConfig } from "@/lib/useAnimationConfig";
@@ -13,7 +14,7 @@ interface Stat {
 }
 
 const STATS: Stat[] = [
-  { value: 7, suffix: " jours", label: "Délai de livraison garanti" },
+  { value: 15, suffix: " jours max", label: "Délai de livraison garanti" },
   { value: 3, suffix: "x", label: "Plus rapide qu'une agence classique" },
   { value: 100, suffix: "%", label: "Code propriétaire, aucun template" },
 ];
@@ -81,8 +82,46 @@ export default function SectionAPropos() {
   const statsRef = useRef<HTMLDivElement>(null);
   const statsInView = useInView(statsRef, { once: true, margin: "-100px" });
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
+  const enableParallax = !prefersReducedMotion && !isMobile;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const imageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    enableParallax ? ["0%", "20%"] : ["0%", "0%"]
+  );
+
   return (
-    <section id="apropos" className="relative overflow-hidden bg-surface px-6 py-24">
+    <section ref={sectionRef} id="apropos" className="relative overflow-hidden bg-surface px-6 py-24">
+      <motion.div
+        className="absolute inset-0 w-full h-full opacity-50"
+        style={{ y: imageY }}
+      >
+        <Image
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80"
+          alt=""
+          fill
+          style={{ objectFit: "cover", objectPosition: "center" }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(135deg, rgba(0,0,0,0.90) 0%, rgba(15,23,40,0.85) 100%)" }}
+        />
+      </motion.div>
+
       <div
         className="hidden md:block pointer-events-none absolute z-0"
         style={{
@@ -137,7 +176,7 @@ export default function SectionAPropos() {
                   backgroundClip: "text",
                 }}
               >
-                7 jours
+                5 à 15 jours selon le projet
               </span>
               .
             </p>

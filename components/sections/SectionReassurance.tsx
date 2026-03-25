@@ -14,7 +14,7 @@ interface Stat {
 }
 
 const STATS: Stat[] = [
-  { icon: Clock, value: 7, suffix: " jours", label: "Délai de livraison garanti" },
+  { icon: Clock, value: 15, suffix: " jours max", label: "Délai de livraison garanti" },
   { icon: TrendingUp, value: 3, suffix: "x", label: "Plus rapide qu'une agence" },
   { icon: ShieldCheck, value: 100, suffix: "%", label: "Code propriétaire" },
   { icon: Headphones, value: 24, suffix: "h", label: "Délai de réponse garanti" },
@@ -26,8 +26,33 @@ export default function SectionReassurance() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="border-y border-border bg-surface py-12">
-      <div ref={ref} className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 sm:grid-cols-2 md:grid-cols-4">
+    <section
+      className="relative overflow-hidden border-y border-border py-12"
+      style={{ background: "linear-gradient(135deg, #0A0A0A 0%, #0f1729 40%, #0A0A0A 100%)" }}
+    >
+      <div
+        className="pointer-events-none absolute -left-48 -top-48 h-96 w-96 rounded-full"
+        style={{ backgroundColor: "rgba(79,127,255,0.06)", filter: "blur(80px)" }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full"
+        style={{ backgroundColor: "rgba(123,97,255,0.05)", filter: "blur(80px)" }}
+        aria-hidden="true"
+      />
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-5"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.4)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#dots)" />
+      </svg>
+
+      <div ref={ref} className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 sm:grid-cols-2 md:grid-cols-4">
         {STATS.map((stat, i) => {
           const Icon = stat.icon;
           return (

@@ -5,11 +5,16 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-const OFFRES = [
-  "Pack Flash - dès 300€",
-  "Pack Vitrine - dès 500€",
-  "Pack IA Tech - dès 1000€",
-  "Abonnement Sérénité - 29€/mois",
+interface Offre {
+  label: string;
+  href: string;
+}
+
+const OFFRES: Offre[] = [
+  { label: "Pack Flash - dès 400€", href: "/offres#flash" },
+  { label: "Pack Vitrine - dès 650€", href: "/offres#vitrine" },
+  { label: "Pack IA Tech - dès 1200€", href: "/offres#iatech" },
+  { label: "Abonnement Sérénité - 49€/mois", href: "/offres" },
 ];
 
 const colTitleClass = "mb-4 font-mono text-xs tracking-widest text-muted";
@@ -56,8 +61,10 @@ export default function Footer() {
             <p className={colTitleClass}>Offres</p>
             <ul className="flex flex-col gap-3">
               {OFFRES.map((offre) => (
-                <li key={offre} className="font-sans text-sm text-muted">
-                  {offre}
+                <li key={offre.href}>
+                  <a href={offre.href} className={linkClass}>
+                    {offre.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -81,13 +88,13 @@ export default function Footer() {
 
         <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left">
           <p className="font-sans text-xs text-muted">
-            © 2025 Axiome Web Studio. Tous droits réservés.
+            © 2026 Axiome Web Studio. Tous droits réservés.
           </p>
           <div className="flex gap-4">
-            <a href="#" className="font-sans text-xs text-muted transition-colors duration-200 hover:text-primary">
+            <a href="/mentions-legales" className="font-sans text-xs text-muted transition-colors duration-200 hover:text-primary">
               Mentions légales
             </a>
-            <a href="#" className="font-sans text-xs text-muted transition-colors duration-200 hover:text-primary">
+            <a href="/politique-confidentialite" className="font-sans text-xs text-muted transition-colors duration-200 hover:text-primary">
               Politique de confidentialité
             </a>
           </div>
