@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -69,6 +70,20 @@ export default function SectionHero() {
 
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 text-center">
+      <Image
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80"
+        alt=""
+        fill
+        className="absolute inset-0 z-0 object-cover object-center opacity-40"
+        aria-hidden="true"
+        priority
+      />
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background: "linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.60) 50%, rgba(0,0,0,0.80) 100%)",
+        }}
+      />
       <BackgroundGrid />
 
       <div
