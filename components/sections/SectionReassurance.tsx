@@ -28,28 +28,28 @@ export default function SectionReassurance() {
   return (
     <section
       className="relative overflow-hidden border-y border-border py-12"
-      style={{ background: "linear-gradient(135deg, #0A0A0A 0%, #0f1729 40%, #0A0A0A 100%)" }}
+      style={{ backgroundColor: "#0a0f1e" }}
     >
       <div
-        className="pointer-events-none absolute -left-48 -top-48 h-96 w-96 rounded-full"
-        style={{ backgroundColor: "rgba(79,127,255,0.06)", filter: "blur(80px)" }}
+        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(79,127,255,0.12) 0%, transparent 70%)", filter: "blur(40px)" }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full"
-        style={{ backgroundColor: "rgba(123,97,255,0.05)", filter: "blur(80px)" }}
+        className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(123,97,255,0.10) 0%, transparent 70%)", filter: "blur(40px)" }}
         aria-hidden="true"
       />
       <svg
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-5"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.04]"
         aria-hidden="true"
       >
         <defs>
-          <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.4)" />
+          <pattern id="grid-dots" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.8)" />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#dots)" />
+        <rect width="100%" height="100%" fill="url(#grid-dots)" />
       </svg>
 
       <div ref={ref} className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 sm:grid-cols-2 md:grid-cols-4">
@@ -63,13 +63,13 @@ export default function SectionReassurance() {
               transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? i * 0.1 : 0 }}
               className={`flex flex-col items-center gap-3 text-center${i < STATS.length - 1 ? " md:border-r md:border-border" : ""}`}
             >
-              <div className="rounded-lg bg-accent/10 p-3">
+              <div className="rounded-lg p-3" style={{ backgroundColor: "rgba(79,127,255,0.08)" }}>
                 <Icon size={20} className="text-accent" />
               </div>
-              <span className="font-display text-3xl font-bold text-primary">
+              <span className="font-display text-3xl font-bold" style={{ color: "rgba(255,255,255,0.95)" }}>
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </span>
-              <span className="font-sans text-sm text-muted">{stat.label}</span>
+              <span className="font-sans text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>{stat.label}</span>
             </motion.div>
           );
         })}

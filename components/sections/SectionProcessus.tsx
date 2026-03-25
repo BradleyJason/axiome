@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, Fragment, useState, useEffect } from "react";
+import { useRef, useState, Fragment } from "react";
 import Image from "next/image";
-import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { MessageSquare, Layout, Code2, Rocket, LucideIcon } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
 import { useAnimationConfig } from "@/lib/useAnimationConfig";
@@ -21,41 +21,32 @@ const ETAPES: Etape[] = [
     decorNumber: "1",
     icon: MessageSquare,
     title: "Brief & audit",
-    description:
-      "On analyse votre secteur, vos concurrents et vos objectifs. Un formulaire simple suffit pour démarrer.",
+    description: "On analyse votre secteur, vos concurrents et vos objectifs. Un formulaire simple suffit pour démarrer.",
   },
   {
     number: "02",
     decorNumber: "2",
     icon: Layout,
     title: "Maquette validée",
-    description:
-      "Vous visualisez le résultat avant qu'une seule ligne de code soit écrite. 2 cycles de révisions inclus dans tous les packs.",
+    description: "Vous visualisez le résultat avant qu'une seule ligne de code soit écrite. 2 cycles de révisions inclus dans tous les packs.",
   },
   {
     number: "03",
     decorNumber: "3",
     icon: Code2,
     title: "Développement",
-    description:
-      "Construction du site composant par composant, avec des previews en direct accessibles à tout moment.",
+    description: "Construction du site composant par composant, avec des previews en direct accessibles à tout moment.",
   },
   {
     number: "04",
     decorNumber: "4",
     icon: Rocket,
     title: "Mise en ligne",
-    description:
-      "Déploiement sur Vercel, tests complets sur tous les appareils, et remise des accès.",
+    description: "Déploiement sur Vercel, tests complets sur tous les appareils, et remise des accès.",
   },
 ];
 
-interface EtapeCardProps {
-  etape: Etape;
-  index: number;
-}
-
-function EtapeCard({ etape, index }: EtapeCardProps) {
+function EtapeCard({ etape, index }: { etape: Etape; index: number }) {
   const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -71,10 +62,10 @@ function EtapeCard({ etape, index }: EtapeCardProps) {
       className="relative flex flex-col"
     >
       <span
-        className="pointer-events-none absolute font-display font-bold select-none"
+        className="pointer-events-none absolute select-none font-display font-bold"
         style={{
           fontSize: "7rem",
-          color: "rgba(255,255,255,0.02)",
+          color: "rgba(255,255,255,0.03)",
           top: "-20px",
           left: "-10px",
           lineHeight: 1,
@@ -86,7 +77,7 @@ function EtapeCard({ etape, index }: EtapeCardProps) {
       </span>
 
       <div className="relative z-10 flex flex-col">
-        <p className="mb-2 font-mono text-xs tracking-widest text-muted">
+        <p className="mb-2 font-mono text-xs tracking-widest" style={{ color: "rgba(255,255,255,0.45)" }}>
           {etape.number}
         </p>
 
@@ -96,26 +87,21 @@ function EtapeCard({ etape, index }: EtapeCardProps) {
           transition={{ duration: shouldAnimate ? 0.4 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="mb-4 w-fit cursor-default rounded-lg p-3 transition-colors duration-200"
+          className="mb-4 w-fit cursor-default rounded-lg p-3"
           style={{
-            backgroundColor: hovered
-              ? "rgba(79,127,255,0.20)"
-              : "rgba(79,127,255,0.10)",
-            boxShadow: hovered
-              ? "0 0 20px rgba(79,127,255,0.2)"
-              : "none",
+            backgroundColor: hovered ? "rgba(79,127,255,0.25)" : "rgba(79,127,255,0.15)",
+            boxShadow: hovered ? "0 0 20px rgba(79,127,255,0.25)" : "none",
             transform: hovered && shouldAnimate ? "scale(1.05)" : "scale(1)",
-            transition:
-              "background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+            transition: "background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
           }}
         >
           <Icon size={24} className="text-accent" />
         </motion.div>
 
-        <p className="mb-2 font-display text-lg font-semibold text-primary">
+        <p className="mb-2 font-display text-lg font-semibold" style={{ color: "rgba(255,255,255,0.92)" }}>
           {etape.title}
         </p>
-        <p className="font-sans text-sm leading-relaxed text-muted">
+        <p className="font-sans text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
           {etape.description}
         </p>
       </div>
@@ -128,54 +114,26 @@ export default function SectionProcessus() {
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-  }, []);
-
-  const enableParallax = !prefersReducedMotion && !isMobile;
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const imageY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    enableParallax ? ["0%", "20%"] : ["0%", "0%"]
-  );
-
   return (
-    <section ref={sectionRef} id="processus" className="relative overflow-hidden bg-surface px-6 py-24">
-      <motion.div
-        className="absolute inset-0 w-full h-full opacity-60"
-        style={{ y: imageY }}
-      >
+    <section
+      id="processus"
+      className="relative overflow-hidden px-6 py-24"
+      style={{ backgroundColor: "#080808" }}
+    >
+      <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80"
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=90"
           alt=""
           fill
+          sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center" }}
-          aria-hidden="true"
+          priority={false}
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.75) 100%)" }}
+          style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.72) 50%, rgba(0,0,0,0.82) 100%)" }}
         />
-      </motion.div>
-
-      <div
-        className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[300px] w-[900px] -translate-x-1/2 -translate-y-1/2"
-        style={{
-          backgroundColor: "rgba(123, 97, 255, 0.06)",
-          filter: "blur(160px)",
-        }}
-        aria-hidden="true"
-      />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
@@ -185,14 +143,19 @@ export default function SectionProcessus() {
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
+          <span
+            className="inline-block self-center rounded-full px-3 py-1 font-mono text-xs tracking-widest"
+            style={{ backgroundColor: "rgba(79,127,255,0.15)", color: "#7B9FFF" }}
+          >
+            PROCESSUS
+          </span>
           <RevealText>
-            <h2 className="font-display text-3xl font-bold text-primary">
+            <h2 className="font-display text-3xl font-bold" style={{ color: "rgba(255,255,255,0.95)" }}>
               De zéro à en ligne en 5 à 15 jours selon le pack
             </h2>
           </RevealText>
-          <p className="max-w-xl font-sans text-muted">
-            Un processus rodé, sans allers-retours inutiles. Vous fournissez
-            les contenus, on s&apos;occupe du reste.
+          <p className="max-w-xl font-sans text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
+            Un processus rodé, sans allers-retours inutiles. Vous fournissez les contenus, on s&apos;occupe du reste.
           </p>
         </motion.div>
 
@@ -209,14 +172,11 @@ export default function SectionProcessus() {
                 <EtapeCard etape={etape} index={i} />
               </div>
               {i < ETAPES.length - 1 && (
-                <div
-                  className="mt-8 flex w-10 shrink-0 items-center"
-                  aria-hidden="true"
-                >
+                <div className="mt-8 flex w-10 shrink-0 items-center" aria-hidden="true">
                   <div
                     className="w-full border-t-2 border-dashed"
-                    style={{ borderColor: "rgba(255,255,255,0.08)" }}
-                  />
+                    style={{ borderColor: "rgba(255,255,255,0.12)" }}
+                    />
                 </div>
               )}
             </Fragment>

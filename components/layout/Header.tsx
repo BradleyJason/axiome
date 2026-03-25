@@ -6,7 +6,6 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import MagneticButton from "@/components/ui/MagneticButton";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 interface NavLink {
   label: string;
@@ -23,21 +22,12 @@ const NAV_LINKS: NavLink[] = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isLight, setIsLight] = useState(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const check = () => setIsLight(document.documentElement.classList.contains("light"));
-    check();
-    const observer = new MutationObserver(check);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
   }, []);
 
   return (
@@ -47,10 +37,8 @@ export default function Header() {
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
       style={{
-        backgroundColor: isLight ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.85)",
-        borderBottom: scrolled
-          ? isLight ? "1px solid #E4E4E7" : "1px solid #1F1F1F"
-          : "1px solid transparent",
+        backgroundColor: "rgba(0,0,0,0.85)",
+        borderBottom: scrolled ? "1px solid #1F1F1F" : "1px solid transparent",
         transition: "border-color 0.2s ease, background-color 0.2s ease",
       }}
     >
@@ -63,7 +51,7 @@ export default function Header() {
           </svg>
           <span
             className="font-display text-xl font-bold"
-            style={{ color: isLight ? "#09090B" : "#F0F0F0" }}
+            style={{ color: "#F0F0F0" }}
           >
             Axiome<span className="text-accent">.</span>
           </span>
@@ -75,7 +63,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className="font-sans text-sm transition-colors duration-200 hover:text-primary"
-              style={{ color: isLight ? "#71717A" : "rgba(255,255,255,0.70)" }}
+              style={{ color: "rgba(255,255,255,0.70)" }}
             >
               {link.label}
             </a>
@@ -83,7 +71,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <ThemeToggle />
           <MagneticButton className="hidden md:block">
             <a
               href="#contact"
@@ -96,7 +83,8 @@ export default function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             className="transition-colors duration-200 hover:text-primary md:hidden"
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            style={{ color: isLight ? "#71717A" : "rgba(255,255,255,0.60)" }}
+            style={{ color: "rgba(255,255,255,0.60)" }}
+            suppressHydrationWarning
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

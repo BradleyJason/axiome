@@ -93,7 +93,7 @@ function PackCard({ pack, index }: { pack: Pack; index: number }) {
       transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.12 : 0 }}
       className="relative flex flex-col rounded-2xl border p-8"
       style={{
-        borderColor: pack.highlight ? pack.accent + "60" : "#1F1F1F",
+        borderColor: pack.highlight ? (pack.accent + "60") : "#1F1F1F",
         backgroundColor: pack.highlight ? "rgba(79,127,255,0.04)" : "#111111",
       }}
     >
@@ -106,25 +106,26 @@ function PackCard({ pack, index }: { pack: Pack; index: number }) {
         </span>
       )}
 
-      <p className="mb-2 font-mono text-xs tracking-widest" style={{ color: pack.accent }}>
+      <p className="mb-2 font-mono text-xs tracking-widest" style={{ color: "#4F7FFF" }}>
         {pack.eyebrow}
       </p>
-      <h3 className="mb-1 font-display text-2xl font-bold text-primary">{pack.title}</h3>
-      <p className="mb-1 font-display text-xl font-semibold text-primary">{pack.prix}</p>
-      <p className="mb-5 font-mono text-xs text-muted">{pack.delai}</p>
+      <h3 className="mb-1 font-display text-2xl font-bold" style={{ color: "#F0F0F0" }}>{pack.title}</h3>
+      <p className="mb-1 font-display text-xl font-semibold" style={{ color: "#F0F0F0" }}>{pack.prix}</p>
+      <p className="mb-5 font-mono text-xs" style={{ color: "#888888" }}>{pack.delai}</p>
 
       <ul className="mb-5 flex flex-col gap-2">
         {pack.inclus.map((item) => (
-          <li key={item} className="flex items-start gap-2 font-sans text-sm text-muted">
+          <li key={item} className="flex items-start gap-2 font-sans text-sm">
             <Check size={15} className="mt-0.5 shrink-0 text-accent" />
-            <span>{item}</span>
+            <span style={{ color: "#AAAAAA" }}>{item}</span>
           </li>
         ))}
       </ul>
 
       <Link
         href="/offres"
-        className="mb-5 flex items-center gap-1 font-sans text-xs text-muted transition-colors duration-200 hover:text-accent"
+        className="mb-5 flex items-center gap-1 font-sans text-xs transition-colors duration-200 hover:text-accent"
+        style={{ color: "#888888" }}
       >
         Voir le détail complet
         <ArrowRight size={13} />
@@ -134,11 +135,12 @@ function PackCard({ pack, index }: { pack: Pack; index: number }) {
         href={pack.ctaHref}
         className="mt-auto block rounded-lg px-6 py-3 text-center font-sans font-medium transition-colors duration-200"
         style={pack.ctaPrimary ? {
-          backgroundColor: pack.accent,
+          backgroundColor: "#4F7FFF",
           color: "#fff",
         } : {
           border: "1px solid #1F1F1F",
           color: "#F0F0F0",
+          backgroundColor: "transparent",
         }}
       >
         {pack.ctaLabel}
@@ -157,7 +159,7 @@ export default function SectionServices() {
   const ctaInView = useInView(ctaRef, { once: true, margin: "-80px" });
 
   return (
-    <section id="offres" className="relative overflow-hidden bg-base px-6 py-24">
+    <section id="offres" className="relative overflow-hidden px-6 py-24" style={{ backgroundColor: "#080808" }}>
       <div
         className="pointer-events-none absolute left-1/2 top-0 z-0 h-[400px] w-[800px] -translate-x-1/2"
         style={{ backgroundColor: "rgba(79,127,255,0.04)", filter: "blur(120px)" }}
@@ -178,10 +180,10 @@ export default function SectionServices() {
           >
             OFFRES
           </span>
-          <h2 className="font-display text-3xl font-bold text-primary">
+          <h2 className="font-display text-3xl font-bold" style={{ color: "#F0F0F0" }}>
             Des offres pensées pour les vrais besoins
           </h2>
-          <p className="max-w-xl font-sans text-muted">
+          <p className="max-w-xl font-sans" style={{ color: "#888888" }}>
             Prix clairs, délais tenus, code propriétaire. Aucun abonnement imposé, aucune surprise.
           </p>
         </motion.div>
@@ -201,7 +203,8 @@ export default function SectionServices() {
         >
           <Link
             href="/offres"
-            className="flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-sans text-sm font-medium text-primary transition-colors duration-200 hover:border-accent hover:text-accent"
+            className="flex items-center gap-2 rounded-lg border px-6 py-3 font-sans text-sm font-medium transition-colors duration-200 hover:border-accent hover:text-accent"
+            style={{ borderColor: "#1F1F1F", color: "#AAAAAA" }}
           >
             Comparer toutes les offres en détail
             <ArrowRight size={16} />
@@ -214,21 +217,28 @@ export default function SectionServices() {
           animate={shouldAnimate ? (maintenanceInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }) : { opacity: 1, y: 0 }}
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? 0.3 : 0 }}
           className="mt-6 flex flex-col items-center gap-3 rounded-2xl border px-8 py-6 text-center"
-          style={{ backgroundColor: "#111111", borderColor: "rgba(79,127,255,0.2)" }}
+          style={{
+            backgroundColor: "#111111",
+            borderColor: "rgba(79,127,255,0.2)",
+          }}
         >
           <Shield size={20} className="text-accent" />
-          <p className="font-display text-lg font-semibold text-primary">
+          <p className="font-display text-lg font-semibold" style={{ color: "#F0F0F0" }}>
             Abonnement Sérénité - 49€ HT/mois
           </p>
-          <p className="max-w-lg font-sans text-sm text-muted">
+          <p className="max-w-lg font-sans text-sm" style={{ color: "#888888" }}>
             Sans engagement. Hébergement Vercel, SSL, mises à jour de sécurité, 45 min de modifications incluses chaque mois.
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             {PILLS.map((pill) => (
               <span
                 key={pill}
-                className="rounded-full px-3 py-1 font-mono text-xs text-muted"
-                style={{ backgroundColor: "rgba(79,127,255,0.06)", border: "1px solid rgba(79,127,255,0.15)" }}
+                className="rounded-full px-3 py-1 font-mono text-xs"
+                style={{
+                  backgroundColor: "rgba(79,127,255,0.06)",
+                  border: "1px solid rgba(79,127,255,0.15)",
+                  color: "#888888",
+                }}
               >
                 {pill}
               </span>

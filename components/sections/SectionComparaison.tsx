@@ -57,6 +57,8 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
 
+  const borderBottom = isLast ? "none" : "1px solid #1F1F1F";
+
   return (
     <motion.div
       ref={ref}
@@ -66,8 +68,8 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
       className="grid grid-cols-3"
     >
       <div
-        className="flex items-center px-3 py-3 font-sans text-xs text-muted md:px-6 md:py-4 md:text-sm"
-        style={{ borderBottom: isLast ? "none" : "1px solid #1F1F1F" }}
+        className="flex items-center px-3 py-3 font-sans text-xs md:px-6 md:py-4 md:text-sm"
+        style={{ borderBottom, color: "var(--text-secondary)" }}
       >
         {critere.label}
       </div>
@@ -75,21 +77,21 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
       <div
         className="flex min-w-[120px] items-center gap-2 px-3 py-3 md:min-w-[280px] md:px-6 md:py-4"
         style={{
-          backgroundColor: "rgba(79,127,255,0.05)",
+          backgroundColor: "var(--accent-subtle)",
           borderLeft: "1px solid rgba(79,127,255,0.30)",
           borderRight: "1px solid rgba(79,127,255,0.30)",
-          borderBottom: isLast ? "none" : "1px solid #1F1F1F",
+          borderBottom,
         }}
       >
         <Check size={14} className="shrink-0 text-accent" aria-hidden="true" />
-        <span className="font-sans text-xs font-medium text-primary md:text-sm">
+        <span className="font-sans text-xs font-medium md:text-sm" style={{ color: "var(--text-primary)" }}>
           {critere.axiome}
         </span>
       </div>
 
       <div
         className="flex min-w-[120px] items-center gap-2 px-3 py-3 md:min-w-[280px] md:px-6 md:py-4"
-        style={{ borderBottom: isLast ? "none" : "1px solid #1F1F1F" }}
+        style={{ borderBottom }}
       >
         <X
           size={14}
@@ -97,7 +99,7 @@ function LigneCritere({ critere, index, isLast }: LigneProps) {
           style={{ color: "rgba(136,136,136,0.50)" }}
           aria-hidden="true"
         />
-        <span className="font-sans text-xs text-muted md:text-sm">{critere.agence}</span>
+        <span className="font-sans text-xs md:text-sm" style={{ color: "var(--text-muted)" }}>{critere.agence}</span>
       </div>
     </motion.div>
   );
@@ -111,7 +113,8 @@ export default function SectionComparaison() {
   return (
     <section
       id="comparaison"
-      className="relative overflow-hidden bg-base py-24"
+      className="relative overflow-hidden py-24"
+      style={{ backgroundColor: "var(--bg)" }}
     >
       <div
         className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2"
@@ -134,24 +137,24 @@ export default function SectionComparaison() {
             Pourquoi Axiome
           </span>
           <RevealText>
-            <h2 className="font-display text-3xl font-bold text-primary">
+            <h2 className="font-display text-3xl font-bold" style={{ color: "var(--text-primary)" }}>
               Ce qui nous différencie
             </h2>
           </RevealText>
-          <p className="max-w-xl font-sans text-muted">
+          <p className="max-w-xl font-sans" style={{ color: "var(--text-muted)" }}>
             Une comparaison honnête.
           </p>
         </motion.div>
 
         <div className="overflow-x-auto">
-        <div className="min-w-[480px] overflow-hidden rounded-xl border border-border">
-          <div className="grid grid-cols-3 border-b border-border">
-            <div className="px-3 py-3 font-sans text-xs text-muted md:px-6 md:py-4" />
+        <div className="min-w-[480px] overflow-hidden rounded-xl border" style={{ borderColor: "var(--bg-border)" }}>
+          <div className="grid grid-cols-3" style={{ borderBottom: "1px solid var(--bg-border)" }}>
+            <div className="px-3 py-3 font-sans text-xs md:px-6 md:py-4" style={{ color: "var(--text-muted)" }} />
 
             <div
               className="flex flex-col items-center justify-center px-3 py-4 md:px-6 md:py-5"
               style={{
-                backgroundColor: "rgba(79,127,255,0.05)",
+                backgroundColor: "var(--accent-subtle)",
                 borderLeft: "1px solid rgba(79,127,255,0.30)",
                 borderRight: "1px solid rgba(79,127,255,0.30)",
               }}
@@ -170,7 +173,7 @@ export default function SectionComparaison() {
             </div>
 
             <div className="flex items-center justify-center px-3 py-4 md:px-6 md:py-5">
-              <span className="font-sans text-xs text-muted md:text-sm">
+              <span className="font-sans text-xs md:text-sm" style={{ color: "var(--text-muted)" }}>
                 Agence classique
               </span>
             </div>
@@ -206,7 +209,7 @@ export default function SectionComparaison() {
               </MagneticButton>
             </div>
 
-            <div className="rounded-b-xl bg-surface" />
+            <div className="rounded-b-xl" style={{ backgroundColor: "var(--bg-surface)" }} />
           </div>
         </div>
         </div>

@@ -19,7 +19,7 @@ const CONTACT_INFOS: ContactInfo[] = [
 ];
 
 const inputBase =
-  "w-full rounded-md border bg-base px-4 py-3 font-sans text-sm text-primary outline-none placeholder:text-muted";
+  "w-full rounded-md border px-4 py-3 font-sans text-sm outline-none placeholder:text-muted";
 
 const labelClass = "mb-2 block font-mono text-xs tracking-widest text-muted";
 
@@ -48,8 +48,10 @@ interface FocusableInputProps {
 function useFieldStyle({ error }: FocusableInputProps) {
   const [focused, setFocused] = useState(false);
   const style = {
-    borderColor: error ? "#FF5F57" : focused ? "#4F7FFF" : "#1F1F1F",
+    borderColor: error ? "#FF5F57" : focused ? "var(--accent)" : "var(--bg-border)",
     boxShadow: focused ? "0 0 0 3px rgba(79,127,255,0.1)" : "none",
+    backgroundColor: "var(--bg-surface)",
+    color: "var(--text-primary)",
     transition: "border-color 0.2s ease, box-shadow 0.2s ease",
   };
   return { style, onFocus: () => setFocused(true), onBlur: () => setFocused(false) };
@@ -68,15 +70,15 @@ function ContactInfoCard({ info }: { info: ContactInfo }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        backgroundColor: "#080808",
-        border: `1px solid ${hovered ? "rgba(79,127,255,0.3)" : "#1F1F1F"}`,
+        backgroundColor: "var(--bg-card)",
+        border: `1px solid ${hovered ? "rgba(79,127,255,0.3)" : "var(--bg-border)"}`,
         transition: "border-color 0.2s ease",
       }}
     >
       <Icon size={18} className="mt-0.5 shrink-0 text-accent" />
       <div>
-        <p className="font-mono text-xs tracking-widest text-muted">{info.label}</p>
-        <p className="mt-1 font-sans text-sm text-primary">{info.value}</p>
+        <p className="font-mono text-xs tracking-widest" style={{ color: "var(--text-secondary)" }}>{info.label}</p>
+        <p className="mt-1 font-sans text-sm" style={{ color: "var(--text-primary)" }}>{info.value}</p>
       </div>
     </div>
   );
@@ -146,7 +148,7 @@ export default function SectionContact() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-surface px-6 py-24">
+    <section id="contact" className="relative overflow-hidden px-6 py-24" style={{ backgroundColor: "var(--bg)" }}>
       <div
         className="hidden md:block pointer-events-none absolute z-0"
         style={{
@@ -169,15 +171,18 @@ export default function SectionContact() {
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
-          <span className="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">
+          <span
+            className="inline-block rounded-full px-3 py-1 font-mono text-xs tracking-widest"
+            style={{ backgroundColor: "var(--accent-subtle)", color: "var(--accent)" }}
+          >
             Contact
           </span>
           <RevealText>
-            <h2 className="font-display text-3xl font-bold text-primary">
+            <h2 className="font-display text-3xl font-bold" style={{ color: "var(--text-primary)" }}>
               Démarrons votre projet
             </h2>
           </RevealText>
-          <p className="max-w-xl font-sans text-muted">
+          <p className="max-w-xl font-sans" style={{ color: "var(--text-muted)" }}>
             Décrivez votre besoin en quelques lignes. Je reviens vers vous sous
             24h avec une première estimation.
           </p>
@@ -385,7 +390,7 @@ export default function SectionContact() {
 
             <blockquote className="border-l-2 border-accent pl-4">
               <Quote size={16} className="mb-2" style={{ color: "rgba(79,127,255,0.4)" }} />
-              <p className="font-sans text-base italic leading-relaxed text-muted">
+              <p className="font-sans text-base italic leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                 Un bon site web, ce n&apos;est pas une dépense. C&apos;est le
                 commercial qui travaille pour vous 24h/24.
               </p>

@@ -156,15 +156,16 @@ function PackCard({ pack, index }: { pack: Pack; index: number }) {
       initial={shouldAnimate ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
       animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }) : { opacity: 1, y: 0 }}
       transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.12 : 0 }}
-      className="relative flex flex-col rounded-2xl border p-8"
+      className={`relative flex flex-col rounded-2xl border p-8${pack.badge ? " pt-12" : ""}`}
       style={{
         borderColor: pack.highlight ? pack.accent + "60" : "#1F1F1F",
         backgroundColor: pack.highlight ? "rgba(79,127,255,0.04)" : "#111111",
+        zIndex: pack.highlight ? 10 : 0,
       }}
     >
       {pack.badge && (
         <span
-          className="absolute -top-3 left-8 rounded-full px-3 py-1 font-mono text-xs font-semibold text-white"
+          className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-4 py-1.5 font-mono text-xs font-medium text-white"
           style={{ backgroundColor: pack.accent }}
         >
           {pack.badge}
@@ -211,12 +212,24 @@ function PackCard({ pack, index }: { pack: Pack; index: number }) {
           {pack.tableau.map((row, i) => (
             <div
               key={row.niveau}
-              className="flex items-center justify-between px-4 py-2.5 font-sans text-sm"
-              style={{ backgroundColor: i % 2 === 0 ? "#111111" : "#0d0d0d" }}
+              className="flex flex-row items-start gap-3 px-4 py-3 font-sans"
+              style={{
+                backgroundColor: i % 2 === 0 ? "#111111" : "#0d0d0d",
+                borderBottom: i < pack.tableau!.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none",
+              }}
             >
-              <span className="font-semibold text-primary">{row.niveau}</span>
-              <span className="text-muted">{row.desc}</span>
-              <span className="font-mono text-xs" style={{ color: pack.accent }}>{row.prix}</span>
+              <span className="w-[28%] shrink-0 text-sm font-medium text-primary whitespace-nowrap">
+                {row.niveau}
+              </span>
+              <span className="min-w-0 flex-1 text-sm leading-snug text-muted">
+                {row.desc}
+              </span>
+              <span
+                className="w-[18%] shrink-0 text-right font-mono text-sm font-semibold whitespace-nowrap"
+                style={{ color: pack.accent }}
+              >
+                {row.prix}
+              </span>
             </div>
           ))}
         </div>
@@ -285,7 +298,7 @@ export default function OffresContent() {
       </section>
 
       {/* Packs */}
-      <section className="relative overflow-hidden bg-base px-6 pb-16">
+      <section className="relative bg-base px-6 pb-16">
         <motion.div
           ref={packsRef}
           initial={shouldAnimate ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}

@@ -67,7 +67,7 @@ function AccordionItem({ item, index, isOpen, onToggle }: AccordionItemProps) {
       initial={shouldAnimate ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
       animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }) : { opacity: 1, y: 0 }}
       transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.08 : 0 }}
-      className="border-b border-border"
+      style={{ borderBottom: `1px solid ${isOpen ? "var(--accent)" : "var(--bg-border)"}` }}
     >
       <button
         onClick={onToggle}
@@ -88,7 +88,7 @@ function AccordionItem({ item, index, isOpen, onToggle }: AccordionItemProps) {
           >
             {padIndex(index)}
           </span>
-          <span className="font-display text-base font-semibold text-primary">
+          <span className="font-display text-base font-semibold" style={{ color: "var(--text-primary)" }}>
             {item.question}
           </span>
         </span>
@@ -96,7 +96,7 @@ function AccordionItem({ item, index, isOpen, onToggle }: AccordionItemProps) {
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
           className="shrink-0 transition-colors duration-200"
-          style={{ color: hovered ? "#4F7FFF" : "#888888" }}
+          style={{ color: "var(--accent)" }}
         >
           <ChevronDown size={20} />
         </motion.span>
@@ -112,8 +112,8 @@ function AccordionItem({ item, index, isOpen, onToggle }: AccordionItemProps) {
             className="overflow-hidden"
           >
             <p
-              className="pb-5 pl-4 font-sans text-sm leading-relaxed text-muted md:pl-10"
-              style={{ borderLeft: "2px solid rgba(79,127,255,0.4)" }}
+              className="pb-5 pl-4 font-sans text-sm leading-relaxed md:pl-10"
+              style={{ borderLeft: "2px solid rgba(79,127,255,0.4)", color: "var(--text-secondary)" }}
             >
               {item.reponse}
             </p>
@@ -131,7 +131,7 @@ export default function SectionFAQ() {
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-base px-6 py-24">
+    <section id="faq" className="relative overflow-hidden px-6 py-24" style={{ backgroundColor: "var(--bg)" }}>
       <div
         className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2"
         style={{
@@ -141,6 +141,21 @@ export default function SectionFAQ() {
         aria-hidden="true"
       />
 
+      <div
+        className="pointer-events-none absolute right-8 top-1/2 select-none font-display font-bold"
+        style={{
+          fontSize: "320px",
+          opacity: 0.025,
+          color: "var(--text-primary)",
+          transform: "translateY(-50%)",
+          zIndex: 0,
+          lineHeight: 1,
+        }}
+        aria-hidden="true"
+      >
+        ?
+      </div>
+
       <div className="relative z-10 mx-auto max-w-3xl">
         <motion.div
           ref={headerRef}
@@ -149,15 +164,18 @@ export default function SectionFAQ() {
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="mb-16 flex flex-col items-center gap-4 text-center"
         >
-          <span className="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">
+          <span
+            className="inline-block rounded-full px-3 py-1 font-mono text-xs tracking-widest"
+            style={{ backgroundColor: "var(--accent-subtle)", color: "var(--accent)" }}
+          >
             FAQ
           </span>
           <RevealText>
-            <h2 className="font-display text-3xl font-bold text-primary">
+            <h2 className="font-display text-3xl font-bold" style={{ color: "var(--text-primary)" }}>
               Questions fréquentes
             </h2>
           </RevealText>
-          <p className="max-w-xl font-sans text-muted">
+          <p className="max-w-xl font-sans" style={{ color: "var(--text-muted)" }}>
             Tout ce que vous voulez savoir avant de vous lancer.
           </p>
         </motion.div>

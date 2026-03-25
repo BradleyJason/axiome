@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import RevealText from "@/components/ui/RevealText";
 import { useAnimationConfig } from "@/lib/useAnimationConfig";
@@ -82,48 +82,25 @@ export default function SectionAPropos() {
   const statsRef = useRef<HTMLDivElement>(null);
   const statsInView = useInView(statsRef, { once: true, margin: "-100px" });
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-  }, []);
-
-  const enableParallax = !prefersReducedMotion && !isMobile;
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const imageY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    enableParallax ? ["0%", "20%"] : ["0%", "0%"]
-  );
-
   return (
-    <section ref={sectionRef} id="apropos" className="relative overflow-hidden bg-surface px-6 py-24">
-      <motion.div
-        className="absolute inset-0 w-full h-full opacity-50"
-        style={{ y: imageY }}
-      >
+    <section id="apropos" className="relative overflow-hidden px-6 py-24" style={{ backgroundColor: "#0a0f1e" }}>
+      <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80"
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=90"
           alt=""
           fill
+          sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center" }}
-          aria-hidden="true"
+          priority={false}
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg, rgba(0,0,0,0.90) 0%, rgba(15,23,40,0.85) 100%)" }}
+          style={{ background: "linear-gradient(to bottom, rgba(10,15,30,0.88) 0%, rgba(10,15,30,0.82) 100%)" }}
         />
-      </motion.div>
+      </div>
 
       <div
-        className="hidden md:block pointer-events-none absolute z-0"
+        className="hidden md:block pointer-events-none absolute z-[1]"
         style={{
           width: "400px",
           height: "400px",
@@ -143,27 +120,27 @@ export default function SectionAPropos() {
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
           className="flex flex-col"
         >
-          <span className="mb-4 inline-block self-start rounded-full bg-accent/10 px-3 py-1 font-mono text-xs tracking-widest text-accent">
+          <span className="mb-4 inline-block self-start rounded-full px-3 py-1 font-mono text-xs tracking-widest" style={{ backgroundColor: "rgba(79,127,255,0.15)", color: "#7B9FFF" }}>
             Le fondateur
           </span>
 
           <RevealText className="mb-8">
-            <h2 className="font-display text-3xl font-bold text-primary">
+            <h2 className="font-display text-3xl font-bold" style={{ color: "rgba(255,255,255,0.95)" }}>
               Pourquoi Axiome ?
             </h2>
           </RevealText>
 
           <div className="flex flex-col gap-4">
             <p
-              className="font-sans leading-relaxed text-muted pl-4"
-              style={{ borderLeft: "2px solid rgba(79,127,255,0.3)" }}
+              className="font-sans leading-relaxed pl-4"
+              style={{ borderLeft: "2px solid rgba(79,127,255,0.3)", color: "rgba(255,255,255,0.60)" }}
             >
               Je m&apos;appelle Jason. Je suis étudiant ingénieur en fin de
               cycle Data & IA, et j&apos;ai fondé Axiome avec une conviction
               simple : les petites entreprises méritent des sites aussi bien
               construits que ceux des grandes marques.
             </p>
-            <p className="font-sans leading-relaxed text-muted">
+            <p className="font-sans leading-relaxed" style={{ color: "rgba(255,255,255,0.60)" }}>
               La plupart des agences web facturent l&apos;attente autant que le
               travail. Chez Axiome, j&apos;utilise les outils IA de dernière
               génération pour aller droit au but : un site moderne, performant,
@@ -180,7 +157,7 @@ export default function SectionAPropos() {
               </span>
               .
             </p>
-            <p className="font-sans leading-relaxed text-muted">
+            <p className="font-sans leading-relaxed" style={{ color: "rgba(255,255,255,0.60)" }}>
               Chaque projet est traité avec la rigueur d&apos;un ingénieur et
               l&apos;oeil d&apos;un designer. Pas de template revendu, pas de
               code jetable.
@@ -200,8 +177,12 @@ export default function SectionAPropos() {
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? 0.15 : 0 }}
         >
           <div
-            className="w-full rounded-xl border border-border bg-base p-6"
-            style={{ boxShadow: "0 20px 60px rgba(79,127,255,0.08)" }}
+            className="w-full rounded-xl p-6"
+            style={{
+              backgroundColor: "rgba(0,0,0,0.5)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              boxShadow: "0 20px 60px rgba(79,127,255,0.08)",
+            }}
           >
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -209,7 +190,7 @@ export default function SectionAPropos() {
                 <span className="h-[10px] w-[10px] rounded-full bg-[#FEBC2E]" />
                 <span className="h-[10px] w-[10px] rounded-full bg-[#28C840]" />
               </div>
-              <span className="font-mono text-xs text-muted">axiome.sh</span>
+              <span className="font-mono text-xs" style={{ color: "rgba(255,255,255,0.40)" }}>axiome.sh</span>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -263,15 +244,15 @@ function StatCard({ stat, index, inView, shouldAnimate }: StatCardProps) {
       onMouseLeave={() => setHovered(false)}
       className="flex flex-1 flex-col rounded-lg p-4"
       style={{
-        backgroundColor: "#111111",
-        border: `1px solid ${hovered ? "rgba(79,127,255,0.3)" : "#1F1F1F"}`,
+        backgroundColor: "rgba(0,0,0,0.4)",
+        border: `1px solid ${hovered ? "rgba(79,127,255,0.3)" : "rgba(255,255,255,0.08)"}`,
         transition: "border-color 0.2s ease",
       }}
     >
-      <span className="font-display text-3xl font-bold text-primary">
+      <span className="font-display text-3xl font-bold" style={{ color: "rgba(255,255,255,0.95)" }}>
         <AnimatedCounter value={stat.value} suffix={stat.suffix} />
       </span>
-      <span className="mt-1 font-sans text-xs text-muted">{stat.label}</span>
+      <span className="mt-1 font-sans text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>{stat.label}</span>
     </motion.div>
   );
 }

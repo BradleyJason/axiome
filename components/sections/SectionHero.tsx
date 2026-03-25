@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -68,15 +67,6 @@ function BackgroundGrid() {
 
 export default function SectionHero() {
   const { shouldAnimate } = useAnimationConfig();
-  const [isLight, setIsLight] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsLight(document.documentElement.classList.contains("light"));
-    check();
-    const observer = new MutationObserver(check);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 text-center">
@@ -84,16 +74,14 @@ export default function SectionHero() {
         src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80"
         alt=""
         fill
-        className="absolute inset-0 z-0 object-cover object-center opacity-40"
+        className="absolute inset-0 z-0 object-cover object-center opacity-60"
         aria-hidden="true"
         priority
       />
       <div
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
-          background: isLight
-            ? "linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.40) 50%, rgba(255,255,255,0.55) 100%)"
-            : "linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.60) 50%, rgba(0,0,0,0.80) 100%)",
+          background: "linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.60) 50%, rgba(0,0,0,0.80) 100%)",
         }}
       />
       <BackgroundGrid />
@@ -141,10 +129,7 @@ export default function SectionHero() {
         <FadeUp delay={0}>
           <span
             className="inline-flex items-center gap-2 rounded-sm border px-3 py-1 font-mono text-xs tracking-widest uppercase"
-            style={isLight
-              ? { borderColor: "#D4D4D8", color: "#52525B" }
-              : { borderColor: "#1F1F1F", color: "#888888" }
-            }
+            style={{ borderColor: "#1F1F1F", color: "#888888" }}
           >
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
@@ -157,7 +142,7 @@ export default function SectionHero() {
         <FadeUp delay={0.15}>
           <h1
             className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl"
-            style={{ color: isLight ? "#09090B" : "#F0F0F0" }}
+            style={{ color: "#F0F0F0" }}
           >
             Un site professionnel, moderne et performant.{" "}
             <span
@@ -177,7 +162,7 @@ export default function SectionHero() {
         <FadeUp delay={0.25}>
           <p
             className="max-w-xl font-sans text-lg leading-relaxed"
-            style={{ color: isLight ? "#71717A" : "#888888" }}
+            style={{ color: "#888888" }}
           >
             Axiome conçoit des sites web pour artisans, commercants et TPE.
             La qualité technique des grandes agences, livrée en 2 semaines maximum.
@@ -217,6 +202,7 @@ export default function SectionHero() {
           className="cursor-pointer"
           animate={shouldAnimate ? { y: [0, 8, 0] } : {}}
           transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity }}
+          suppressHydrationWarning
         >
           <ChevronDown size={20} className="text-muted" />
         </motion.button>
