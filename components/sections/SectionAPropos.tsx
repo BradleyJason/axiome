@@ -83,7 +83,7 @@ export default function SectionAPropos() {
   const statsInView = useInView(statsRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="apropos" className="relative overflow-hidden px-6 py-24" style={{ backgroundColor: "#0a0f1e" }}>
+    <section id="apropos" className="relative overflow-hidden px-6 py-14 md:py-24" style={{ backgroundColor: "#0a0f1e" }}>
       <div className="absolute inset-0" aria-hidden="true">
         <Image
           src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=90"
@@ -113,7 +113,7 @@ export default function SectionAPropos() {
         aria-hidden="true"
       />
 
-      <div ref={ref} className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-16 md:grid-cols-2">
+      <div ref={ref} className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-8 md:gap-16 md:grid-cols-2">
         <motion.div
           initial={shouldAnimate ? { opacity: 0, x: -20 } : { opacity: 1, x: 0 }}
           animate={shouldAnimate ? (inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }) : { opacity: 1, x: 0 }}
@@ -164,7 +164,7 @@ export default function SectionAPropos() {
             </p>
           </div>
 
-          <div ref={statsRef} className="mt-10 flex gap-4">
+          <div ref={statsRef} className="mt-10 grid grid-cols-3 gap-2 md:flex md:gap-4">
             {STATS.map((stat, i) => (
               <StatCard key={stat.label} stat={stat} index={i} inView={statsInView} shouldAnimate={shouldAnimate} />
             ))}
@@ -242,17 +242,17 @@ function StatCard({ stat, index, inView, shouldAnimate }: StatCardProps) {
       transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.1 : 0 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="flex flex-1 flex-col rounded-lg p-4"
+      className="flex flex-col rounded-lg p-3 md:p-4"
       style={{
         backgroundColor: "rgba(0,0,0,0.4)",
         border: `1px solid ${hovered ? "rgba(79,127,255,0.3)" : "rgba(255,255,255,0.08)"}`,
         transition: "border-color 0.2s ease",
       }}
     >
-      <span className="font-display text-3xl font-bold" style={{ color: "rgba(255,255,255,0.95)" }}>
+      <span className="font-display text-2xl md:text-3xl font-bold" style={{ color: "rgba(255,255,255,0.95)" }}>
         <AnimatedCounter value={stat.value} suffix={stat.suffix} />
       </span>
-      <span className="mt-1 font-sans text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>{stat.label}</span>
+      <span className="mt-1 font-sans text-[10px] leading-tight md:text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>{stat.label}</span>
     </motion.div>
   );
 }

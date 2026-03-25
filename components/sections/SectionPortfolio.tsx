@@ -225,7 +225,7 @@ export default function SectionPortfolio() {
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="portfolio" className="relative overflow-hidden px-6 py-24 bg-base">
+    <section id="portfolio" className="relative overflow-hidden px-6 py-14 md:py-24 bg-base">
       <div
         className="hidden md:block pointer-events-none absolute left-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
         style={{
@@ -249,14 +249,24 @@ export default function SectionPortfolio() {
           initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
           animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
-          className="mb-16 flex flex-col items-center gap-4 text-center"
+          className="mb-8 md:mb-16 flex flex-col items-center gap-2 md:gap-4 text-center"
         >
+          <span
+            className="font-mono text-xs tracking-widest rounded-full border px-3 py-1"
+            style={{
+              color: "rgba(79,127,255,0.90)",
+              borderColor: "rgba(79,127,255,0.25)",
+              backgroundColor: "rgba(79,127,255,0.08)",
+            }}
+          >
+            RÉALISATIONS
+          </span>
           <RevealText>
-            <h2 className="font-display text-3xl font-bold" style={{ color: "#F0F0F0" }}>
+            <h2 className="font-display text-3xl font-bold text-primary">
               Quelques réalisations
             </h2>
           </RevealText>
-          <p className="max-w-xl font-sans" style={{ color: "#888888" }}>
+          <p className="max-w-xl font-sans text-muted">
             Trois secteurs, trois univers visuels, une même exigence technique.
           </p>
         </motion.div>

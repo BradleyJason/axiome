@@ -69,12 +69,12 @@ export default function CTAFlottant() {
                   exit: { opacity: 0, x: 100, transition: { duration: 0.3, ease: "easeIn" } },
                 }
           }
-          className="fixed bottom-6 left-6 z-50"
+          className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-50"
         >
           <MagneticButton>
             <a
               href="#contact"
-              className="flex flex-col rounded-xl bg-accent px-5 py-3 transition-colors duration-200 hover:bg-accent-hover"
+              className="flex flex-col rounded-lg md:rounded-xl bg-accent px-3 py-2 md:px-5 md:py-3 transition-colors duration-200 hover:bg-accent-hover"
               style={{ boxShadow: "0 8px 30px rgba(79,127,255,0.35)" }}
               suppressHydrationWarning
             >
@@ -82,7 +82,7 @@ export default function CTAFlottant() {
                 Démarrer mon projet
                 <ArrowRight size={16} aria-hidden="true" />
               </span>
-              <span className="mt-0.5 font-mono text-xs text-white/60">
+              <span className="mt-0.5 hidden sm:block font-mono text-xs text-white/60">
                 Réponse sous 24h
               </span>
             </a>

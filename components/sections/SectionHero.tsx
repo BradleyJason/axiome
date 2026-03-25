@@ -69,7 +69,7 @@ export default function SectionHero() {
   const { shouldAnimate } = useAnimationConfig();
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 text-center">
+    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 md:pt-32 text-center">
       <Image
         src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80"
         alt=""
@@ -125,7 +125,7 @@ export default function SectionHero() {
         transition={{ duration: 4, ease: "easeInOut", repeat: Infinity, delay: 2 }}
       />
 
-      <div className="relative z-10 flex max-w-3xl flex-col items-center gap-8">
+      <div className="relative z-10 flex max-w-3xl flex-col items-center gap-4 md:gap-6">
         <FadeUp delay={0}>
           <span
             className="inline-flex items-center gap-2 rounded-sm border px-3 py-1 font-mono text-xs tracking-widest uppercase"

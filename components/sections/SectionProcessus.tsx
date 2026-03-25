@@ -62,9 +62,8 @@ function EtapeCard({ etape, index }: { etape: Etape; index: number }) {
       className="relative flex flex-col"
     >
       <span
-        className="pointer-events-none absolute select-none font-display font-bold"
+        className="pointer-events-none absolute select-none font-display font-bold text-[4rem] md:text-[7rem]"
         style={{
-          fontSize: "7rem",
           color: "rgba(255,255,255,0.03)",
           top: "-20px",
           left: "-10px",
@@ -87,7 +86,7 @@ function EtapeCard({ etape, index }: { etape: Etape; index: number }) {
           transition={{ duration: shouldAnimate ? 0.4 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="mb-4 w-fit cursor-default rounded-lg p-3"
+          className="mb-3 md:mb-4 w-fit cursor-default rounded-lg p-3"
           style={{
             backgroundColor: hovered ? "rgba(79,127,255,0.25)" : "rgba(79,127,255,0.15)",
             boxShadow: hovered ? "0 0 20px rgba(79,127,255,0.25)" : "none",
@@ -117,7 +116,7 @@ export default function SectionProcessus() {
   return (
     <section
       id="processus"
-      className="relative overflow-hidden px-6 py-24"
+      className="relative overflow-hidden px-6 py-14 md:py-24"
       style={{ backgroundColor: "#080808" }}
     >
       <div className="absolute inset-0" aria-hidden="true">
@@ -141,7 +140,7 @@ export default function SectionProcessus() {
           initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
           animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
-          className="mb-16 flex flex-col items-center gap-4 text-center"
+          className="mb-8 md:mb-16 flex flex-col items-center gap-2 md:gap-4 text-center"
         >
           <span
             className="inline-block self-center rounded-full px-3 py-1 font-mono text-xs tracking-widest"
@@ -159,7 +158,7 @@ export default function SectionProcessus() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:hidden">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:hidden">
           {ETAPES.map((etape, i) => (
             <EtapeCard key={etape.number} etape={etape} index={i} />
           ))}

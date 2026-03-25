@@ -148,7 +148,7 @@ export default function SectionContact() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden px-6 py-24" style={{ backgroundColor: "var(--bg)" }}>
+    <section id="contact" className="relative overflow-hidden px-6 py-14 md:py-24" style={{ backgroundColor: "var(--bg)" }}>
       <div
         className="hidden md:block pointer-events-none absolute z-0"
         style={{
@@ -169,7 +169,7 @@ export default function SectionContact() {
           initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
           animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
-          className="mb-16 flex flex-col items-center gap-4 text-center"
+          className="mb-8 md:mb-16 flex flex-col items-center gap-2 md:gap-4 text-center"
         >
           <span
             className="inline-block rounded-full px-3 py-1 font-mono text-xs tracking-widest"

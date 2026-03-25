@@ -174,7 +174,7 @@ export default function SectionTemoignages() {
   const headerInView = useInView(headerRef, { once: true, margin: "-50px" });
 
   return (
-    <section id="temoignages" className="relative overflow-hidden py-24" style={{ backgroundColor: "#080808" }}>
+    <section id="temoignages" className="relative overflow-hidden py-14 md:py-24" style={{ backgroundColor: "#080808" }}>
       <div className="absolute inset-0" aria-hidden="true">
         <Image
           src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=90"
@@ -202,7 +202,7 @@ export default function SectionTemoignages() {
           initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
           animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
-          className="mb-16 flex flex-col items-center gap-4 text-center"
+          className="mb-8 md:mb-16 flex flex-col items-center gap-2 md:gap-4 text-center"
         >
           <span
             className="inline-block rounded-full px-3 py-1 font-mono text-xs tracking-widest"

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface RevealTextProps {
   children: React.ReactNode;
@@ -15,8 +16,13 @@ export default function RevealText({
   className,
 }: RevealTextProps) {
   const reduced = useReducedMotion();
+  const { shouldAnimate } = useAnimationConfig();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+
+  if (!shouldAnimate) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div

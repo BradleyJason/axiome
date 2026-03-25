@@ -159,7 +159,7 @@ export default function SectionServices() {
   const ctaInView = useInView(ctaRef, { once: true, margin: "-80px" });
 
   return (
-    <section id="offres" className="relative overflow-hidden px-6 py-24" style={{ backgroundColor: "#080808" }}>
+    <section id="offres" className="relative overflow-hidden px-6 py-14 md:py-24" style={{ backgroundColor: "#080808" }}>
       <div
         className="pointer-events-none absolute left-1/2 top-0 z-0 h-[400px] w-[800px] -translate-x-1/2"
         style={{ backgroundColor: "rgba(79,127,255,0.04)", filter: "blur(120px)" }}
@@ -172,7 +172,7 @@ export default function SectionServices() {
           initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
           animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
-          className="mb-16 flex flex-col items-center gap-4 text-center"
+          className="mb-8 md:mb-16 flex flex-col items-center gap-2 md:gap-4 text-center"
         >
           <span
             className="inline-block rounded-full px-3 py-1 font-mono text-xs tracking-widest text-accent"
