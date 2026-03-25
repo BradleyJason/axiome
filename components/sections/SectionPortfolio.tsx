@@ -51,16 +51,18 @@ const PROJETS: Projet[] = [
     imageAlt: "Le Comptoir de Nina - Site restaurant Lyon",
   },
   {
-    title: "Coaching par Léa",
-    categorie: "Coach / Pack IA Tech",
+    title: "Vélia Santé",
+    categorie: "Cabinet médical / Pack IA Tech",
     description:
-      "Site vitrine avec chatbot IA intégré pour qualifier les prospects automatiquement avant le premier appel.",
-    tags: ["Chatbot IA", "Qualification automatique", "Design premium"],
-    accent: "#4F7FFF",
-    initiale: "L",
-    gradientFrom: "#0f1a29",
-    gradientTo: "#1a2d4a",
-    href: "#",
+      "Refonte complète pour un centre médical pluridisciplinaire à Paris. Chatbot IA intégré, prise de rendez-vous en 4 étapes, SEO local et design médical premium.",
+    tags: ["Chatbot IA", "Multi-pages", "SEO local"],
+    accent: "#2A7D5F",
+    initiale: "V",
+    gradientFrom: "#0f1f1a",
+    gradientTo: "#1a2f28",
+    href: "https://velia-sante.vercel.app",
+    imageSrc: "public/images/portfolio-velia-sante.png",
+    imageAlt: "Vélia Santé - Cabinet médical Paris 11e",
   },
 ];
 
