@@ -61,7 +61,7 @@ const PROJETS: Projet[] = [
     gradientFrom: "#0f1f1a",
     gradientTo: "#1a2f28",
     href: "https://velia-sante.vercel.app",
-    imageSrc: "public/images/portfolio-velia-sante.png",
+    imageSrc: "/images/portfolio-velia-sante.png",
     imageAlt: "Vélia Santé - Cabinet médical Paris 11e",
   },
 ];
