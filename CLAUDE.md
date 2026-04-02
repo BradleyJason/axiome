@@ -29,12 +29,54 @@ jamais que cela ne se voie dans le rendu final.
 
 ---
 
-## État du projet
+## Outils et services tiers
 
-### Sections construites
+### Email
+- Resend : envoi des emails formulaire contact et notifications chatbot
+  Clé : RESEND_API_KEY dans .env.local
 
-Toutes ces sections existent et sont fonctionnelles.
-Ne jamais les recréer, uniquement les modifier si demandé :
+### IA
+- Anthropic Claude API : chatbot Pack IA Tech
+  Modèle : claude-haiku-3-5 (FAQ simple) ou claude-sonnet-4-5 (avancé)
+  Clé : ANTHROPIC_API_KEY dans .env.local
+
+### Rate limiting
+- Upstash Redis : limiter les appels API chatbot (10 messages/h par IP)
+  Variables : UPSTASH_REDIS_REST_URL et UPSTASH_REDIS_REST_TOKEN
+
+### Monitoring
+- UptimeRobot : disponibilité site (gratuit)
+- Sentry : erreurs JS production (Pack Vitrine et IA Tech)
+- Microsoft Clarity : heatmaps sessions (Pack Vitrine et IA Tech)
+
+### Analytics
+- Google Search Console : indexation SEO
+- Google Business Profile : SEO local
+
+### Déploiement
+- Vercel : hébergement et CI/CD
+- GitHub (BradleyJason) : tous les repos
+
+### Design
+- Loom : vidéos de livraison client
+- Midjourney : visuels sur mesure (option)
+
+---
+
+## Etat du projet
+
+### Pages existantes et déployées
+
+- app/page.tsx : homepage complète
+- app/offres/page.tsx : page des offres
+- app/realisations/page.tsx : page portfolio
+- app/mentions-legales/page.tsx
+- app/politique-confidentialite/page.tsx
+
+### Sections homepage (app/page.tsx)
+
+Toutes construites et fonctionnelles.
+Ne jamais recréer, uniquement modifier :
 
 - components/layout/Header.tsx
 - components/layout/Footer.tsx
@@ -43,15 +85,12 @@ Ne jamais les recréer, uniquement les modifier si demandé :
 - components/sections/SectionReassurance.tsx
 - components/sections/SectionProcessus.tsx
 - components/sections/SectionPortfolio.tsx
+  (3 réalisations max en homepage)
+- components/sections/SectionTemoignages.tsx
+- components/sections/SectionComparaison.tsx
 - components/sections/SectionAPropos.tsx
 - components/sections/SectionFAQ.tsx
 - components/sections/SectionContact.tsx
-
-### Sections restantes à construire
-
-- SectionTemoignages (après SectionPortfolio)
-- SectionComparaison (après SectionTemoignages)
-- CTAFlottant (composant global, toujours visible au scroll)
 
 ### Ordre dans app/page.tsx
 
@@ -65,6 +104,21 @@ SectionComparaison
 SectionAPropos
 SectionFAQ
 SectionContact
+
+### Portfolio complet (app/realisations/)
+
+Toutes les réalisations Axiome :
+1. S2Sound v2 : s2sound-v2.vercel.app
+   Pack Vitrine, prestataire technique événementiel, snap scroll, Barlow Condensed
+   repo BradleyJason/s2sound-v2
+2. Artisans Digitaux : artisans-digitaux.vercel.app
+   Pack Flash, agence digitale artisans, Playfair Display, violet, Calendly
+3. Vélia Santé : velia-sante.vercel.app
+   Pack IA Tech, cabinet médical Paris 11e, chatbot Anthropic Claude
+4. Le Comptoir de Nina : comptoir-nina.vercel.app
+   Pack Vitrine, restaurant Lyon, Neo-Bistrot
+5. Electricité Moreau : electricite-moreau.vercel.app
+   Pack Flash, électricien IDF
 
 ---
 
@@ -291,7 +345,7 @@ directement dans les composants. Ne pas inventer d'autres formulations.
 
 ### Promesse principale (headline)
 
-"Votre site pro, moderne et performant, livré en 7 jours pour le prix d'un smartphone."
+"Un site professionnel, moderne et performant. Livré en 5 à 15 jours. Garanti."
 
 ### Positionnement
 
@@ -302,30 +356,58 @@ réservé aux grandes structures, à un prix accessible aux petites entreprises.
 
 ### Les trois offres
 
-**Pack Flash - 300€ à 450€ HT**
+**Pack Flash - 400 EUR à 550 EUR HT**
 - Cible : indépendants, auto-entrepreneurs
-- Contenu : site one-page, responsive, formulaire de contact et lien WhatsApp
-- Délai : 7 jours
+- Délai : 5 jours ouvrés
+- Contenu : site one-page responsive, sections Hero/Services/A propos/Témoignages/Contact,
+  formulaire Resend, WhatsApp cliquable, SEO de base, Google Search Console,
+  mentions légales, bannière cookies RGPD, monitoring UptimeRobot,
+  déploiement Vercel, score Lighthouse > 90, code sur GitHub
+- Option : page supplémentaire +80 EUR (max 3 pages, sinon Pack Vitrine)
 
-**Pack Vitrine - 500€ à 800€ HT**
-- Cible : TPE, artisans, commerces locaux
-- Contenu : site multi-pages (5 à 6 pages), SEO local optimisé, design premium
-- Délai : 7 jours
+**Pack Vitrine - 650 EUR à 900 EUR HT**
+- Cible : TPE, artisans établis, commerçants, professions libérales
+- Délai : 10 jours ouvrés
+- Contenu : jusqu'à 6 pages, design premium DA propre au secteur,
+  responsive mobile réel, SEO local complet Schema.org, Google Business Profile,
+  formulaire Resend, Google Maps, galerie photos, animations Framer Motion,
+  UptimeRobot + Sentry + Microsoft Clarity, vidéo Loom de livraison, code GitHub
+- Options : CMS Sanity +150 EUR, blog +200 EUR, visuels Midjourney +100 EUR,
+  rédaction textes +250 EUR, Calendly +80 EUR
 
-**Pack IA Tech - à partir de 1000€ HT**
-- Cible : startups, professions libérales, structures en croissance
-- Contenu : Pack Vitrine complet + agent IA intégré (chatbot expert, automatisation)
-- Délai : à définir selon le périmètre
+**Pack IA Tech - 1200 EUR à 1800 EUR HT**
+- Cible : professions libérales, cabinets, startups early-stage
+- Délai : 15 jours ouvrés
+- Contenu : tout le Pack Vitrine + chatbot IA API Anthropic Claude,
+  entraîné sur les infos du business, disponible 24h/24, widget flottant,
+  rate limiting Upstash Redis, page dédiée chatbot,
+  variables d'environnement sécurisées, documentation technique complète,
+  monitoring Sentry
+- Niveaux : 1200 EUR (6 pages + chatbot FAQ),
+  1500 EUR (8 pages + parcours guidés),
+  1800 EUR (10 pages + chatbot avancé)
+- Options : Clerk espace client +300 EUR, RAG Pinecone +500 EUR,
+  rédaction +300 EUR, formation équipe +75 EUR
 
-### Options de maintenance
+### Maintenance Sérénité
 
-**Abonnement Sérénité - 29€ à 49€/mois**
-Hébergement Vercel, certificat SSL, mises à jour de sécurité,
-30 minutes de modifications mineures incluses par mois.
+**Sérénité Essential - 39 EUR HT/mois**
+- Cible : clients Pack Flash et Pack Vitrine
+- Contenu : hébergement Vercel, SSL auto, monitoring UptimeRobot,
+  mises à jour sécurité npm 1x/mois, 20 min de modifications mineures/mois,
+  support email sous 72h
+- Sans engagement
 
-**Mode Autonome (one-shot)**
-Livraison du code source complet. Aucune maintenance incluse.
-Interventions ponctuelles facturées 75€/h.
+**Sérénité Pro - 59 EUR HT/mois**
+- Cible : clients Pack IA Tech
+- Contenu : tout l'Essential + rapport mensuel Lighthouse + Clarity,
+  audit Sentry mensuel, surveillance coûts API Anthropic,
+  45 min de modifications/mois, support email sous 48h
+- Sans engagement
+
+**Sans abonnement (interventions ponctuelles)**
+- Tarif : 75 EUR HT/h
+- Minimum de facturation : 30 min
 
 ### Processus de production (section "Comment ça marche")
 
@@ -338,7 +420,7 @@ Interventions ponctuelles facturées 75€/h.
 
 - Acompte de 40% à la commande
 - 2 cycles de révisions inclus dans chaque offre
-- Délai de 7 jours déclenché à la réception de tous les contenus (textes et photos)
+- Délai déclenché à la réception de tous les contenus (textes et photos)
 
 ---
 
@@ -370,3 +452,26 @@ tailwind.config.ts
 - Aucune dépendance npm ajoutée sans validation explicite
 - Toujours vérifier le rendu mobile après chaque section
 - En cas de doute sur un choix de design, poser la question plutôt qu'improviser
+
+---
+
+## Règles de livraison
+
+### Checklist avant push
+- npm run build sans erreur TypeScript
+- Test responsive 390px sur toutes les pages modifiées
+- Formulaire de contact : test envoi email
+- Lighthouse > 90 sur les 4 catégories
+- Aucun tiret cadratin dans le contenu
+- Aucun emoji dans le code
+
+### Variables d'environnement
+Ne jamais committer .env.local sur GitHub.
+Toutes les clés doivent être aussi configurées dans Vercel :
+Settings > Environment Variables
+
+### Commits Git
+Format : "feat: [description]"
+         "fix: [description]"
+         "chore: [description]"
+Un commit après chaque feature validée.

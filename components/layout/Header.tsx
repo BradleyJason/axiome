@@ -14,7 +14,7 @@ interface NavLink {
 
 const NAV_LINKS: NavLink[] = [
   { label: "Offres", href: "/offres" },
-  { label: "Réalisations", href: "#portfolio" },
+  { label: "Réalisations", href: "/realisations" },
   { label: "Processus", href: "#processus" },
   { label: "Contact", href: "#contact" },
 ];

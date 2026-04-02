@@ -78,7 +78,23 @@ const PACKS: Pack[] = [
   },
 ];
 
-const PILLS = ["Hébergement inclus", "SSL automatique", "Mises à jour", "45 min de modifs/mois"];
+const SERENITE_ESSENTIAL = [
+  "Hébergement Vercel inclus",
+  "SSL automatique",
+  "Monitoring uptime 24h/24",
+  "Mises à jour sécurité npm",
+  "20 min de modifications/mois",
+  "Support email sous 72h",
+];
+
+const SERENITE_PRO = [
+  "Tout l'Essential inclus",
+  "Rapport mensuel (Lighthouse + Clarity)",
+  "Audit Sentry mensuel",
+  "Surveillance coûts API Anthropic",
+  "45 min de modifications/mois",
+  "Support email sous 48h",
+];
 
 function PackCard({ pack, index }: { pack: Pack; index: number }) {
   const { shouldAnimate } = useAnimationConfig();
@@ -216,34 +232,70 @@ export default function SectionServices() {
           initial={shouldAnimate ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
           animate={shouldAnimate ? (maintenanceInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }) : { opacity: 1, y: 0 }}
           transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? 0.3 : 0 }}
-          className="mt-6 flex flex-col items-center gap-3 rounded-2xl border px-8 py-6 text-center"
-          style={{
-            backgroundColor: "#111111",
-            borderColor: "rgba(79,127,255,0.2)",
-          }}
+          className="mt-6"
         >
-          <Shield size={20} className="text-accent" />
-          <p className="font-display text-lg font-semibold" style={{ color: "#F0F0F0" }}>
-            Abonnement Sérénité - 49€ HT/mois
-          </p>
-          <p className="max-w-lg font-sans text-sm" style={{ color: "#888888" }}>
-            Sans engagement. Hébergement Vercel, SSL, mises à jour de sécurité, 45 min de modifications incluses chaque mois.
-          </p>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
-            {PILLS.map((pill) => (
-              <span
-                key={pill}
-                className="rounded-full px-3 py-1 font-mono text-xs"
-                style={{
-                  backgroundColor: "rgba(79,127,255,0.06)",
-                  border: "1px solid rgba(79,127,255,0.15)",
-                  color: "#888888",
-                }}
-              >
-                {pill}
-              </span>
-            ))}
+          <div className="mb-4 flex items-center gap-2">
+            <Shield size={18} className="text-accent" />
+            <p className="font-display text-base font-semibold" style={{ color: "#F0F0F0" }}>
+              Maintenance Sérénité
+            </p>
           </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div
+              className="flex flex-col rounded-xl border p-5"
+              style={{ backgroundColor: "#111111", borderColor: "#1F1F1F" }}
+            >
+              <p className="mb-0.5 font-mono text-xs tracking-widest" style={{ color: "#4F7FFF" }}>
+                Pack Flash + Pack Vitrine
+              </p>
+              <p className="mb-3 font-display text-lg font-bold" style={{ color: "#F0F0F0" }}>
+                Sérénité Essential
+              </p>
+              <p className="mb-4 font-display text-xl font-semibold" style={{ color: "#F0F0F0" }}>
+                39€ HT/mois
+              </p>
+              <ul className="flex flex-col gap-1.5">
+                {SERENITE_ESSENTIAL.map((item) => (
+                  <li key={item} className="flex items-start gap-2 font-sans text-xs" style={{ color: "#888888" }}>
+                    <Check size={13} className="mt-0.5 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div
+              className="relative flex flex-col rounded-xl border p-5"
+              style={{ backgroundColor: "#111111", borderColor: "rgba(79,127,255,0.35)" }}
+            >
+              <span
+                className="absolute -top-3 left-4 rounded-full px-3 py-1 font-mono text-xs font-medium text-white"
+                style={{ backgroundColor: "#4F7FFF" }}
+              >
+                Recommandé IA Tech
+              </span>
+              <p className="mb-0.5 font-mono text-xs tracking-widest" style={{ color: "#4F7FFF" }}>
+                Pack IA Tech
+              </p>
+              <p className="mb-3 font-display text-lg font-bold" style={{ color: "#F0F0F0" }}>
+                Sérénité Pro
+              </p>
+              <p className="mb-4 font-display text-xl font-semibold" style={{ color: "#F0F0F0" }}>
+                59€ HT/mois
+              </p>
+              <ul className="flex flex-col gap-1.5">
+                {SERENITE_PRO.map((item) => (
+                  <li key={item} className="flex items-start gap-2 font-sans text-xs" style={{ color: "#888888" }}>
+                    <Check size={13} className="mt-0.5 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="mt-4 text-center font-sans text-xs" style={{ color: "#666666" }}>
+            Sans abonnement : 75€ HT/h
+          </p>
         </motion.div>
       </div>
     </section>

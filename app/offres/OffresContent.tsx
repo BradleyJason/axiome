@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Check, Shield } from "lucide-react";
+import { Check } from "lucide-react";
 import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
 interface Pack {
@@ -133,9 +133,9 @@ const FAQ_ITEMS = [
       "Oui, intégralement. À la livraison et après paiement du solde, le code source complet vous est remis sur GitHub. Vous n'êtes jamais otage d'Axiome.",
   },
   {
-    question: "Que comprend exactement l'abonnement Sérénité ?",
+    question: "Que comprend exactement la Maintenance Sérénité ?",
     answer:
-      "49€ HT/mois sans engagement. Comprend l'hébergement Vercel, le SSL, les mises à jour de sécurité et 45 minutes de modifications mineures par mois. Tout dépassement est facturé à 75€ HT/h.",
+      "Deux niveaux : Essential à 39€ HT/mois (hébergement Vercel, SSL, monitoring uptime, mises à jour sécurité, 20 min de modifications, support 72h) et Pro à 59€ HT/mois pour les clients Pack IA Tech (tout l'Essential + rapport mensuel Lighthouse/Clarity, audit Sentry, surveillance coûts API, 45 min de modifications, support 48h). Sans engagement. Hors abonnement : 75€ HT/h.",
   },
   {
     question: "Puis-je passer d'un pack à l'autre ?",
@@ -317,27 +317,71 @@ export default function OffresContent() {
             initial={shouldAnimate ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
             animate={shouldAnimate ? (maintenanceInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }) : { opacity: 1, y: 0 }}
             transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? 0.3 : 0 }}
-            className="mt-8 flex flex-col items-center gap-3 rounded-2xl border px-8 py-6 text-center"
-            style={{ backgroundColor: "#111111", borderColor: "rgba(79,127,255,0.2)" }}
+            className="mt-8"
           >
-            <Shield size={20} className="text-accent" />
-            <p className="font-display text-lg font-semibold text-primary">
-              Abonnement Sérénité - 49€ HT/mois
-            </p>
-            <p className="max-w-lg font-sans text-sm text-muted">
-              Sans engagement. Hébergement Vercel, SSL, mises à jour de sécurité, 45 min de modifications incluses chaque mois.
-            </p>
-            <div className="mt-3 flex flex-wrap justify-center gap-2">
-              {["Hébergement inclus", "SSL automatique", "Mises à jour", "45 min de modifs/mois"].map((pill) => (
+            <p className="mb-4 font-display text-lg font-semibold text-primary">Maintenance Sérénité</p>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div
+                className="flex flex-col rounded-xl border p-6"
+                style={{ backgroundColor: "#111111", borderColor: "#1F1F1F" }}
+              >
+                <p className="mb-0.5 font-mono text-xs tracking-widest" style={{ color: "#4F7FFF" }}>
+                  Pack Flash + Pack Vitrine
+                </p>
+                <p className="mb-2 font-display text-lg font-bold text-primary">Sérénité Essential</p>
+                <p className="mb-5 font-display text-2xl font-semibold text-primary">39€ HT/mois</p>
+                <ul className="flex flex-col gap-2">
+                  {[
+                    "Hébergement Vercel inclus",
+                    "SSL automatique",
+                    "Monitoring uptime 24h/24",
+                    "Mises à jour sécurité npm",
+                    "20 min de modifications/mois",
+                    "Support email sous 72h",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 font-sans text-sm text-muted">
+                      <Check size={14} className="mt-0.5 shrink-0 text-accent" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div
+                className="relative flex flex-col rounded-xl border p-6"
+                style={{ backgroundColor: "#111111", borderColor: "rgba(79,127,255,0.35)" }}
+              >
                 <span
-                  key={pill}
-                  className="rounded-full px-3 py-1 font-mono text-xs text-muted"
-                  style={{ backgroundColor: "rgba(79,127,255,0.06)", border: "1px solid rgba(79,127,255,0.15)" }}
+                  className="absolute -top-3 left-4 rounded-full px-3 py-1 font-mono text-xs font-medium text-white"
+                  style={{ backgroundColor: "#4F7FFF" }}
                 >
-                  {pill}
+                  Recommandé IA Tech
                 </span>
-              ))}
+                <p className="mb-0.5 font-mono text-xs tracking-widest" style={{ color: "#4F7FFF" }}>
+                  Pack IA Tech
+                </p>
+                <p className="mb-2 font-display text-lg font-bold text-primary">Sérénité Pro</p>
+                <p className="mb-5 font-display text-2xl font-semibold text-primary">59€ HT/mois</p>
+                <ul className="flex flex-col gap-2">
+                  {[
+                    "Tout l'Essential inclus",
+                    "Rapport mensuel (Lighthouse + Clarity)",
+                    "Audit Sentry mensuel",
+                    "Surveillance coûts API Anthropic",
+                    "45 min de modifications/mois",
+                    "Support email sous 48h",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 font-sans text-sm text-muted">
+                      <Check size={14} className="mt-0.5 shrink-0 text-accent" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
+            <p className="mt-4 text-center font-sans text-xs" style={{ color: "#666666" }}>
+              Sans abonnement : 75€ HT/h
+            </p>
           </motion.div>
         </motion.div>
       </section>

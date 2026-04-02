@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import RevealText from "@/components/ui/RevealText";
 import { useAnimationConfig } from "@/lib/useAnimationConfig";
 
@@ -23,38 +24,38 @@ interface Projet {
 
 const PROJETS: Projet[] = [
   {
-    title: "Électricité Moreau",
-    categorie: "Artisan / Pack Flash",
+    title: "S2Sound",
+    categorie: "Prestataire technique / Pack Vitrine",
     description:
-      "Site one-page pour un électricien indépendant en région parisienne. Formulaire de contact, lien WhatsApp, chargement sous 1 seconde.",
-    tags: ["Chargement rapide", "Compatible mobile", "Formulaire de contact"],
-    accent: "#4F7FFF",
-    initiale: "M",
-    gradientFrom: "#0f1729",
-    gradientTo: "#1a2a4a",
-    href: "https://electricite-moreau.vercel.app",
-    imageSrc: "/images/portfolio-electricite-moreau.png",
-    imageAlt: "Électricité Moreau - Site vitrine artisan",
+      "Refonte complète pour S2Sound, prestataire technique événementiel spécialisé son, lumière et structure de scène. Design premium, pages services et références détaillées, formulaire de devis.",
+    tags: ["Multi-pages", "SEO", "Design premium"],
+    accent: "#D4A017",
+    initiale: "S",
+    gradientFrom: "#1a1500",
+    gradientTo: "#2a2200",
+    href: "https://s2sound.vercel.app",
+    imageSrc: "/images/portfolio-s2sound.png",
+    imageAlt: "S2Sound - Prestataire technique événementiel",
   },
   {
-    title: "Le Comptoir de Nina",
-    categorie: "Restaurant / Pack Vitrine",
+    title: "Artisans Digitaux",
+    categorie: "Agence digitale / Pack Flash",
     description:
-      "Refonte complète pour une table bistronomique à Lyon. Identité Neo-Bistrot Lyonnais, menu en ligne, réservation intégrée, SEO local optimisé.",
-    tags: ["SEO local", "Menu en ligne", "Réservation intégrée"],
+      "Landing page haute conversion pour une agence digitale spécialisée artisans. Violet premium, Playfair Display, formulaire avec redirection Calendly, envoi email Resend.",
+    tags: ["One-page", "Conversion", "Calendly"],
     accent: "#7B61FF",
-    initiale: "N",
-    gradientFrom: "#1a0f29",
-    gradientTo: "#2d1a4a",
-    href: "https://comptoir-nina.vercel.app",
-    imageSrc: "/images/portfolio-comptoir-nina.png",
-    imageAlt: "Le Comptoir de Nina - Site restaurant Lyon",
+    initiale: "A",
+    gradientFrom: "#120f29",
+    gradientTo: "#1e1a40",
+    href: "https://artisans-digitaux.vercel.app",
+    imageSrc: "/images/portfolio-artisans-digitaux.png",
+    imageAlt: "Artisans Digitaux - Agence digitale",
   },
   {
     title: "Vélia Santé",
     categorie: "Cabinet médical / Pack IA Tech",
     description:
-      "Refonte complète pour un centre médical pluridisciplinaire à Paris. Chatbot IA intégré, prise de rendez-vous en 4 étapes, SEO local et design médical premium.",
+      "Refonte complète pour un centre médical pluridisciplinaire. Chatbot IA intégré, prise de RDV, SEO local et design médical premium.",
     tags: ["Chatbot IA", "Multi-pages", "SEO local"],
     accent: "#2A7D5F",
     initiale: "V",
@@ -275,6 +276,17 @@ export default function SectionPortfolio() {
           {PROJETS.map((projet, i) => (
             <ProjetCard key={projet.title} projet={projet} index={i} />
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/realisations"
+            className="flex items-center gap-2 rounded-lg border px-6 py-3 font-sans text-sm font-medium transition-colors duration-200 hover:border-accent hover:text-accent"
+            style={{ borderColor: "#1F1F1F", color: "#AAAAAA" }}
+          >
+            Voir toutes nos réalisations
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>

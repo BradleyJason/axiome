@@ -1,6 +1,6 @@
 const NAV_LINKS = [
   { label: "Offres", href: "#offres" },
-  { label: "Réalisations", href: "#portfolio" },
+  { label: "Réalisations", href: "/realisations" },
   { label: "Processus", href: "#processus" },
   { label: "Contact", href: "#contact" },
 ];
@@ -14,7 +14,7 @@ const OFFRES: Offre[] = [
   { label: "Pack Flash - dès 400€", href: "/offres#flash" },
   { label: "Pack Vitrine - dès 650€", href: "/offres#vitrine" },
   { label: "Pack IA Tech - dès 1200€", href: "/offres#iatech" },
-  { label: "Abonnement Sérénité - 49€/mois", href: "/offres" },
+  { label: "Maintenance Sérénité - dès 39€/mois", href: "/offres" },
 ];
 
 const colTitleClass = "mb-4 font-mono text-xs tracking-widest text-muted";
