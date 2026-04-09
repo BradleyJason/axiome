@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { error: emailError } = await resend.emails.send({
-    from: "Axiome Web Studio <contact@axiome-studio.fr>",
+    from: "Formulaire Axiome <contact@axiome-studio.fr>",
     to: process.env.CONTACT_EMAIL!,
     subject: `Nouvelle demande - ${prenom} ${nom} (${offre || "offre non précisée"})`,
     html: buildEmailHtml({ prenom, nom, email, activite, besoin, offre, date }),
