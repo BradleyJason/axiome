@@ -228,7 +228,7 @@ export default function RealisationsContent() {
             NOS RÉALISATIONS
           </span>
           <h1 className="font-display text-4xl font-bold text-primary">
-            5 projets, 5 univers visuels
+            {REALISATIONS.length} projets, {REALISATIONS.length} univers visuels
           </h1>
           <p className="max-w-xl font-sans text-lg leading-relaxed text-muted">
             Chaque site est conçu sur-mesure pour son secteur. Aucun template, aucune réutilisation.
