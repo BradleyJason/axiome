@@ -3,7 +3,8 @@
     "allow": [
       "Bash(npm run:*)",
       "Bash(del \"C:\\\\STORAGE\\\\AXIOME STUDIO\\\\Axiome_site\\\\axiome\\\\lib\\\\useTheme.ts\")",
-      "Bash(del \"C:\\\\STORAGE\\\\AXIOME STUDIO\\\\Axiome_site\\\\axiome\\\\components\\\\ui\\\\ThemeToggle.tsx\")"
+      "Bash(del \"C:\\\\STORAGE\\\\AXIOME STUDIO\\\\Axiome_site\\\\axiome\\\\components\\\\ui\\\\ThemeToggle.tsx\")",
+      "Read(//c/STORAGE/AXIOME STUDIO/**)"
     ]
   }
 }

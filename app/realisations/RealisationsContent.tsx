@@ -91,6 +91,20 @@ const REALISATIONS: Realisation[] = [
     imageSrc: "/images/portfolio-electricite-moreau.png",
     imageAlt: "Électricité Moreau - Site vitrine artisan",
   },
+  {
+    title: "Aritsagency",
+    tag: "Agence créative · Pack Vitrine",
+    description:
+      "Refonte complète du site d'une agence créative parisienne spécialisée en photo, vidéo et réseaux sociaux. Design éditorial sombre, typographie Cormorant Garamond, galerie de réalisations par catégorie.",
+    stack: ["Next.js 15", "Tailwind CSS v4", "Framer Motion"],
+    href: "https://aritsagency.vercel.app",
+    accent: "#C8A97E",
+    initiale: "A",
+    gradientFrom: "#1a1510",
+    gradientTo: "#2a2018",
+    imageSrc: "/images/portfolio-aritsagency.png",
+    imageAlt: "Aritsagency - Agence créative Paris",
+  },
 ];
 
 function RealisationCard({ item, index }: { item: Realisation; index: number }) {
