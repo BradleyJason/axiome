@@ -30,8 +30,8 @@ export default function MentionsLegalesPage() {
               <p>Statut : Auto-entrepreneur</p>
               <p>SIRET : En cours d&apos;immatriculation</p>
               <p>Adresse : Paris, Île-de-France</p>
-              <p>Email : contact@axiome.studio</p>
-              <p>Site web : axiome-website.vercel.app</p>
+              <p>Email : contact@axiome-studio.fr</p>
+              <p>Site web : axiome-studio.fr</p>
             </div>
           </section>
 

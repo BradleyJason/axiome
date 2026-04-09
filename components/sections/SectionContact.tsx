@@ -13,7 +13,7 @@ interface ContactInfo {
 }
 
 const CONTACT_INFOS: ContactInfo[] = [
-  { icon: Mail, label: "Email", value: "contact@axiome.studio" },
+  { icon: Mail, label: "Email", value: "contact@axiome-studio.fr" },
   { icon: Clock, label: "Disponibilité", value: "Réponse sous 24h, du lundi au vendredi" },
   { icon: MapPin, label: "Localisation", value: "Paris & Île-de-France / Partout en France à distance" },
 ];
@@ -338,7 +338,7 @@ export default function SectionContact() {
 
                 {sendError && (
                   <p className="font-sans text-sm text-[#FF5F57]">
-                    Une erreur est survenue. Contactez-nous directement à contact@axiome.studio
+                    Une erreur est survenue. Contactez-nous directement à contact@axiome-studio.fr
                   </p>
                 )}
 

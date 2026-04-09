@@ -475,3 +475,4 @@ Format : "feat: [description]"
          "fix: [description]"
          "chore: [description]"
 Un commit après chaque feature validée.
+

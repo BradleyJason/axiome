@@ -74,10 +74,10 @@ export default function Footer() {
             <p className={colTitleClass}>Contact</p>
             <div className="flex flex-col gap-3">
               <a
-                href="mailto:contact@axiome.studio"
+                href="mailto:contact@axiome-studio.fr"
                 className={linkClass}
               >
-                contact@axiome.studio
+                contact@axiome-studio.fr
               </a>
               <p className="font-sans text-sm text-muted">Réponse sous 24h</p>
             </div>

@@ -36,7 +36,7 @@ export default function PolitiqueConfidentialitePage() {
             <h2 className="mb-4 font-display text-xl font-semibold text-primary">Responsable du traitement</h2>
             <div className="flex flex-col gap-1 font-sans text-sm text-muted">
               <p>Axiome Web Studio - Jason</p>
-              <p>contact@axiome.studio</p>
+              <p>contact@axiome-studio.fr</p>
             </div>
           </section>
 
@@ -78,7 +78,7 @@ export default function PolitiqueConfidentialitePage() {
           <section>
             <h2 className="mb-4 font-display text-xl font-semibold text-primary">Vos droits</h2>
             <p className="font-sans text-sm text-muted">
-              Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification, de suppression et de portabilité de vos données. Pour exercer ces droits : contact@axiome.studio
+              Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification, de suppression et de portabilité de vos données. Pour exercer ces droits : contact@axiome-studio.fr
             </p>
           </section>
 
