@@ -13,7 +13,6 @@ interface NavLinkItem {
 
 const NAV_LINKS: NavLinkItem[] = [
   { label: "Offres", href: "/offres" },
-  { label: "Réalisations", href: "/realisations" },
   { label: "Tarifs", href: "/tarifs" },
   { label: "Maintenance", href: "/maintenance" },
   { label: "Contact", href: "/contact" },

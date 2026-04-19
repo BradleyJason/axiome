@@ -2,7 +2,6 @@ import SectionHero from "@/components/sections/SectionHero";
 import SectionServices from "@/components/sections/SectionServices";
 import SectionReassurance from "@/components/sections/SectionReassurance";
 import SectionProcessus from "@/components/sections/SectionProcessus";
-import SectionPortfolio from "@/components/sections/SectionPortfolio";
 import SectionPhilosophieTarifaire from "@/components/sections/SectionPhilosophieTarifaire";
 import SectionTemoignages from "@/components/sections/SectionTemoignages";
 import SectionComparaison from "@/components/sections/SectionComparaison";
@@ -17,7 +16,6 @@ export default function Home() {
       <SectionServices />
       <SectionReassurance />
       <SectionProcessus />
-      <SectionPortfolio />
       <SectionPhilosophieTarifaire />
       <SectionTemoignages />
       <SectionComparaison />
