@@ -1,293 +1,652 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import RevealText from "@/components/ui/RevealText";
-import { useAnimationConfig } from "@/lib/useAnimationConfig";
+import Link from "next/link";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 
-interface Projet {
-  title: string;
-  categorie: string;
-  description: string;
-  tags: string[];
-  accent: string;
-  initiale: string;
-  gradientFrom: string;
-  gradientTo: string;
-  href: string;
-  imageSrc?: string;
-  imageAlt?: string;
+const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+interface Metric {
+  label: string;
+  value: string;
 }
 
-const PROJETS: Projet[] = [
+interface CaseStudy {
+  id: string;
+  index: string;
+  title: string;
+  client: string;
+  sector: string;
+  pack: string;
+  image: string;
+  context: string;
+  highlight: string;
+  metrics: Metric[];
+  href: string;
+  liveUrl: string;
+}
+
+const CASE_STUDIES: CaseStudy[] = [
   {
-    title: "S2Sound",
-    categorie: "Prestataire technique / Pack Vitrine",
-    description:
-      "Refonte complète pour S2Sound, prestataire technique événementiel spécialisé son, lumière et structure de scène. Design premium, pages services et références détaillées, formulaire de devis.",
-    tags: ["Multi-pages", "SEO", "Design premium"],
-    accent: "#D4A017",
-    initiale: "S",
-    gradientFrom: "#1a1500",
-    gradientTo: "#2a2200",
-    href: "https://s2sound.vercel.app",
-    imageSrc: "/images/portfolio-s2sound.png",
-    imageAlt: "S2Sound - Prestataire technique événementiel",
+    id: "s2sound",
+    index: "01",
+    title: "La technique évènementielle, mise à la hauteur de ses 150 références.",
+    client: "S2Sound",
+    sector: "Prestataire technique évènementiel",
+    pack: "Pack IA Tech",
+    image: "/images/portfolio-s2sound.png",
+    context:
+      "Prestataire technique évènementiel depuis 15 ans (SNCF, Samsung, BMW, Mairie de Paris, Grand Rex), S2Sound n'avait pas de site à la hauteur de son portefeuille client.",
+    highlight: "Une vitrine digitale qui reflète enfin l'exigence technique de leurs prestations.",
+    metrics: [
+      { label: "Pages produites", value: "6" },
+      { label: "Domaines expertise", value: "5" },
+      { label: "Clients prestige", value: "150+" },
+    ],
+    href: "/realisations/s2sound",
+    liveUrl: "https://s2sound.vercel.app",
   },
   {
-    title: "Artisans Digitaux",
-    categorie: "Agence digitale / Pack Flash",
-    description:
-      "Landing page haute conversion pour une agence digitale spécialisée artisans. Violet premium, Playfair Display, formulaire avec redirection Calendly, envoi email Resend.",
-    tags: ["One-page", "Conversion", "Calendly"],
-    accent: "#7B61FF",
-    initiale: "A",
-    gradientFrom: "#120f29",
-    gradientTo: "#1e1a40",
-    href: "https://artisans-digitaux.vercel.app",
-    imageSrc: "/images/portfolio-artisans-digitaux.png",
-    imageAlt: "Artisans Digitaux - Agence digitale",
+    id: "artisans-digitaux",
+    index: "02",
+    title: "Transformer les artisans en figures digitales.",
+    client: "Artisans Digitaux",
+    sector: "Formation et accompagnement digital",
+    pack: "Pack Vitrine",
+    image: "/images/portfolio-artisans-digitaux.png",
+    context:
+      "Une structure dédiée à l'accompagnement digital des artisans, sans site qui reflète le positionnement haut de gamme de leur offre.",
+    highlight: "Un positionnement premium assumé, un site qui inspire confiance au premier regard.",
+    metrics: [
+      { label: "Pages produites", value: "7" },
+      { label: "Délai de livraison", value: "12 jours" },
+      { label: "Conversion estimée", value: "+150%" },
+    ],
+    href: "/realisations/artisans-digitaux",
+    liveUrl: "https://artisans-digitaux.vercel.app",
   },
   {
-    title: "Vélia Santé",
-    categorie: "Cabinet médical / Pack IA Tech",
-    description:
-      "Refonte complète pour un centre médical pluridisciplinaire. Chatbot IA intégré, prise de RDV, SEO local et design médical premium.",
-    tags: ["Chatbot IA", "Multi-pages", "SEO local"],
-    accent: "#2A7D5F",
-    initiale: "V",
-    gradientFrom: "#0f1f1a",
-    gradientTo: "#1a2f28",
-    href: "https://velia-sante.vercel.app",
-    imageSrc: "/images/portfolio-velia-sante.png",
-    imageAlt: "Vélia Santé - Cabinet médical Paris 11e",
+    id: "velia-sante",
+    index: "03",
+    title: "Un cabinet pluridisciplinaire qui se digitalise sans se déshumaniser.",
+    client: "Vélia Santé",
+    sector: "Cabinet médical pluridisciplinaire",
+    pack: "Pack IA Tech",
+    image: "/images/portfolio-velia-sante.png",
+    context:
+      "Cabinet médical pluridisciplinaire à Paris 11e, 5 spécialités, besoin d'une plateforme moderne pour la prise de RDV, la téléconsultation et un assistant IA.",
+    highlight: "Une expérience patient fluide, un assistant IA 24/7, un site médical qui inspire confiance.",
+    metrics: [
+      { label: "Médecins référencés", value: "5" },
+      { label: "Pages produites", value: "9" },
+      { label: "Assistant IA", value: "Inclus" },
+    ],
+    href: "/realisations/velia-sante",
+    liveUrl: "https://velia-sante.vercel.app",
   },
 ];
 
-interface MockUIProps {
-  accent: string;
-}
+function CaseStudyRow({
+  study,
+  index,
+  reduced,
+  isDesktop,
+}: {
+  study: CaseStudy;
+  index: number;
+  reduced: boolean | null;
+  isDesktop: boolean;
+}) {
+  const [ctaHovered, setCtaHovered] = useState(false);
+  const [imageHovered, setImageHovered] = useState(false);
+  const isEven = index % 2 === 0;
 
-function MockUI({ accent }: MockUIProps) {
-  return (
-    <div className="absolute inset-0 flex flex-col gap-2 p-3">
-      <div className="h-5 w-full rounded" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} />
-      <div className="flex gap-2 pt-1">
-        <div className="h-14 flex-1 rounded" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} />
-        <div className="h-14 w-1/3 rounded" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
-      </div>
-      <div className="h-8 w-2/3 rounded" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} />
+  const imageRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: imageRef,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduced ? [0, 0] : [-20, 20]
+  );
+
+  const imageBlock = (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, scale: 0.97 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, ease: EASE_EXPO }}
+      style={{
+        gridColumn: isDesktop ? (isEven ? 1 : 2) : undefined,
+        gridRow: isDesktop ? 1 : undefined,
+      }}
+      onMouseEnter={() => setImageHovered(true)}
+      onMouseLeave={() => setImageHovered(false)}
+    >
+      <motion.div
+        ref={imageRef}
+        style={{
+          y: imageY,
+          position: "relative",
+          width: "100%",
+          borderRadius: "12px",
+          overflow: "hidden",
+          backgroundColor: "#FFFFFF",
+          border: "1px solid #E8E6E1",
+          boxShadow: imageHovered
+            ? "0 4px 12px rgba(0,0,0,0.06), 0 20px 60px rgba(0,0,0,0.12)"
+            : "0 2px 8px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.08)",
+          transform: imageHovered && !reduced ? "translateY(-4px)" : "translateY(0)",
+          transition: "transform 600ms ease-out, box-shadow 600ms ease-out",
+        }}
+      >
+        <div
+          style={{
+            height: "40px",
+            backgroundColor: "#F5F4F0",
+            borderBottom: "1px solid #E8E6E1",
+            display: "flex",
+            alignItems: "center",
+            padding: "0 16px",
+            gap: "16px",
+            flexShrink: 0,
+          }}
+        >
+          <div style={{ display: "flex", gap: "8px", flexShrink: 0 }}>
+            <span style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#FF5F57", flexShrink: 0, display: "inline-block" }} />
+            <span style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#FEBC2E", flexShrink: 0, display: "inline-block" }} />
+            <span style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#28C840", flexShrink: 0, display: "inline-block" }} />
+          </div>
+
+          <div
+            style={{
+              flex: 1,
+              height: "26px",
+              backgroundColor: "#FFFFFF",
+              border: "1px solid #E8E6E1",
+              borderRadius: "6px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              padding: "0 12px",
+            }}
+          >
+            <Lock size={11} color="#D4A5A5" strokeWidth={2.5} />
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "12px",
+                color: "#666666",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {study.liveUrl.replace("https://", "").replace("http://", "")}
+            </span>
+          </div>
+
+          <div style={{ width: "60px", flexShrink: 0 }} aria-hidden="true" />
+        </div>
+
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            aspectRatio: "16/10",
+            background: "#FAFAF8",
+          }}
+        >
+          <Image
+            src={study.image}
+            alt={`Apercu du site ${study.client}`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
+            quality={95}
+            style={{ objectFit: "cover", objectPosition: "top center" }}
+            priority={index === 0}
+          />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+
+  const contentBlock = (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, ease: EASE_EXPO, delay: reduced ? 0 : 0.2 }}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        maxWidth: "560px",
+        width: "100%",
+        margin: isDesktop ? undefined : "0 auto",
+        paddingLeft: isDesktop && isEven ? "24px" : undefined,
+        paddingRight: isDesktop && !isEven ? "24px" : undefined,
+        gridColumn: isDesktop ? (isEven ? 2 : 1) : undefined,
+        gridRow: isDesktop ? 1 : undefined,
+      }}
+    >
       <div
-        className="h-6 w-1/3 rounded"
-        style={{ backgroundColor: accent + "4D" }}
-      />
+        aria-hidden="true"
+        style={{
+          fontFamily: "var(--font-display)",
+          fontStyle: "italic",
+          fontSize: "clamp(60px, 8vw, 120px)",
+          fontWeight: 400,
+          color: "#0A0A0A",
+          lineHeight: 1,
+          letterSpacing: "-0.04em",
+          opacity: 0.15,
+          marginBottom: "-40px",
+          userSelect: "none",
+        }}
+      >
+        {study.index}
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          marginBottom: "20px",
+          flexWrap: "wrap",
+          position: "relative",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "12px",
+            textTransform: "uppercase",
+            letterSpacing: "0.12em",
+            color: "#666666",
+          }}
+        >
+          {study.sector}
+        </span>
+        <span
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "12px",
+            color: "#E8E6E1",
+          }}
+        >
+          /
+        </span>
+        <span
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "12px",
+            textTransform: "uppercase",
+            letterSpacing: "0.12em",
+            color: "#D4A5A5",
+          }}
+        >
+          {study.pack}
+        </span>
+      </div>
+
+      <div style={{ marginBottom: "8px" }}>
+        <span
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "11px",
+            color: "#D4A5A5",
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            marginRight: "8px",
+          }}
+        >
+          Pour
+        </span>
+        <span
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "14px",
+            fontWeight: 500,
+            color: "#999999",
+            letterSpacing: "0.02em",
+          }}
+        >
+          {study.client}
+        </span>
+      </div>
+
+      <h3
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "clamp(28px, 3.5vw, 44px)",
+          fontWeight: 400,
+          lineHeight: 1.15,
+          letterSpacing: "-0.02em",
+          color: "#0A0A0A",
+          margin: 0,
+          marginBottom: "24px",
+        }}
+      >
+        {study.title}
+      </h3>
+
+      <p
+        style={{
+          fontFamily: "var(--font-body)",
+          fontSize: "16px",
+          fontStyle: "italic",
+          color: "#3D3D3D",
+          lineHeight: 1.6,
+          margin: 0,
+          marginBottom: "8px",
+        }}
+      >
+        {study.context}
+      </p>
+
+      <p
+        style={{
+          fontFamily: "var(--font-display)",
+          fontStyle: "italic",
+          fontSize: "20px",
+          color: "#B08080",
+          lineHeight: 1.5,
+          margin: 0,
+          marginBottom: "32px",
+          borderLeft: "2px solid #D4A5A5",
+          paddingLeft: "16px",
+        }}
+      >
+        {study.highlight}
+      </p>
+
+      <div
+        style={{
+          borderTop: "1px solid #E8E6E1",
+          paddingTop: "24px",
+          marginBottom: "32px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            gap: "40px",
+            flexWrap: "wrap",
+          }}
+        >
+          {study.metrics.map((metric) => (
+            <div
+              key={metric.label}
+              style={{ display: "flex", flexDirection: "column", gap: "4px" }}
+            >
+              <span
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "11px",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.12em",
+                  color: "#999999",
+                }}
+              >
+                {metric.label}
+              </span>
+              <span
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "28px",
+                  fontWeight: 400,
+                  color: "#0A0A0A",
+                }}
+              >
+                {metric.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <a
+        href={study.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "6px",
+          fontFamily: "var(--font-mono)",
+          fontSize: "11px",
+          textTransform: "uppercase",
+          letterSpacing: "0.12em",
+          color: "#999999",
+          textDecoration: "none",
+          marginBottom: "16px",
+          transition: "color 200ms ease-out",
+        }}
+        onMouseEnter={(e) => { e.currentTarget.style.color = "#0A0A0A"; }}
+        onMouseLeave={(e) => { e.currentTarget.style.color = "#999999"; }}
+      >
+        <span>Voir le site en ligne</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H8M17 7V16" />
+        </svg>
+      </a>
+
+      <Link
+        href={study.href}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: ctaHovered ? "12px" : "8px",
+          fontFamily: "var(--font-body)",
+          fontSize: "15px",
+          fontWeight: 500,
+          color: "#0A0A0A",
+          textDecoration: "none",
+          paddingBottom: "2px",
+          borderBottom: "1px solid #0A0A0A",
+          opacity: ctaHovered ? 0.8 : 1,
+          transition: "gap 300ms ease-out, opacity 300ms ease-out",
+          width: "fit-content",
+        }}
+        onMouseEnter={() => setCtaHovered(true)}
+        onMouseLeave={() => setCtaHovered(false)}
+      >
+        Voir le cas complet
+        <ArrowRight
+          size={14}
+          style={{
+            transform: ctaHovered && !reduced ? "translateX(4px)" : "translateX(0)",
+            transition: "transform 300ms ease-out",
+            flexShrink: 0,
+          }}
+        />
+      </Link>
+    </motion.div>
+  );
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: isDesktop ? "1fr 1fr" : "1fr",
+        gap: isDesktop ? "64px" : "32px",
+        alignItems: "center",
+        marginBottom: isDesktop ? "120px" : "80px",
+      }}
+    >
+      {imageBlock}
+      {contentBlock}
     </div>
   );
 }
 
-interface ProjetCardProps {
-  projet: Projet;
-  index: number;
-}
-
-function ProjetCard({ projet, index }: ProjetCardProps) {
-  const { shouldAnimate } = useAnimationConfig();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-  const [hovered, setHovered] = useState(false);
-
-  const isExternal = projet.href !== "#";
+export default function SectionPortfolio() {
+  const reduced = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const [allLinkHovered, setAllLinkHovered] = useState(false);
 
   return (
-    <motion.div
-      ref={ref}
-      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-      animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
-      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
-    >
-    <a
-      href={projet.href}
-      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group flex flex-col rounded-xl cursor-pointer"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+    <section
+      id="realisations"
       style={{
-        display: "flex",
-        flexDirection: "column",
-        border: `1px solid ${hovered ? projet.accent + "80" : "#1F1F1F"}`,
-        transform: hovered && shouldAnimate ? "translateY(-6px)" : "translateY(0)",
-        boxShadow: hovered ? "0 20px 40px rgba(0,0,0,0.3)" : "none",
-        transition: "border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease",
-        borderRadius: "0.75rem",
-        textDecoration: "none",
+        position: "relative",
+        paddingTop: "clamp(96px, 12vw, 160px)",
+        paddingBottom: "clamp(96px, 12vw, 160px)",
       }}
     >
       <div
-        className="relative h-48 overflow-hidden rounded-t-xl"
-        style={!projet.imageSrc ? {
-          background: `linear-gradient(135deg, ${projet.gradientFrom}, ${projet.gradientTo})`,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        } : undefined}
+        style={{
+          maxWidth: "1400px",
+          margin: "0 auto",
+          padding: "0 clamp(20px, 5vw, 64px)",
+          marginBottom: isDesktop ? "120px" : "80px",
+        }}
       >
-        {projet.imageSrc ? (
-          <>
-            <Image
-              src={projet.imageSrc}
-              alt={projet.imageAlt ?? projet.title}
-              fill
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: isDesktop ? "2fr 1fr" : "1fr",
+            gap: "48px",
+            alignItems: "flex-end",
+          }}
+        >
+          <div>
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, ease: EASE_EXPO }}
               style={{
-                objectFit: "cover",
-                objectPosition: "top",
-                transform: hovered && shouldAnimate ? "scale(1.03)" : "scale(1)",
-                transition: "transform 0.4s ease",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: "8px",
+                marginBottom: "24px",
               }}
-            />
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                backgroundColor: hovered ? "rgba(0,0,0,0.10)" : "transparent",
-                transition: "background-color 0.4s ease",
-              }}
-            />
-          </>
-        ) : (
-          <>
-            <MockUI accent={projet.accent} />
-            {hovered && (
-              <div
-                className="absolute inset-0 pointer-events-none"
+            >
+              <span
                 style={{
-                  background: `radial-gradient(ellipse at center, ${projet.accent}26 0%, transparent 70%)`,
-                  transition: "opacity 0.25s ease",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "12px",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.12em",
+                  color: "#666666",
+                }}
+              >
+                Etudes de cas
+              </span>
+              <div
+                style={{
+                  width: "32px",
+                  height: "1px",
+                  backgroundColor: "#E8E6E1",
                 }}
               />
-            )}
-            <span
-              className="relative z-10 font-display font-bold select-none"
+            </motion.div>
+
+            <motion.h2
+              initial={reduced ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, ease: EASE_EXPO, delay: reduced ? 0 : 0.1 }}
               style={{
-                fontSize: "2.5rem",
-                color: projet.accent + "26",
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(32px, 5vw, 56px)",
+                fontWeight: 400,
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
+                color: "#0A0A0A",
+                margin: 0,
               }}
             >
-              {projet.initiale}
-            </span>
-          </>
-        )}
+              {"Des sites pensés, "}
+              <span style={{ fontStyle: "italic" }}>conçus</span>
+              {", livrés."}
+            </motion.h2>
+          </div>
+
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: EASE_EXPO, delay: reduced ? 0 : 0.2 }}
+            style={{ alignSelf: "flex-end" }}
+          >
+            <p
+              style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "16px",
+                color: "#3D3D3D",
+                lineHeight: 1.6,
+                margin: 0,
+              }}
+            >
+              Trois projets récents, pour trois secteurs différents. Chacun
+              avec sa propre direction artistique, pensée spécifiquement pour
+              son audience.
+            </p>
+            <Link
+              href="/realisations"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                marginTop: "16px",
+                fontFamily: "var(--font-body)",
+                fontSize: "15px",
+                fontWeight: 500,
+                color: "#0A0A0A",
+                textDecoration: "underline",
+                textUnderlineOffset: "4px",
+                opacity: allLinkHovered ? 0.7 : 1,
+                transition: "opacity 200ms ease-out",
+              }}
+              onMouseEnter={() => setAllLinkHovered(true)}
+              onMouseLeave={() => setAllLinkHovered(false)}
+            >
+              Toutes nos réalisations
+              <ArrowUpRight
+                size={16}
+                style={{
+                  transform: allLinkHovered && !reduced ? "translateX(4px)" : "translateX(0)",
+                  transition: "transform 300ms ease-out",
+                  flexShrink: 0,
+                }}
+              />
+            </Link>
+          </motion.div>
+        </div>
       </div>
 
       <div
-        className="flex flex-1 flex-col rounded-b-xl p-6"
-        style={{ backgroundColor: "#111111" }}
+        style={{
+          maxWidth: "1400px",
+          margin: "0 auto",
+          padding: "0 clamp(20px, 5vw, 64px)",
+        }}
       >
-        <p
-          className="mb-2 font-mono text-xs tracking-widest"
-          style={{ color: projet.accent }}
-        >
-          {projet.categorie}
-        </p>
-        <p className="mb-3 font-display text-lg font-semibold" style={{ color: "#F0F0F0" }}>
-          {projet.title}
-        </p>
-        <p className="mb-4 font-sans text-sm leading-relaxed" style={{ color: "#AAAAAA" }}>
-          {projet.description}
-        </p>
-        <div className="mb-4 flex flex-wrap gap-2">
-          {projet.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded px-2 py-1 font-mono text-xs"
-              style={{
-                backgroundColor: "#1F1F1F",
-                color: "#888888",
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <span className="mt-auto flex items-center justify-end gap-1 font-mono text-xs text-muted transition-colors duration-200 group-hover:text-accent">
-          Voir le projet
-          <ExternalLink size={14} />
-        </span>
-      </div>
-    </a>
-    </motion.div>
-  );
-}
-
-export default function SectionPortfolio() {
-  const { shouldAnimate } = useAnimationConfig();
-  const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
-
-  return (
-    <section id="portfolio" className="relative overflow-hidden px-6 py-14 md:py-24 bg-base">
-      <div
-        className="hidden md:block pointer-events-none absolute left-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
-        style={{
-          backgroundColor: "rgba(79, 127, 255, 0.05)",
-          filter: "blur(120px)",
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="hidden md:block pointer-events-none absolute right-0 top-1/2 z-0 h-[500px] w-[500px] -translate-y-1/2"
-        style={{
-          backgroundColor: "rgba(123, 97, 255, 0.05)",
-          filter: "blur(120px)",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <motion.div
-          ref={headerRef}
-          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
-          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
-          className="mb-8 md:mb-16 flex flex-col items-center gap-2 md:gap-4 text-center"
-        >
-          <span
-            className="font-mono text-xs tracking-widest rounded-full border px-3 py-1"
-            style={{
-              color: "rgba(79,127,255,0.90)",
-              borderColor: "rgba(79,127,255,0.25)",
-              backgroundColor: "rgba(79,127,255,0.08)",
-            }}
-          >
-            RÉALISATIONS
-          </span>
-          <RevealText>
-            <h2 className="font-display text-3xl font-bold text-primary">
-              Quelques réalisations
-            </h2>
-          </RevealText>
-          <p className="max-w-xl font-sans text-muted">
-            Trois secteurs, trois univers visuels, une même exigence technique.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PROJETS.map((projet, i) => (
-            <ProjetCard key={projet.title} projet={projet} index={i} />
-          ))}
-        </div>
-
-        <div className="mt-10 flex justify-center">
-          <Link
-            href="/realisations"
-            className="flex items-center gap-2 rounded-lg border px-6 py-3 font-sans text-sm font-medium transition-colors duration-200 hover:border-accent hover:text-accent"
-            style={{ borderColor: "#1F1F1F", color: "#AAAAAA" }}
-          >
-            Voir toutes nos réalisations
-            <ArrowRight size={16} />
-          </Link>
-        </div>
+        {CASE_STUDIES.map((study, i) => (
+          <CaseStudyRow
+            key={study.id}
+            study={study}
+            index={i}
+            reduced={reduced}
+            isDesktop={isDesktop}
+          />
+        ))}
       </div>
     </section>
   );
