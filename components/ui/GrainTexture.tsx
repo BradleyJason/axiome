@@ -21,7 +21,7 @@ export default function GrainTexture() {
         zIndex: 100,
         pointerEvents: "none",
         mixBlendMode: "multiply",
-        opacity: isMobile ? 0.04 : 0.06,
+        opacity: isMobile ? 0.06 : 0.09,
         width: "100%",
         height: "100%",
       }}

@@ -1,214 +1,254 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import MagneticButton from "@/components/ui/MagneticButton";
-import { useAnimationConfig } from "@/lib/useAnimationConfig";
+import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 
-interface FadeUpProps {
-  children: React.ReactNode;
-  delay?: number;
-}
-
-function FadeUp({ children, delay = 0 }: FadeUpProps) {
-  const { shouldAnimate } = useAnimationConfig();
-
-  return (
-    <motion.div
-      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? delay : 0 }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-const GRID_SIZE = 60;
-
-function BackgroundGrid() {
-  const cols = Math.ceil(1600 / GRID_SIZE) + 1;
-  const rows = Math.ceil(900 / GRID_SIZE) + 1;
-
-  return (
-    <svg
-      className="absolute inset-0 h-full w-full pointer-events-none z-0"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {Array.from({ length: cols }).map((_, i) => (
-        <line
-          key={`v-${i}`}
-          x1={i * GRID_SIZE}
-          y1={0}
-          x2={i * GRID_SIZE}
-          y2="100%"
-          stroke="white"
-          strokeOpacity={0.03}
-          strokeWidth={0.5}
-        />
-      ))}
-      {Array.from({ length: rows }).map((_, i) => (
-        <line
-          key={`h-${i}`}
-          x1={0}
-          y1={i * GRID_SIZE}
-          x2="100%"
-          y2={i * GRID_SIZE}
-          stroke="white"
-          strokeOpacity={0.03}
-          strokeWidth={0.5}
-        />
-      ))}
-    </svg>
-  );
-}
+const TITLE = "Un site qui vous ressemble, livré en 3 semaines et sans vous ruiner.";
+const WORDS = TITLE.split(" ");
+const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const TITLE_END_DELAY = WORDS.length * 0.06;
 
 export default function SectionHero() {
-  const { shouldAnimate } = useAnimationConfig();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-6 pt-24 md:pt-32 text-center">
-      <Image
-        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80"
-        alt=""
-        fill
-        className="absolute inset-0 z-0 object-cover object-center opacity-60"
-        aria-hidden="true"
-        priority
-      />
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background: "linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.60) 50%, rgba(0,0,0,0.80) 100%)",
-        }}
-      />
-      <BackgroundGrid />
+    <section
+      id="hero"
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: "100vh",
+        paddingTop: "clamp(80px, 12vw, 128px)",
+        paddingBottom: "clamp(80px, 12vw, 128px)",
+      }}
+    >
+      <style>{`
+        @keyframes gradientDrift {
+          0%, 100% { transform: translate(0, 0); }
+          33% { transform: translate(-2%, 1%); }
+          66% { transform: translate(1%, -1%); }
+        }
+        @media (max-width: 768px) {
+          #hero { min-height: 90vh; }
+          .hero-local-grain { opacity: 0.05 !important; }
+        }
+      `}</style>
 
       <div
         aria-hidden="true"
         style={{
           position: "absolute",
-          right: "-5%",
-          top: "50%",
-          transform: "translateY(-50%)",
-          fontFamily: "var(--font-geist), sans-serif",
-          fontWeight: 900,
-          fontSize: "40vw",
-          lineHeight: 1,
-          color: "rgba(255,255,255,0.015)",
-          pointerEvents: "none",
-          userSelect: "none",
+          inset: 0,
           zIndex: 0,
+          pointerEvents: "none",
+          background: `
+            radial-gradient(ellipse at 20% 30%, rgba(212, 165, 165, 0.08) 0%, transparent 55%),
+            radial-gradient(ellipse at 80% 70%, rgba(212, 165, 165, 0.06) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.6) 0%, transparent 65%)
+          `,
+          animation: prefersReducedMotion
+            ? "none"
+            : "gradientDrift 45s ease-in-out infinite",
         }}
-      >
-        A.
-      </div>
-
-      <motion.div
-        className="hidden md:block absolute -left-[200px] -top-[100px] h-[600px] w-[600px] rounded-full pointer-events-none z-0"
-        style={{
-          background: "radial-gradient(circle, rgba(79,127,255,0.12) 0%, transparent 70%)",
-          filter: "blur(120px)",
-        }}
-        animate={shouldAnimate ? { scale: [1, 1.05, 1] } : {}}
-        transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
-      />
-      <motion.div
-        className="hidden md:block absolute -bottom-[50px] -right-[150px] h-[500px] w-[500px] rounded-full pointer-events-none z-0"
-        style={{
-          background: "radial-gradient(circle, rgba(123,97,255,0.10) 0%, transparent 70%)",
-          filter: "blur(100px)",
-        }}
-        animate={shouldAnimate ? { scale: [1, 1.05, 1] } : {}}
-        transition={{ duration: 4, ease: "easeInOut", repeat: Infinity, delay: 2 }}
       />
 
-      <div className="relative z-10 flex max-w-3xl flex-col items-center gap-4 md:gap-6">
-        <FadeUp delay={0}>
-          <span
-            className="inline-flex items-center gap-2 rounded-sm border px-3 py-1 font-mono text-xs tracking-widest uppercase"
-            style={{ borderColor: "#1F1F1F", color: "#888888" }}
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            STUDIO WEB - PARIS & FRANCE ENTIÈRE
-          </span>
-        </FadeUp>
-
-        <FadeUp delay={0.15}>
-          <h1
-            className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl"
-            style={{ color: "#F0F0F0" }}
-          >
-            Un site professionnel, moderne et performant.{" "}
-            <span
-              style={{
-                background: "linear-gradient(to right, #4F7FFF, #7B61FF)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Livré en 5 à 15 jours.
-            </span>{" "}
-            Garanti.
-          </h1>
-        </FadeUp>
-
-        <FadeUp delay={0.25}>
-          <p
-            className="max-w-xl font-sans text-lg leading-relaxed"
-            style={{ color: "#888888" }}
-          >
-            Axiome conçoit des sites web pour artisans, commercants et TPE.
-            La qualité technique des grandes agences, livrée en 2 semaines maximum.
-          </p>
-        </FadeUp>
-
-        <FadeUp delay={0.35}>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton>
-              <a
-                href="#offres"
-                className="rounded-md bg-accent px-6 py-3 font-sans font-medium text-white transition-colors duration-200 hover:bg-accent-hover block"
-              >
-                Voir les offres
-              </a>
-            </MagneticButton>
-            <a
-              href="#portfolio"
-              className="flex items-center gap-1.5 font-sans text-muted transition-colors duration-200 hover:text-primary hover:underline"
-            >
-              Voir nos réalisations
-              <ArrowRight size={16} />
-            </a>
-          </div>
-        </FadeUp>
+      <div
+        aria-hidden="true"
+        className="hero-local-grain"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: "none",
+          mixBlendMode: "multiply",
+          opacity: 0.08,
+        }}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <filter id="hero-grain">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.85"
+              numOctaves={2}
+              stitchTiles="stitch"
+            />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#hero-grain)" />
+        </svg>
       </div>
 
-      <motion.div
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 1 }}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 10,
+          width: "100%",
+          maxWidth: "1200px",
+          margin: "0 auto",
+          padding: "0 clamp(20px, 5vw, 32px)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+        }}
       >
-        <motion.button
-          onClick={() => document.getElementById("offres")?.scrollIntoView({ behavior: "smooth" })}
-          aria-label="Voir les offres"
-          className="cursor-pointer"
-          animate={shouldAnimate ? { y: [0, 8, 0] } : {}}
-          transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity }}
-          suppressHydrationWarning
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE_EXPO, delay: 0 }}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "8px",
+            marginBottom: "32px",
+          }}
         >
-          <ChevronDown size={20} className="text-muted" />
-        </motion.button>
-      </motion.div>
+          <span
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: "12px",
+              textTransform: "uppercase",
+              letterSpacing: "0.12em",
+              color: "#666666",
+            }}
+          >
+            Studio web premium
+          </span>
+          <div
+            style={{
+              width: "32px",
+              height: "1px",
+              backgroundColor: "#E8E6E1",
+            }}
+          />
+        </motion.div>
 
-      <div className="absolute bottom-0 left-0 right-0 z-10 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+        <h1
+          aria-label={TITLE}
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(40px, 6vw, 72px)",
+            fontWeight: 400,
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
+            color: "#0A0A0A",
+            maxWidth: "760px",
+            margin: "0 auto",
+            textWrap: "balance",
+          }}
+        >
+          {WORDS.map((word, i) => (
+            <motion.span
+              key={i}
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, y: 16, filter: "blur(4px)" }
+              }
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{
+                duration: 0.6,
+                ease: EASE_EXPO,
+                delay: prefersReducedMotion ? 0 : i * 0.06,
+              }}
+              style={{ display: "inline-block" }}
+            >
+              {word}
+              {i < WORDS.length - 1 ? "\u00A0" : ""}
+            </motion.span>
+          ))}
+        </h1>
+
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.6,
+            ease: EASE_EXPO,
+            delay: prefersReducedMotion ? 0 : TITLE_END_DELAY + 0.1,
+          }}
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "clamp(18px, 2vw, 20px)",
+            fontWeight: 400,
+            lineHeight: 1.6,
+            color: "#3D3D3D",
+            maxWidth: "600px",
+            textAlign: "center",
+            marginTop: "32px",
+          }}
+        >
+          Pour les professionnels exigeants qui veulent un site distinctif sans
+          subir les délais et les tarifs d{"\u2019"}une agence classique.
+        </motion.p>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.6,
+            ease: EASE_EXPO,
+            delay: prefersReducedMotion ? 0 : TITLE_END_DELAY + 0.3,
+          }}
+          style={{
+            display: "flex",
+            gap: "16px",
+            marginTop: "48px",
+            justifyContent: "center",
+            flexWrap: "wrap",
+          }}
+        >
+          <Link
+            href="#packs"
+            style={{
+              display: "inline-block",
+              padding: "14px 28px",
+              backgroundColor: "#0A0A0A",
+              color: "#FFFFFF",
+              borderRadius: "8px",
+              fontFamily: "var(--font-body)",
+              fontSize: "16px",
+              fontWeight: 500,
+              textDecoration: "none",
+              transition: "opacity 300ms ease-out",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
+            onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+          >
+            Voir les packs
+          </Link>
+          <Link
+            href="#contact"
+            style={{
+              display: "inline-block",
+              padding: "14px 28px",
+              backgroundColor: "transparent",
+              color: "#0A0A0A",
+              border: "1px solid #0A0A0A",
+              borderRadius: "8px",
+              fontFamily: "var(--font-body)",
+              fontSize: "16px",
+              fontWeight: 500,
+              textDecoration: "none",
+              transition: "background-color 300ms ease-out, color 300ms ease-out",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "#0A0A0A";
+              e.currentTarget.style.color = "#FFFFFF";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "transparent";
+              e.currentTarget.style.color = "#0A0A0A";
+            }}
+          >
+            Réserver un appel
+          </Link>
+        </motion.div>
+      </div>
     </section>
   );
 }
