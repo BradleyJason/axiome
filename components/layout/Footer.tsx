@@ -1,105 +1,197 @@
-const NAV_LINKS = [
-  { label: "Offres", href: "#offres" },
-  { label: "Réalisations", href: "/realisations" },
-  { label: "Processus", href: "#processus" },
-  { label: "Contact", href: "#contact" },
-];
+"use client";
 
-interface Offre {
-  label: string;
-  href: string;
+import { useState } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+
+const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+function EmailLink() {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <span
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: "12px",
+          textTransform: "uppercase",
+          letterSpacing: "0.12em",
+          color: "#666666",
+        }}
+      >
+        Ecrire
+      </span>
+      <a
+        href="mailto:contact@axiome-studio.fr"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "12px",
+          fontFamily: "var(--font-body)",
+          fontSize: "clamp(24px, 3vw, 32px)",
+          fontWeight: 500,
+          color: "#0A0A0A",
+          textDecoration: "none",
+          borderBottom: hovered ? "1px solid #0A0A0A" : "1px solid transparent",
+          paddingBottom: "4px",
+          transition: "border-color 300ms ease-out",
+        }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        contact@axiome-studio.fr
+        <ArrowUpRight
+          size={24}
+          style={{
+            opacity: hovered ? 1 : 0,
+            transform: hovered ? "translateX(0)" : "translateX(-4px)",
+            transition: "opacity 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 300ms cubic-bezier(0.16, 1, 0.3, 1)",
+            flexShrink: 0,
+          }}
+        />
+      </a>
+    </div>
+  );
 }
 
-const OFFRES: Offre[] = [
-  { label: "Pack Flash - dès 400€", href: "/offres#flash" },
-  { label: "Pack Vitrine - dès 650€", href: "/offres#vitrine" },
-  { label: "Pack IA Tech - dès 1200€", href: "/offres#iatech" },
-  { label: "Maintenance Sérénité - dès 39€/mois", href: "/offres" },
-];
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const [hovered, setHovered] = useState(false);
 
-const colTitleClass = "mb-4 font-mono text-xs tracking-widest text-muted";
-const linkClass =
-  "font-sans text-sm text-muted transition-colors duration-200 hover:text-primary";
+  return (
+    <Link
+      href={href}
+      style={{
+        fontFamily: "var(--font-body)",
+        fontSize: "14px",
+        color: hovered ? "#0A0A0A" : "#666666",
+        textDecoration: "none",
+        borderBottom: hovered ? "1px solid #0A0A0A" : "1px solid transparent",
+        paddingBottom: "1px",
+        transition: "color 200ms ease-out, border-color 200ms ease-out",
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export default function Footer() {
+  const reduced = useReducedMotion();
+
   return (
-    <footer className="border-t border-border bg-surface px-6 pt-16 pb-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect width="32" height="32" rx="6" fill="#4F7FFF"/>
-                <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontFamily="Georgia, serif" fontSize="18" fontWeight="700" fill="white">A.</text>
-              </svg>
-              <p className="font-display text-xl font-bold text-primary">
-                Axiome<span className="text-accent">.</span>
-              </p>
-            </div>
-            <p className="mt-2 font-sans text-sm text-muted">
-              Studio web nouvelle génération pour TPE et indépendants.
+    <motion.footer
+      initial={reduced ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8, ease: EASE_EXPO }}
+      style={{
+        position: "relative",
+        borderTop: "1px solid #E8E6E1",
+        paddingTop: "clamp(64px, 10vw, 96px)",
+        paddingBottom: "clamp(32px, 6vw, 64px)",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          padding: "0 clamp(20px, 5vw, 32px)",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            flexWrap: "wrap",
+            gap: "48px",
+          }}
+        >
+          <div style={{ maxWidth: "500px" }}>
+            <h2
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(48px, 6vw, 80px)",
+                fontWeight: 400,
+                fontStyle: "italic",
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
+                color: "#0A0A0A",
+                margin: 0,
+              }}
+            >
+              Un projet en tête ?
+            </h2>
+            <p
+              style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "16px",
+                color: "#3D3D3D",
+                marginTop: "16px",
+                lineHeight: 1.6,
+              }}
+            >
+              Discutons de votre vision, sans engagement.
             </p>
-            <p className="mt-1 font-mono text-xs text-muted">
-              Paris & Île-de-France / France entière à distance
-            </p>
           </div>
 
-          <div>
-            <p className={colTitleClass}>Navigation</p>
-            <ul className="flex flex-col gap-3">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className={linkClass}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className={colTitleClass}>Offres</p>
-            <ul className="flex flex-col gap-3">
-              {OFFRES.map((offre) => (
-                <li key={offre.href}>
-                  <a href={offre.href} className={linkClass}>
-                    {offre.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className={colTitleClass}>Contact</p>
-            <div className="flex flex-col gap-3">
-              <a
-                href="mailto:contact@axiome-studio.fr"
-                className={linkClass}
-              >
-                contact@axiome-studio.fr
-              </a>
-              <p className="font-sans text-sm text-muted">Réponse sous 24h</p>
-            </div>
-          </div>
+          <EmailLink />
         </div>
 
-        <div className="mt-12 mb-8 border-t border-border" />
+        <div
+          style={{
+            width: "100%",
+            height: "1px",
+            backgroundColor: "#E8E6E1",
+            marginTop: "64px",
+            marginBottom: "32px",
+          }}
+        />
 
-        <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left">
-          <p className="font-sans text-xs text-muted">
-            © 2026 Axiome Web Studio. Tous droits réservés.
-          </p>
-          <div className="flex gap-4">
-            <a href="/mentions-legales" className="font-sans text-xs text-muted transition-colors duration-200 hover:text-primary">
-              Mentions légales
-            </a>
-            <a href="/politique-confidentialite" className="font-sans text-xs text-muted transition-colors duration-200 hover:text-primary">
-              Politique de confidentialité
-            </a>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "24px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "8px",
+              fontFamily: "var(--font-body)",
+              fontSize: "14px",
+              color: "#666666",
+            }}
+          >
+            <span style={{ fontWeight: 500, color: "#0A0A0A" }}>© 2026 Axiome</span>
+            <span style={{ margin: "0 4px" }}>·</span>
+            <FooterLink href="/mentions-legales">Mentions légales</FooterLink>
+            <span style={{ margin: "0 4px" }}>·</span>
+            <FooterLink href="/politique-confidentialite">Politique de confidentialité</FooterLink>
           </div>
+
+          <p
+            style={{
+              fontFamily: "var(--font-body)",
+              fontSize: "14px",
+              fontStyle: "italic",
+              color: "#999999",
+              margin: 0,
+            }}
+          >
+            Fait à Paris, avec exigence.
+          </p>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
