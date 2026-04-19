@@ -1,186 +1,402 @@
 "use client";
 
-import { useRef, useState, Fragment } from "react";
-import Image from "next/image";
-import { motion, useInView } from "framer-motion";
-import { MessageSquare, Layout, Code2, Rocket, LucideIcon } from "lucide-react";
-import RevealText from "@/components/ui/RevealText";
-import { useAnimationConfig } from "@/lib/useAnimationConfig";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight, Clock } from "lucide-react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 
-interface Etape {
+const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+interface Step {
   number: string;
-  decorNumber: string;
-  icon: LucideIcon;
   title: string;
   description: string;
+  duration: string;
 }
 
-const ETAPES: Etape[] = [
+const STEPS: Step[] = [
   {
     number: "01",
-    decorNumber: "1",
-    icon: MessageSquare,
-    title: "Brief & audit",
-    description: "On analyse votre secteur, vos concurrents et vos objectifs. Un formulaire simple suffit pour démarrer.",
+    title: "Vous me décrivez votre projet",
+    description:
+      "Tout commence par un questionnaire détaillé. Vous partagez votre contexte, vos objectifs, vos références visuelles et vos contraintes. Plus vous êtes précis, plus le résultat sera juste.",
+    duration: "30 minutes, côté client",
   },
   {
     number: "02",
-    decorNumber: "2",
-    icon: Layout,
-    title: "Maquette validée",
-    description: "Vous visualisez le résultat avant qu'une seule ligne de code soit écrite. 2 cycles de révisions inclus dans tous les packs.",
+    title: "Je vous propose une direction artistique",
+    description:
+      "Je reviens vers vous avec une proposition visuelle complète et argumentée : palette, typographie, références. Chaque choix est justifié par votre contexte.",
+    duration: "2 à 3 jours",
   },
   {
     number: "03",
-    decorNumber: "3",
-    icon: Code2,
-    title: "Développement",
-    description: "Construction du site composant par composant, avec des previews en direct accessibles à tout moment.",
+    title: "Nous validons ensemble la vision",
+    description:
+      "Un appel de trente minutes pour débattre, affiner, valider. Rien n'est figé avant cet échange. Vous êtes le décideur final.",
+    duration: "30 minutes, ensemble",
   },
   {
     number: "04",
-    decorNumber: "4",
-    icon: Rocket,
-    title: "Mise en ligne",
-    description: "Déploiement sur Vercel, tests complets sur tous les appareils, et remise des accès.",
+    title: "Je produis votre site, vous voyez les avancées",
+    description:
+      "Développement section par section avec des previews régulières. Vous suivez l'avancement en direct, vous pouvez ajuster avant qu'il ne soit trop tard.",
+    duration: "1 à 3 semaines selon le pack",
+  },
+  {
+    number: "05",
+    title: "Livraison, formation, mise en ligne",
+    description:
+      "Tests complets, optimisations SEO, déploiement sur votre domaine. Je vous forme à la gestion simple de votre site et je reste disponible pour les retouches.",
+    duration: "1 jour en fin de projet",
   },
 ];
 
-function EtapeCard({ etape, index }: { etape: Etape; index: number }) {
-  const { shouldAnimate } = useAnimationConfig();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-  const [hovered, setHovered] = useState(false);
-  const Icon = etape.icon;
+function StepRow({
+  step,
+  index,
+  reduced,
+  isDesktop,
+}: {
+  step: Step;
+  index: number;
+  reduced: boolean | null;
+  isDesktop: boolean;
+}) {
+  const [ctaHovered, setCtaHovered] = useState(false);
+  const isEven = index % 2 === 0;
+  const isLast = index === STEPS.length - 1;
 
-  return (
+  const numberBlock = (
     <motion.div
-      ref={ref}
-      initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-      animate={shouldAnimate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
-      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
-      className="relative flex flex-col"
+      initial={reduced ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, ease: EASE_EXPO, delay: reduced ? 0 : 0 }}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gridColumn: isDesktop ? (isEven ? 1 : 2) : undefined,
+        gridRow: isDesktop ? 1 : undefined,
+      }}
     >
       <span
-        className="pointer-events-none absolute select-none font-display font-bold text-[4rem] md:text-[7rem]"
         style={{
-          color: "rgba(255,255,255,0.03)",
-          top: "-20px",
-          left: "-10px",
+          fontFamily: "var(--font-display)",
+          fontSize: "clamp(120px, 18vw, 240px)",
+          fontWeight: 400,
+          fontStyle: isEven ? "italic" : "normal",
+          letterSpacing: "-0.04em",
           lineHeight: 1,
-          zIndex: 0,
+          background: "linear-gradient(180deg, #0A0A0A 0%, rgba(10,10,10,0.25) 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          userSelect: "none",
         }}
         aria-hidden="true"
       >
-        {etape.decorNumber}
+        {step.number}
       </span>
+    </motion.div>
+  );
 
-      <div className="relative z-10 flex flex-col">
-        <p className="mb-2 font-mono text-xs tracking-widest" style={{ color: "rgba(255,255,255,0.45)" }}>
-          {etape.number}
-        </p>
+  const contentBlock = (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, ease: EASE_EXPO, delay: reduced ? 0 : 0.2 }}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        maxWidth: "500px",
+        gridColumn: isDesktop ? (isEven ? 2 : 1) : undefined,
+        gridRow: isDesktop ? 1 : undefined,
+        margin: isDesktop ? undefined : "0 auto",
+        width: "100%",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: "12px",
+          textTransform: "uppercase",
+          letterSpacing: "0.12em",
+          color: "#D4A5A5",
+          marginBottom: "16px",
+        }}
+      >
+        {`Étape ${step.number}`}
+      </div>
 
-        <motion.div
-          initial={shouldAnimate ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
-          animate={shouldAnimate ? (inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }) : { opacity: 1, scale: 1 }}
-          transition={{ duration: shouldAnimate ? 0.4 : 0, ease: "easeOut", delay: shouldAnimate ? index * 0.15 : 0 }}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          className="mb-3 md:mb-4 w-fit cursor-default rounded-lg p-3"
+      <h3
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "clamp(24px, 3vw, 36px)",
+          fontWeight: 400,
+          lineHeight: 1.2,
+          letterSpacing: "-0.02em",
+          color: "#0A0A0A",
+          margin: 0,
+          marginBottom: "20px",
+        }}
+      >
+        {step.title}
+      </h3>
+
+      <p
+        style={{
+          fontFamily: "var(--font-body)",
+          fontSize: "17px",
+          lineHeight: 1.7,
+          color: "#3D3D3D",
+          margin: 0,
+          marginBottom: "24px",
+        }}
+      >
+        {step.description}
+      </p>
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          paddingTop: "16px",
+          borderTop: "1px solid #E8E6E1",
+        }}
+      >
+        <Clock size={14} style={{ color: "#666666", flexShrink: 0 }} />
+        <span
           style={{
-            backgroundColor: hovered ? "rgba(79,127,255,0.25)" : "rgba(79,127,255,0.15)",
-            boxShadow: hovered ? "0 0 20px rgba(79,127,255,0.25)" : "none",
-            transform: hovered && shouldAnimate ? "scale(1.05)" : "scale(1)",
-            transition: "background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+            fontFamily: "var(--font-body)",
+            fontSize: "14px",
+            fontStyle: "italic",
+            color: "#666666",
           }}
         >
-          <Icon size={24} className="text-accent" />
-        </motion.div>
-
-        <p className="mb-2 font-display text-lg font-semibold" style={{ color: "rgba(255,255,255,0.92)" }}>
-          {etape.title}
-        </p>
-        <p className="font-sans text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
-          {etape.description}
-        </p>
+          {step.duration}
+        </span>
       </div>
+
+      {isLast && (
+        <Link
+          href="/contact"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            marginTop: "24px",
+            fontFamily: "var(--font-body)",
+            fontSize: "15px",
+            fontWeight: 500,
+            color: "#0A0A0A",
+            textDecoration: "underline",
+            opacity: ctaHovered ? 0.7 : 1,
+            transition: "opacity 200ms ease-out",
+          }}
+          onMouseEnter={() => setCtaHovered(true)}
+          onMouseLeave={() => setCtaHovered(false)}
+        >
+          {"Démarrer votre projet"}
+          <ArrowRight size={14} style={{ flexShrink: 0 }} />
+        </Link>
+      )}
     </motion.div>
+  );
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: isDesktop ? "1fr 1fr" : "1fr",
+        gap: isDesktop ? "48px" : "32px",
+        alignItems: "center",
+        minHeight: isDesktop ? "400px" : "320px",
+        marginBottom: isDesktop ? "64px" : "40px",
+      }}
+    >
+      {isDesktop ? (
+        <>
+          {numberBlock}
+          {contentBlock}
+        </>
+      ) : (
+        <>
+          {numberBlock}
+          {contentBlock}
+        </>
+      )}
+    </div>
   );
 }
 
 export default function SectionProcessus() {
-  const { shouldAnimate } = useAnimationConfig();
-  const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
+  const reduced = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
   return (
     <section
       id="processus"
-      className="relative overflow-hidden px-6 py-14 md:py-24"
-      style={{ backgroundColor: "#080808" }}
+      style={{
+        position: "relative",
+        paddingTop: "clamp(96px, 12vw, 160px)",
+        paddingBottom: "clamp(96px, 12vw, 160px)",
+      }}
     >
-      <div className="absolute inset-0" aria-hidden="true">
-        <Image
-          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=90"
-          alt=""
-          fill
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "center" }}
-          priority={false}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.72) 50%, rgba(0,0,0,0.82) 100%)" }}
-        />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          padding: "0 clamp(20px, 5vw, 32px)",
+          textAlign: "center",
+          marginBottom: isDesktop ? "120px" : "80px",
+        }}
+      >
         <motion.div
-          ref={headerRef}
-          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-          animate={shouldAnimate ? (headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }) : { opacity: 1, y: 0 }}
-          transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
-          className="mb-8 md:mb-16 flex flex-col items-center gap-2 md:gap-4 text-center"
+          initial={reduced ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: EASE_EXPO }}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "8px",
+            marginBottom: "24px",
+          }}
         >
           <span
-            className="inline-block self-center rounded-full px-3 py-1 font-mono text-xs tracking-widest"
-            style={{ backgroundColor: "rgba(79,127,255,0.15)", color: "#7B9FFF" }}
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: "12px",
+              textTransform: "uppercase",
+              letterSpacing: "0.12em",
+              color: "#666666",
+            }}
           >
-            PROCESSUS
+            Processus
           </span>
-          <RevealText>
-            <h2 className="font-display text-3xl font-bold" style={{ color: "rgba(255,255,255,0.95)" }}>
-              De zéro à en ligne en 5 à 15 jours selon le pack
-            </h2>
-          </RevealText>
-          <p className="max-w-xl font-sans text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
-            Un processus rodé, sans allers-retours inutiles. Vous fournissez les contenus, on s&apos;occupe du reste.
-          </p>
+          <div style={{ width: "32px", height: "1px", backgroundColor: "#E8E6E1" }} />
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:hidden">
-          {ETAPES.map((etape, i) => (
-            <EtapeCard key={etape.number} etape={etape} index={i} />
-          ))}
-        </div>
+        <motion.h2
+          initial={reduced ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: EASE_EXPO, delay: reduced ? 0 : 0.1 }}
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(32px, 5vw, 56px)",
+            fontWeight: 400,
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
+            color: "#0A0A0A",
+            margin: "0 auto",
+            maxWidth: "800px",
+          }}
+        >
+          {"De l\u2019idée à la mise en ligne, en toute "}
+          <span style={{ fontStyle: "italic" }}>transparence.</span>
+        </motion.h2>
 
-        <div className="hidden md:flex md:items-start">
-          {ETAPES.map((etape, i) => (
-            <Fragment key={etape.number}>
-              <div className="flex-1">
-                <EtapeCard etape={etape} index={i} />
-              </div>
-              {i < ETAPES.length - 1 && (
-                <div className="mt-8 flex w-10 shrink-0 items-center" aria-hidden="true">
-                  <div
-                    className="w-full border-t-2 border-dashed"
-                    style={{ borderColor: "rgba(255,255,255,0.12)" }}
-                    />
-                </div>
-              )}
-            </Fragment>
-          ))}
-        </div>
+        <motion.p
+          initial={reduced ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: EASE_EXPO, delay: reduced ? 0 : 0.2 }}
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "18px",
+            color: "#3D3D3D",
+            lineHeight: 1.6,
+            maxWidth: "600px",
+            margin: "24px auto 0",
+            textAlign: "center",
+          }}
+        >
+          Cinq étapes claires, des points de validation à chaque moment clé.
+          Pas de boîte noire, pas de mauvaise surprise.
+        </motion.p>
+      </div>
+
+      <div
+        style={{
+          maxWidth: "1400px",
+          margin: "0 auto",
+          padding: "0 clamp(20px, 5vw, 64px)",
+        }}
+      >
+        {STEPS.map((step, i) => (
+          <div key={step.number}>
+            <StepRow
+              step={step}
+              index={i}
+              reduced={reduced}
+              isDesktop={isDesktop}
+            />
+            {i < STEPS.length - 1 && isDesktop && (
+              <div
+                aria-hidden="true"
+                style={{
+                  width: "1px",
+                  height: "48px",
+                  backgroundColor: "#E8E6E1",
+                  margin: "0 auto",
+                  marginBottom: "0",
+                }}
+              />
+            )}
+          </div>
+        ))}
+
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: EASE_EXPO }}
+          style={{
+            maxWidth: "720px",
+            margin: "80px auto 0",
+            padding: "32px",
+            borderLeft: "2px solid #D4A5A5",
+            background: "rgba(212, 165, 165, 0.04)",
+            borderRadius: "0 8px 8px 0",
+          }}
+        >
+          <p
+            style={{
+              fontFamily: "var(--font-body)",
+              fontSize: "15px",
+              lineHeight: 1.7,
+              color: "#3D3D3D",
+              margin: 0,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "11px",
+                textTransform: "uppercase",
+                letterSpacing: "0.12em",
+                color: "#D4A5A5",
+                display: "block",
+                marginBottom: "8px",
+              }}
+            >
+              Bon à savoir
+            </span>
+            Le délai de livraison annoncé pour chaque pack (1, 2 ou 3 semaines)
+            correspond à la phase de production, qui démarre à la validation de
+            la direction artistique. Le brief initial et la phase de cadrage
+            représentent quelques jours supplémentaires, variables selon votre
+            disponibilité.
+          </p>
+        </motion.div>
       </div>
     </section>
   );
