@@ -1,9 +1,10 @@
-import { Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
 
-export const plusJakartaSans = Plus_Jakarta_Sans({
+export const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["300", "400", "500", "600"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 

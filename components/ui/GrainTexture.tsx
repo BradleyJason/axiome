@@ -1,24 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { useReducedMotion } from "framer-motion";
 
 export default function GrainTexture() {
   const [isMobile, setIsMobile] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     setIsMobile(window.matchMedia("(max-width: 768px)").matches);
   }, []);
 
-  if (isMobile) return null;
+  if (prefersReducedMotion) return null;
 
   return (
     <div
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 50,
+        zIndex: 100,
         pointerEvents: "none",
-        opacity: 0.035,
+        mixBlendMode: "multiply",
+        opacity: isMobile ? 0.04 : 0.06,
         width: "100%",
         height: "100%",
       }}
