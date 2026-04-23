@@ -3,6 +3,7 @@ import { instrumentSerif, geist, geistMono } from "@/lib/fonts";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import GrainTexture from "@/components/ui/GrainTexture";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -75,6 +76,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <ScrollToTop />
       </body>
     </html>
   );

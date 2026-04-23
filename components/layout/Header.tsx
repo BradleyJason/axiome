@@ -3,96 +3,158 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Calendar } from "lucide-react";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 
-interface NavLinkItem {
+interface NavLinkData {
   label: string;
   href: string;
+  accentColor: string;
 }
 
-const NAV_LINKS: NavLinkItem[] = [
-  { label: "Offres", href: "/offres" },
-  { label: "Tarifs", href: "/tarifs" },
-  { label: "Maintenance", href: "/maintenance" },
-  { label: "Contact", href: "/contact" },
+const NAV_LINKS: NavLinkData[] = [
+  { label: "Offres",      href: "/offres",      accentColor: "#2C4457" },
+  { label: "Tarifs",      href: "/tarifs",      accentColor: "#2C4457" },
+  { label: "Maintenance", href: "/maintenance", accentColor: "#2C4457" },
+  { label: "Contact",     href: "/contact",     accentColor: "#2C4457" },
 ];
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-function NavLinkItem({ label, href }: NavLinkItem) {
+function NavLink({ label, href, accentColor }: NavLinkData) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <Link
       href={href}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       style={{
-        position: "relative",
+        display: "inline-flex",
+        alignItems: "center",
+        padding: "8px 14px",
         fontFamily: "var(--font-body)",
         fontSize: "14px",
         fontWeight: 500,
-        color: hovered ? "#0A0A0A" : "#3D3D3D",
-        letterSpacing: "-0.01em",
+        color: hovered ? accentColor : "#3D3D3D",
         textDecoration: "none",
-        padding: "8px 14px",
-        borderRadius: "6px",
-        backgroundColor: hovered ? "rgba(232, 230, 225, 0.4)" : "transparent",
-        transition: "color 200ms ease-out, background-color 200ms ease-out",
-        display: "inline-block",
+        letterSpacing: "-0.01em",
+        transition: "color 300ms ease-out",
+        position: "relative",
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
     >
-      {label}
-      <span
-        style={{
+      <span style={{ position: "relative" }}>
+        {label}
+        <span style={{
           position: "absolute",
-          bottom: "6px",
-          left: "14px",
-          right: "14px",
-          height: "1px",
-          backgroundColor: "#0A0A0A",
-          transform: hovered ? "scaleX(1)" : "scaleX(0)",
-          transformOrigin: "left center",
-          transition: "transform 400ms cubic-bezier(0.16, 1, 0.3, 1)",
-        }}
-      />
+          bottom: "-4px",
+          left: 0,
+          width: hovered ? "100%" : "0%",
+          height: "1.5px",
+          background: accentColor,
+          transition: "width 400ms cubic-bezier(0.16, 1, 0.3, 1)",
+        }} />
+      </span>
     </Link>
   );
 }
 
-function LogoLink({ reduced }: { reduced: boolean | null }) {
-  const [hovered, setHovered] = useState(false);
+function LogoAxiome({ reduced }: { reduced: boolean | null }) {
+  const [logoHovered, setLogoHovered] = useState(false);
 
   return (
     <Link
       href="/"
+      onMouseEnter={() => setLogoHovered(true)}
+      onMouseLeave={() => setLogoHovered(false)}
       style={{
         display: "inline-flex",
-        alignItems: "baseline",
-        fontFamily: "var(--font-display)",
-        fontSize: "clamp(24px, 2.5vw, 28px)",
-        fontWeight: 500,
-        color: "#0A0A0A",
-        letterSpacing: "-0.02em",
+        alignItems: "center",
+        gap: "10px",
         textDecoration: "none",
-        opacity: hovered ? 0.8 : 1,
-        transition: "opacity 200ms ease-out",
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
     >
-      <span>Axiome</span>
+      <span style={{
+        width: "6px",
+        height: "6px",
+        borderRadius: "50%",
+        background: "#C9A96E",
+        boxShadow: logoHovered
+          ? "0 0 16px rgba(201, 169, 110, 1)"
+          : "0 0 10px rgba(201, 169, 110, 0.7)",
+        transform: logoHovered ? "scale(1.3)" : "scale(1)",
+        transition: "transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease-out",
+        animation: reduced ? "none" : "logoGoldPulse 2.5s ease-in-out infinite",
+        flexShrink: 0,
+      }} />
+      <span style={{
+        fontFamily: "var(--font-display)",
+        fontSize: "clamp(22px, 2.4vw, 26px)",
+        fontStyle: "italic",
+        fontWeight: 400,
+        color: logoHovered ? "#2C4457" : "#0A0A0A",
+        letterSpacing: "-0.01em",
+        transform: logoHovered ? "translateX(2px)" : "translateX(0)",
+        transition: "color 300ms ease-out, transform 400ms cubic-bezier(0.16, 1, 0.3, 1)",
+      }}>
+        Axiome
+      </span>
+    </Link>
+  );
+}
+
+function CTAButton({ isDesktop }: { isDesktop: boolean | null }) {
+  const [ctaHovered, setCtaHovered] = useState(false);
+
+  return (
+    <Link
+      href="/contact"
+      onMouseEnter={() => setCtaHovered(true)}
+      onMouseLeave={() => setCtaHovered(false)}
+      style={{
+        display: isDesktop ? "inline-flex" : "none",
+        alignItems: "center",
+        gap: "10px",
+        padding: "11px 22px",
+        background: "#2C4457",
+        color: "#FFFFFF",
+        borderRadius: "99px",
+        fontFamily: "var(--font-body)",
+        fontSize: "14px",
+        fontWeight: 500,
+        textDecoration: "none",
+        letterSpacing: "-0.01em",
+        position: "relative",
+        overflow: "hidden",
+        boxShadow: ctaHovered
+          ? "0 8px 24px rgba(44, 68, 87, 0.3), 0 0 20px rgba(201, 169, 110, 0.2)"
+          : "0 2px 8px rgba(44, 68, 87, 0.15)",
+        transition: "box-shadow 400ms ease-out, transform 300ms ease-out",
+        transform: ctaHovered ? "translateY(-1px)" : "translateY(0)",
+      }}
+    >
       <span
+        aria-hidden="true"
         style={{
-          color: "#D4A5A5",
-          opacity: (!reduced && hovered) ? 1 : 0,
-          transform: (!reduced && hovered) ? "translateX(0)" : "translateX(-4px)",
-          transition: "opacity 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 300ms cubic-bezier(0.16, 1, 0.3, 1)",
-          marginLeft: "1px",
+          position: "absolute",
+          top: 0,
+          left: ctaHovered ? "100%" : "-100%",
+          width: "100%",
+          height: "100%",
+          background: "linear-gradient(120deg, transparent 0%, rgba(201, 169, 110, 0.3) 50%, transparent 100%)",
+          transition: "left 700ms cubic-bezier(0.16, 1, 0.3, 1)",
+          pointerEvents: "none",
         }}
-      >
-        .
+      />
+      <Calendar
+        size={14}
+        style={{
+          transform: ctaHovered ? "rotate(10deg) scale(1.1)" : "rotate(0deg) scale(1)",
+          transition: "transform 400ms cubic-bezier(0.16, 1, 0.3, 1)",
+        }}
+      />
+      <span style={{ position: "relative", zIndex: 1 }}>
+        Appel gratuit · 30 min
       </span>
     </Link>
   );
@@ -103,13 +165,13 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduced = useReducedMotion();
   const rafRef = useRef<number | null>(null);
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const isDesktop = useMediaQuery("(min-width: 900px)");
 
   useEffect(() => {
     const handleScroll = () => {
       if (rafRef.current !== null) return;
       rafRef.current = requestAnimationFrame(() => {
-        setScrolled(window.scrollY >= 40);
+        setScrolled(window.scrollY >= 50);
         rafRef.current = null;
       });
     };
@@ -129,11 +191,15 @@ export default function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
-  const headerBg = scrolled ? "rgba(250, 250, 248, 0.72)" : "transparent";
-  const headerBorder = scrolled ? "1px solid #E8E6E1" : "1px solid transparent";
-
   return (
     <>
+      <style>{`
+        @keyframes logoGoldPulse {
+          0%, 100% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 10px rgba(201, 169, 110, 0.7); }
+          50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 14px rgba(201, 169, 110, 0.9); }
+        }
+      `}</style>
+
       <header
         style={{
           position: "fixed",
@@ -141,28 +207,28 @@ export default function Header() {
           left: 0,
           right: 0,
           zIndex: 50,
-          height: "72px",
+          height: isDesktop ? "76px" : "68px",
           display: "flex",
           alignItems: "center",
-          padding: "0 clamp(20px, 5vw, 32px)",
-          backgroundColor: headerBg,
-          borderBottom: headerBorder,
-          backdropFilter: scrolled ? "blur(12px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
-          transition: "background-color 250ms ease-out, border-color 250ms ease-out, backdrop-filter 250ms ease-out",
+          padding: "0 clamp(20px, 5vw, 40px)",
+          background: scrolled ? "rgba(250, 246, 238, 0.85)" : "transparent",
+          backdropFilter: scrolled ? "blur(16px) saturate(1.4)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(16px) saturate(1.4)" : "none",
+          transition: "background 350ms ease-out, backdrop-filter 350ms ease-out",
         }}
       >
         <div
           style={{
             width: "100%",
-            maxWidth: "1200px",
+            maxWidth: "1400px",
             margin: "0 auto",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            position: "relative",
           }}
         >
-          <LogoLink reduced={reduced} />
+          <LogoAxiome reduced={reduced} />
 
           <nav
             aria-label="Navigation principale"
@@ -173,30 +239,17 @@ export default function Header() {
             }}
           >
             {NAV_LINKS.map((link) => (
-              <NavLinkItem key={link.href} label={link.label} href={link.href} />
+              <NavLink
+                key={link.href}
+                label={link.label}
+                href={link.href}
+                accentColor={link.accentColor}
+              />
             ))}
           </nav>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <Link
-              href="/contact"
-              style={{
-                display: isDesktop ? "inline-block" : "none",
-                padding: "10px 20px",
-                backgroundColor: "#0A0A0A",
-                color: "#FFFFFF",
-                borderRadius: "8px",
-                fontFamily: "var(--font-body)",
-                fontSize: "14px",
-                fontWeight: 500,
-                textDecoration: "none",
-                transition: "opacity 200ms ease-out",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-            >
-              Réserver un appel
-            </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <CTAButton isDesktop={isDesktop} />
 
             <button
               onClick={() => setMobileOpen(true)}
@@ -208,16 +261,31 @@ export default function Header() {
                 background: "none",
                 border: "none",
                 cursor: "pointer",
-                padding: "4px",
-                color: "#0A0A0A",
+                padding: "8px",
+                color: "#2C4457",
                 alignItems: "center",
               }}
               suppressHydrationWarning
             >
-              <Menu size={24} />
+              <Menu size={22} />
             </button>
           </div>
         </div>
+
+        {scrolled && (
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: "1px",
+              background: "linear-gradient(90deg, transparent 0%, rgba(201, 169, 110, 0.4) 20%, rgba(201, 169, 110, 0.6) 50%, rgba(201, 169, 110, 0.4) 80%, transparent 100%)",
+              pointerEvents: "none",
+            }}
+          />
+        )}
       </header>
 
       <AnimatePresence>
@@ -228,19 +296,20 @@ export default function Header() {
             initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: EASE_EXPO }}
+            transition={{ duration: 0.4, ease: EASE_EXPO }}
             style={{
               position: "fixed",
               inset: 0,
               zIndex: 100,
-              backgroundColor: "rgba(250, 250, 248, 0.98)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
+              background: "linear-gradient(135deg, #FAF6EE 0%, #EDE4D3 100%)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
               gap: "32px",
+              padding: "32px",
             }}
           >
             <button
@@ -250,17 +319,20 @@ export default function Header() {
                 position: "absolute",
                 top: "20px",
                 right: "clamp(20px, 5vw, 32px)",
-                background: "none",
-                border: "none",
+                background: "rgba(44, 68, 87, 0.08)",
+                border: "1px solid rgba(44, 68, 87, 0.15)",
+                borderRadius: "50%",
+                width: "44px",
+                height: "44px",
                 cursor: "pointer",
-                padding: "4px",
-                color: "#0A0A0A",
                 display: "flex",
                 alignItems: "center",
+                justifyContent: "center",
+                color: "#2C4457",
               }}
               suppressHydrationWarning
             >
-              <X size={24} />
+              <X size={20} />
             </button>
 
             <nav
@@ -269,7 +341,7 @@ export default function Header() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: "8px",
+                gap: "12px",
               }}
             >
               {NAV_LINKS.map((link, i) => (
@@ -277,29 +349,21 @@ export default function Header() {
                   key={link.href}
                   initial={reduced ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.4,
-                    ease: EASE_EXPO,
-                    delay: reduced ? 0 : i * 0.06,
-                  }}
+                  transition={{ duration: 0.4, ease: EASE_EXPO, delay: reduced ? 0 : i * 0.06 }}
                 >
                   <Link
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     style={{
-                      display: "block",
+                      display: "inline-flex",
+                      alignItems: "baseline",
+                      padding: "8px 16px",
                       fontFamily: "var(--font-display)",
                       fontSize: "32px",
-                      fontWeight: 400,
+                      fontStyle: "italic",
                       color: "#0A0A0A",
                       textDecoration: "none",
-                      textAlign: "center",
-                      padding: "4px 16px",
-                      transition: "opacity 200ms ease-out",
-                      letterSpacing: "-0.01em",
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.6")}
-                    onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
                   >
                     {link.label}
                   </Link>
@@ -310,33 +374,59 @@ export default function Header() {
             <motion.div
               initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.4,
-                ease: EASE_EXPO,
-                delay: reduced ? 0 : NAV_LINKS.length * 0.06,
-              }}
+              transition={{ duration: 0.4, ease: EASE_EXPO, delay: reduced ? 0 : NAV_LINKS.length * 0.06 }}
             >
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
                 style={{
-                  display: "inline-block",
-                  padding: "14px 32px",
-                  backgroundColor: "#0A0A0A",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  padding: "14px 28px",
+                  background: "#2C4457",
                   color: "#FFFFFF",
-                  borderRadius: "8px",
+                  borderRadius: "99px",
                   fontFamily: "var(--font-body)",
                   fontSize: "16px",
                   fontWeight: 500,
                   textDecoration: "none",
-                  transition: "opacity 200ms ease-out",
+                  boxShadow: "0 8px 24px rgba(44, 68, 87, 0.3)",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
               >
-                Réserver un appel
+                <Calendar size={16} />
+                Appel gratuit · 30 min
               </Link>
             </motion.div>
+
+            <div style={{
+              position: "absolute",
+              bottom: "32px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}>
+              <span style={{
+                width: "6px",
+                height: "6px",
+                borderRadius: "50%",
+                background: "#C9A96E",
+                animation: reduced ? "none" : "availPulse 2.2s ease-in-out infinite",
+                flexShrink: 0,
+              }} />
+              <span style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "10px",
+                textTransform: "uppercase" as const,
+                letterSpacing: "0.15em",
+                color: "#666666",
+                whiteSpace: "nowrap",
+              }}>
+                Studio web premium · Paris 2026
+              </span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

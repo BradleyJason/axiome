@@ -21,7 +21,7 @@ export default function SectionHero() {
         overflow: "hidden",
         minHeight: isDesktop ? "100vh" : "auto",
         paddingTop: "clamp(96px, 12vw, 140px)",
-        paddingBottom: "clamp(96px, 12vw, 140px)",
+        paddingBottom: "clamp(24px, 3vw, 48px)",
         background: "linear-gradient(180deg, #FAF6EE 0%, #FAFAF8 100%)",
       }}
     >

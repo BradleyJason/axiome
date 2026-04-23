@@ -1,200 +1,233 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-
-interface FAQItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-const FAQ_ITEMS: FAQItem[] = [
-  {
-    id: "delais",
-    question: "Les délais affichés sont-ils vraiment tenus ?",
-    answer: "Oui, les délais annoncés (1 à 3 semaines selon le pack) correspondent à la phase de production et démarrent à la validation de votre direction artistique. En cas de retard de mon fait, un remboursement partiel proportionnel est prévu. Je communique de façon transparente si un imprévu survient, ce qui reste rare grâce à un cadrage rigoureux en amont.",
-  },
-  {
-    id: "propriete",
-    question: "À qui appartient le site une fois livré ?",
-    answer: "Le site vous appartient à 100% après la livraison et le paiement final. Vous recevez l'intégralité du code source, les accès aux services tiers (domaine, hébergement, emails), et la documentation nécessaire pour reprendre la main à tout moment. Aucune dépendance à Axiome n'est imposée.",
-  },
-  {
-    id: "refus",
-    question: "Que se passe-t-il si le rendu ne me plaît pas ?",
-    answer: "La validation de la direction artistique en amont limite fortement ce risque : rien n'est développé avant que vous ne validiez la vision visuelle proposée. En cas d'insatisfaction sur cette phase, des ajustements sont inclus. Si la direction validée ne vous convient plus une fois le site produit, une révision globale est facturée en supplément pour couvrir le temps de refonte.",
-  },
-  {
-    id: "public",
-    question: "Pour qui ces packs sont-ils adaptés ?",
-    answer: "Les packs Axiome sont pensés pour les indépendants, professions libérales, artisans, commerçants, TPE et petites structures qui veulent un site distinctif sans engager une agence à 10 000 euros. Si votre projet nécessite une plateforme complexe avec gestion utilisateur avancée, e-commerce multi-vendeurs ou développement sur-mesure long, discutons-en par email pour définir un cadre adapté.",
-  },
-  {
-    id: "paiement",
-    question: "Comment fonctionne la facturation ?",
-    answer: "Un acompte de 30% est demandé à la validation du devis pour démarrer le projet. Le solde est facturé à la livraison, avant la mise en ligne. Paiement par virement bancaire ou carte via Stripe. Tous les tarifs affichés sont en hors taxes.",
-  },
-  {
-    id: "hebergement",
-    question: "L'hébergement est-il inclus ?",
-    answer: "L'hébergement sur Vercel est inclus gratuitement la première année. Au-delà, deux options : soit vous reprenez la main sur votre hébergement (compte Vercel gratuit à votre nom), soit vous souscrivez à la Maintenance Sérénité qui inclut l'hébergement et sa gestion. Le domaine est à votre charge (10 à 15 euros par an chez OVH ou similaire).",
-  },
-  {
-    id: "seo",
-    question: "Le SEO est-il inclus dans les packs ?",
-    answer: "Oui, un SEO technique solide est inclus dans tous les packs : structure optimisée, balises méta, sitemap, performances Lighthouse supérieures à 95, temps de chargement rapide. Le SEO de contenu (rédaction d'articles, netlinking) n'est pas inclus mais peut être ajouté via la Maintenance Premium ou un accompagnement dédié.",
-  },
-  {
-    id: "modifications",
-    question: "Je pourrai modifier le site moi-même après livraison ?",
-    answer: "Oui, une formation de 30 minutes à 1 heure est prévue pour vous apprendre à gérer le contenu simple (textes, images, ajout d'articles). Pour des modifications plus techniques, la Maintenance Sérénité inclut un temps de modification mensuel. Sinon, chaque intervention ponctuelle est facturée au temps passé.",
-  },
-];
+import Link from "next/link";
+import { Plus, ArrowRight } from "lucide-react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-function FAQItemComponent({
+const CATEGORIES = {
+  delais: { label: "Délais", color: "#C9A96E" },
+  proprio: { label: "Propriété", color: "#2C4457" },
+  tarifs: { label: "Tarifs", color: "#D4A5A5" },
+  processus: { label: "Processus", color: "#2C4457" },
+  public: { label: "Public", color: "#C9A96E" },
+  hebergement: { label: "Hébergement", color: "#D4A5A5" },
+  seo: { label: "SEO", color: "#C9A96E" },
+  post: { label: "Après livraison", color: "#2C4457" },
+} as const;
+
+type CategoryKey = keyof typeof CATEGORIES;
+
+const QUESTIONS: Array<{
+  number: string;
+  category: CategoryKey;
+  question: string;
+  answer: string;
+}> = [
+  {
+    number: "01",
+    category: "delais",
+    question: "Les délais affichés sont-ils vraiment tenus ?",
+    answer: "Oui, systématiquement. Le délai annoncé pour chaque pack (1, 2 ou 3 semaines) correspond à la phase de production, qui démarre à la validation de la direction artistique. Le brief initial et la phase de cadrage représentent quelques jours supplémentaires, variables selon votre disponibilité. En cas de retard de mon côté, vous êtes immédiatement prévenu.",
+  },
+  {
+    number: "02",
+    category: "proprio",
+    question: "À qui appartient le site une fois livré ?",
+    answer: "À vous, intégralement. Vous récupérez le code source, les accès à l'hébergement, au domaine et à tous les services utilisés. Aucun verrouillage technique ni commercial. Vous pouvez changer de prestataire demain sans aucun frais de sortie.",
+  },
+  {
+    number: "03",
+    category: "processus",
+    question: "Que se passe-t-il si le rendu ne me plaît pas ?",
+    answer: "La direction artistique est validée AVANT toute production. Si la proposition ne correspond pas, on ajuste ensemble jusqu'à ce qu'elle vous convienne. Aucun code n'est écrit tant que vous n'avez pas dit oui. Cette étape est cruciale et je prends le temps qu'il faut.",
+  },
+  {
+    number: "04",
+    category: "public",
+    question: "Pour qui ces packs sont-ils adaptés ?",
+    answer: "Les packs Axiome conviennent aux indépendants, TPE, artisans, professions libérales et startups qui veulent un site distinctif sans passer par une agence classique. Si votre projet sort du cadre des packs (e-commerce complexe, application métier, site à plus de 10 pages), on en discute lors de l'appel découverte et je vous oriente.",
+  },
+  {
+    number: "05",
+    category: "tarifs",
+    question: "Comment fonctionne la facturation ?",
+    answer: "Un acompte de 50% à la signature du devis pour démarrer le projet, solde de 50% à la livraison finale. Pas de surprise, pas de frais cachés. Le tarif annoncé est le tarif total, sauf si vous demandez vous-même une extension de périmètre pendant le projet.",
+  },
+  {
+    number: "06",
+    category: "hebergement",
+    question: "L'hébergement est-il inclus ?",
+    answer: "L'hébergement Vercel est configuré et pris en charge la première année avec les packs Vitrine et IA Tech. Ensuite, il peut être intégré à la Maintenance Sérénité ou vous pouvez gérer vous-même. Le domaine reste toujours à vos frais et à votre nom.",
+  },
+  {
+    number: "07",
+    category: "seo",
+    question: "Le SEO est-il inclus dans les packs ?",
+    answer: "Le SEO technique de base (balises, sitemap, performance, schema markup) est inclus dans tous les packs. Le pack Vitrine ajoute le référencement local et Google Business Profile. Le pack IA Tech peut inclure une stratégie SEO sur-mesure si c'est votre besoin principal. Le SEO éditorial continu (rédaction d'articles) fait partie de la Maintenance Premium.",
+  },
+  {
+    number: "08",
+    category: "post",
+    question: "Je pourrai modifier le site moi-même après livraison ?",
+    answer: "Oui, et je vous forme à le faire. Lors de la livraison, je vous montre comment gérer les contenus simples (textes, images). Pour les modifications structurelles ou le développement de nouvelles fonctionnalités, la Maintenance Sérénité inclut des heures dédiées, ou vous pouvez demander un devis ponctuel.",
+  },
+];
+
+function QuestionItem({
   item,
   index,
   reduced,
+  isLast,
 }: {
-  item: FAQItem;
+  item: typeof QUESTIONS[number];
   index: number;
   reduced: boolean | null;
+  isLast: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const categoryData = CATEGORIES[item.category];
 
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, y: 16 }}
+      initial={reduced ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: EASE_EXPO, delay: reduced ? 0 : index * 0.05 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, ease: EASE_EXPO, delay: index * 0.06 }}
       style={{
-        borderBottom: "1px solid #E8E6E1",
+        position: "relative",
+        borderBottom: "1px solid rgba(44, 68, 87, 0.12)",
+        borderTop: index === 0 ? "1px solid rgba(44, 68, 87, 0.12)" : "none",
       }}
     >
+      {/* Trait latéral gauche : animation signature FAQ */}
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: "20%",
+          bottom: "20%",
+          left: 0,
+          width: (hovered || open) ? "3px" : "1px",
+          background: (hovered || open) ? categoryData.color : "rgba(44, 68, 87, 0.2)",
+          borderRadius: "2px",
+          transition: "width 300ms cubic-bezier(0.16, 1, 0.3, 1), background 300ms ease-out",
+        }}
+      />
+
       <button
         onClick={() => setOpen(!open)}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         aria-expanded={open}
-        aria-controls={`faq-answer-${item.id}`}
         suppressHydrationWarning
         style={{
           width: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "32px",
-          padding: "32px 0",
-          background: "none",
+          gap: "20px",
+          padding: "24px 20px 24px 24px",
+          background: "transparent",
           border: "none",
           cursor: "pointer",
           textAlign: "left",
+          fontFamily: "inherit",
         }}
       >
-        <span
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(18px, 2.2vw, 24px)",
-            fontWeight: 400,
-            lineHeight: 1.3,
-            letterSpacing: "-0.01em",
-            color: hovered ? "#B08080" : "#0A0A0A",
-            transition: "color 200ms ease-out",
-            flex: 1,
-          }}
-        >
-          {item.question}
-        </span>
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "8px",
+          flex: 1,
+          minWidth: 0,
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <span style={{
+              display: "inline-flex",
+              alignItems: "center",
+              padding: "3px 10px",
+              background: `${categoryData.color}12`,
+              border: `1px solid ${categoryData.color}30`,
+              borderRadius: "99px",
+              fontFamily: "var(--font-mono)",
+              fontSize: "9px",
+              fontWeight: 600,
+              textTransform: "uppercase",
+              letterSpacing: "0.14em",
+              color: categoryData.color,
+              lineHeight: 1,
+            }}>
+              {categoryData.label}
+            </span>
+            <span style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: "10px",
+              fontWeight: 500,
+              color: "#999999",
+              letterSpacing: "0.12em",
+            }}>
+              {item.number}
+            </span>
+          </div>
 
-        <span
-          aria-hidden="true"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "40px",
-            height: "40px",
-            borderRadius: "50%",
-            background: open ? "#D4A5A5" : "#F5F2EC",
-            border: `1px solid ${open ? "#D4A5A5" : "#E8E6E1"}`,
-            transition: "background 300ms ease-out, border-color 300ms ease-out",
-            flexShrink: 0,
-          }}
-        >
-          <span
-            style={{
-              position: "relative",
-              width: "14px",
-              height: "14px",
-              display: "block",
-            }}
-          >
-            <span
-              style={{
-                position: "absolute",
-                top: "50%",
-                left: 0,
-                right: 0,
-                height: "1.5px",
-                background: open ? "#FFFFFF" : "#0A0A0A",
-                transform: "translateY(-50%)",
-                transition: "background 300ms ease-out",
-              }}
-            />
-            <span
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: 0,
-                bottom: 0,
-                width: "1.5px",
-                background: open ? "#FFFFFF" : "#0A0A0A",
-                transform: `translateX(-50%) ${open ? "rotate(90deg)" : "rotate(0)"}`,
-                transformOrigin: "center",
-                transition:
-                  "background 300ms ease-out, transform 400ms cubic-bezier(0.16, 1, 0.3, 1)",
-              }}
-            />
-          </span>
+          <h3 style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(16px, 1.8vw, 19px)",
+            fontWeight: 400,
+            color: hovered ? categoryData.color : "#0A0A0A",
+            letterSpacing: "-0.01em",
+            lineHeight: 1.3,
+            margin: 0,
+            transition: "color 300ms ease-out",
+          }}>
+            {item.question}
+          </h3>
+        </div>
+
+        <span style={{
+          flexShrink: 0,
+          width: "36px",
+          height: "36px",
+          borderRadius: "50%",
+          background: open ? categoryData.color : "transparent",
+          border: `1px solid ${open ? categoryData.color : "rgba(44, 68, 87, 0.2)"}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: open ? "#FFFFFF" : "#666666",
+          transition: "background 300ms ease-out, border-color 300ms ease-out, color 300ms ease-out, transform 400ms cubic-bezier(0.16, 1, 0.3, 1)",
+          transform: open ? "rotate(45deg)" : "rotate(0deg)",
+        }}>
+          <Plus size={16} strokeWidth={1.8} />
         </span>
       </button>
 
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
-            id={`faq-answer-${item.id}`}
-            key="answer"
+            key="content"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{
               height: { duration: 0.4, ease: EASE_EXPO },
-              opacity: { duration: 0.3 },
+              opacity: { duration: 0.3, delay: 0.1 },
             }}
             style={{ overflow: "hidden" }}
           >
-            <div
-              style={{
-                paddingBottom: "32px",
-                paddingRight: "72px",
-              }}
-            >
-              <p
-                style={{
-                  fontFamily: "var(--font-body)",
-                  fontSize: "16px",
-                  lineHeight: 1.75,
-                  color: "#3D3D3D",
-                  margin: 0,
-                }}
-              >
+            <div style={{ padding: "0 56px 28px 24px" }}>
+              <p style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "15px",
+                color: "#3D3D3D",
+                lineHeight: 1.7,
+                margin: 0,
+              }}>
                 {item.answer}
               </p>
             </div>
@@ -207,167 +240,256 @@ function FAQItemComponent({
 
 export default function SectionFAQ() {
   const reduced = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 900px)");
 
   return (
     <section
       id="faq"
       style={{
         position: "relative",
-        paddingTop: "clamp(96px, 12vw, 160px)",
-        paddingBottom: "clamp(96px, 12vw, 160px)",
+        overflow: "hidden",
+        paddingTop: "clamp(72px, 9vw, 112px)",
+        paddingBottom: "clamp(72px, 9vw, 112px)",
+        background: "#FAF6EE",
       }}
     >
-      <div
+      <style>{`
+        @keyframes faqBlob1 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(20px, -15px) scale(1.05); }
+        }
+        @keyframes faqBlob2 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(-20px, 15px) scale(0.95); }
+        }
+      `}</style>
+
+      {/* Glow or haut gauche */}
+      <div style={{
+        position: "absolute",
+        top: "10%",
+        left: "-5%",
+        width: "400px",
+        height: "400px",
+        borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(201, 169, 110, 0.12) 0%, transparent 65%)",
+        filter: "blur(90px)",
+        zIndex: 0,
+        pointerEvents: "none",
+        animation: reduced ? "none" : "faqBlob1 28s ease-in-out infinite",
+      }} />
+
+      {/* Glow bleu pétrole bas droite */}
+      <div style={{
+        position: "absolute",
+        bottom: "20%",
+        right: "-5%",
+        width: "440px",
+        height: "440px",
+        borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(44, 68, 87, 0.1) 0%, transparent 65%)",
+        filter: "blur(90px)",
+        zIndex: 0,
+        pointerEvents: "none",
+        animation: reduced ? "none" : "faqBlob2 32s ease-in-out infinite",
+      }} />
+
+      {/* Arc dashed concentrique haut droite */}
+      <svg
+        viewBox="0 0 300 300"
         style={{
-          maxWidth: "900px",
-          margin: "0 auto",
-          padding: "0 clamp(20px, 5vw, 32px)",
+          position: "absolute",
+          top: "6%",
+          right: "3%",
+          width: "220px",
+          height: "220px",
+          opacity: 0.3,
+          zIndex: 0,
+          pointerEvents: "none",
         }}
       >
+        <circle cx="150" cy="150" r="130" stroke="#2C4457" strokeWidth="0.5" fill="none" strokeDasharray="2 8" />
+        <circle cx="150" cy="150" r="100" stroke="#C9A96E" strokeWidth="0.6" fill="none" />
+        <circle cx="150" cy="150" r="70" stroke="#D4A5A5" strokeWidth="0.5" fill="none" strokeDasharray="4 4" />
+      </svg>
+
+      {/* Layout asymétrique */}
+      <div style={{
+        position: "relative",
+        zIndex: 2,
+        maxWidth: "1300px",
+        margin: "0 auto",
+        padding: "0 clamp(20px, 5vw, 32px)",
+        display: "grid",
+        gridTemplateColumns: isDesktop ? "0.9fr 1.3fr" : "1fr",
+        gap: isDesktop ? "80px" : "48px",
+        alignItems: "start",
+      }}>
+
+        {/* Colonne gauche : header éditorial sticky */}
         <motion.div
-          initial={reduced ? false : { opacity: 0, y: 20 }}
+          initial={reduced ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: EASE_EXPO }}
+          transition={{ duration: 0.7, ease: EASE_EXPO }}
           style={{
-            textAlign: "center",
-            marginBottom: "clamp(56px, 8vw, 80px)",
+            position: isDesktop ? "sticky" : "relative",
+            top: isDesktop ? "100px" : undefined,
+            alignSelf: "start",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "8px",
-              marginBottom: "24px",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "12px",
-                textTransform: "uppercase",
-                letterSpacing: "0.12em",
-                color: "#666666",
-              }}
-            >
-              Questions fréquentes
-            </span>
-            <div
-              style={{ width: "32px", height: "1px", background: "#E8E6E1" }}
-            />
-          </div>
-
-          <h2
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(32px, 5vw, 52px)",
-              fontWeight: 400,
-              lineHeight: 1.15,
-              letterSpacing: "-0.02em",
-              color: "#0A0A0A",
-              maxWidth: "700px",
-              margin: "0 auto",
-            }}
-          >
-            {"Les questions que vous vous posez, les "}
-            <span style={{ fontStyle: "italic" }}>{"réponses honnêtes"}</span>
-            {"."}
-          </h2>
-
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "16px",
-              color: "#666666",
-              lineHeight: 1.6,
-              marginTop: "16px",
-            }}
-          >
-            {"Si votre question n\u2019est pas listée, une réponse par email en moins de 24h."}
-          </p>
-        </motion.div>
-
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            borderTop: "1px solid #E8E6E1",
-          }}
-        >
-          {FAQ_ITEMS.map((item, index) => (
-            <FAQItemComponent
-              key={item.id}
-              item={item}
-              index={index}
-              reduced={reduced}
-            />
-          ))}
-        </div>
-
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6, ease: EASE_EXPO }}
-          style={{
-            marginTop: "80px",
-            textAlign: "center",
-            padding: "40px",
-            background: "rgba(212, 165, 165, 0.04)",
-            border: "1px dashed rgba(212, 165, 165, 0.3)",
-            borderRadius: "12px",
-          }}
-        >
-          <span
-            style={{
+          {/* Label */}
+          <div style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "12px",
+            marginBottom: "28px",
+          }}>
+            <span style={{ width: "24px", height: "1px", background: "linear-gradient(90deg, transparent, #C9A96E)" }} />
+            <span style={{
               fontFamily: "var(--font-mono)",
               fontSize: "11px",
               textTransform: "uppercase",
-              letterSpacing: "0.12em",
-              color: "#D4A5A5",
-              display: "block",
-              marginBottom: "16px",
-            }}
-          >
-            Une autre question
-          </span>
-          <p
-            style={{
-              fontFamily: "var(--font-display)",
-              fontStyle: "italic",
-              fontSize: "clamp(22px, 2.5vw, 28px)",
-              color: "#0A0A0A",
-              lineHeight: 1.3,
-              margin: "0 0 24px 0",
-            }}
-          >
-            {"Votre question n\u2019est pas ici ?"}
-          </p>
-          <Link
-            href="/contact"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "10px",
-              padding: "14px 28px",
-              background: "#0A0A0A",
-              color: "#FFFFFF",
-              borderRadius: "8px",
-              fontFamily: "var(--font-body)",
-              fontSize: "15px",
+              letterSpacing: "0.16em",
+              color: "#2C4457",
               fontWeight: 500,
-              textDecoration: "none",
-              transition: "opacity 300ms ease-out",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
-            onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-          >
-            <span>Poser votre question</span>
-            <ArrowRight size={16} />
-          </Link>
+            }}>
+              Questions fréquentes
+            </span>
+          </div>
+
+          {/* Titre */}
+          <h2 style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(28px, 4.2vw, 44px)",
+            fontWeight: 400,
+            color: "#0A0A0A",
+            letterSpacing: "-0.02em",
+            lineHeight: 1.15,
+            margin: "0 0 24px 0",
+          }}>
+            {"Les questions que vous vous posez, les "}
+            <span style={{
+              fontStyle: "italic",
+              color: "#2C4457",
+              position: "relative",
+              display: "inline-block",
+            }}>
+              réponses honnêtes
+              <svg
+                style={{ position: "absolute", bottom: "-5px", left: 0, width: "100%", height: "6px" }}
+                viewBox="0 0 200 6"
+                preserveAspectRatio="none"
+              >
+                <path d="M 2 3 Q 25 1 50 3 T 100 3 T 150 3 T 198 3" stroke="#C9A96E" strokeWidth="1.5" fill="none" />
+              </svg>
+            </span>
+            {"."}
+          </h2>
+
+          {/* Sous-titre */}
+          <p style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "15px",
+            color: "#3D3D3D",
+            lineHeight: 1.65,
+            margin: "0 0 28px 0",
+          }}>
+            {"Si votre question n'est pas listée, une réponse par email en moins de "}
+            <span style={{ fontStyle: "italic", color: "#2C4457", fontWeight: 500 }}>24 heures</span>
+            {"."}
+          </p>
+
+          {/* Encart contact */}
+          <div style={{
+            position: "relative",
+            padding: "24px",
+            background: "linear-gradient(135deg, #FFFFFF 0%, rgba(201, 169, 110, 0.08) 100%)",
+            border: "1px solid rgba(201, 169, 110, 0.25)",
+            borderRadius: "16px",
+            overflow: "hidden",
+          }}>
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "20px",
+                bottom: "20px",
+                left: "12px",
+                width: "2px",
+                background: "linear-gradient(180deg, #C9A96E 0%, #D4A5A5 100%)",
+                borderRadius: "1px",
+              }}
+            />
+
+            <div style={{ paddingLeft: "14px" }}>
+              <span style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "10px",
+                textTransform: "uppercase",
+                letterSpacing: "0.14em",
+                color: "#C9A96E",
+                fontWeight: 600,
+                display: "block",
+                marginBottom: "8px",
+              }}>
+                Une autre question
+              </span>
+
+              <p style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "20px",
+                fontStyle: "italic",
+                color: "#2C4457",
+                lineHeight: 1.3,
+                margin: "0 0 16px 0",
+              }}>
+                {"Votre question n'est pas ici ?"}
+              </p>
+
+              <Link
+                href="/contact"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  fontFamily: "var(--font-body)",
+                  fontSize: "13px",
+                  fontWeight: 500,
+                  color: "#2C4457",
+                  textDecoration: "none",
+                  borderBottom: "1px solid #2C4457",
+                  paddingBottom: "2px",
+                  transition: "color 300ms ease-out, border-color 300ms ease-out",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = "#C9A96E";
+                  e.currentTarget.style.borderColor = "#C9A96E";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = "#2C4457";
+                  e.currentTarget.style.borderColor = "#2C4457";
+                }}
+              >
+                Poser votre question
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
         </motion.div>
+
+        {/* Colonne droite : accordéon */}
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          {QUESTIONS.map((q, index) => (
+            <QuestionItem
+              key={q.number}
+              item={q}
+              index={index}
+              reduced={reduced}
+              isLast={index === QUESTIONS.length - 1}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
