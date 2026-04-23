@@ -6,6 +6,9 @@
       "Bash(del \"C:\\\\STORAGE\\\\AXIOME STUDIO\\\\Axiome_site\\\\axiome\\\\components\\\\ui\\\\ThemeToggle.tsx\")",
       "Read(//c/STORAGE/AXIOME STUDIO/**)",
       "Bash(npx tsc *)"
+    ],
+    "additionalDirectories": [
+      "c:\\STORAGE\\AXIOME STUDIO\\Axiome_site\\axiome\\app\\offres"
     ]
   }
 }

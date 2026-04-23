@@ -13,6 +13,7 @@ function buildEmailHtml(data: {
   activite: string;
   besoin: string;
   offre: string;
+  budget: string;
   date: string;
 }): string {
   const rows = [
@@ -21,6 +22,7 @@ function buildEmailHtml(data: {
     ["Email", data.email],
     ["Activité", data.activite || "-"],
     ["Offre souhaitée", data.offre || "-"],
+    ["Budget envisagé", data.budget || "-"],
     ["Date", data.date],
   ];
 
@@ -64,7 +66,7 @@ function buildEmailHtml(data: {
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const { prenom, nom, email, activite, besoin, offre } = body as Record<string, string>;
+  const { prenom, nom, email, activite, besoin, offre, budget } = body as Record<string, string>;
 
   if (!prenom?.trim()) {
     return NextResponse.json({ error: "Le prénom est requis." }, { status: 400 });
@@ -79,7 +81,7 @@ export async function POST(req: NextRequest) {
   const date = new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
 
   const { error: dbError } = await supabase.from("leads").insert([
-    { prenom, nom, email, activite, besoin, offre, statut: "nouveau" },
+    { prenom, nom, email, activite, besoin, offre, budget, statut: "nouveau" },
   ]);
 
   if (dbError) {
@@ -90,7 +92,7 @@ export async function POST(req: NextRequest) {
     from: "Formulaire Axiome <contact@axiome-studio.fr>",
     to: process.env.CONTACT_EMAIL!,
     subject: `Nouvelle demande - ${prenom} ${nom} (${offre || "offre non précisée"})`,
-    html: buildEmailHtml({ prenom, nom, email, activite, besoin, offre, date }),
+    html: buildEmailHtml({ prenom, nom, email, activite, besoin, offre, budget, date }),
   });
 
   if (emailError) {
