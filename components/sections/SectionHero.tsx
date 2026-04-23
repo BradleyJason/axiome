@@ -188,19 +188,6 @@ export default function SectionHero() {
         <circle cx="10" cy="100" r="3" fill="#C9A96E" />
       </svg>
 
-      {/* Micro-particules dorées flottantes */}
-      {isDesktop && !prefersReducedMotion && [
-        { delay: 0,   top: "25%", left: "48%", size: 3 },
-        { delay: 1.2, top: "35%", left: "52%", size: 2 },
-        { delay: 2,   top: "45%", left: "50%", size: 4 },
-        { delay: 0.8, top: "55%", left: "54%", size: 3 },
-        { delay: 3,   top: "30%", left: "56%", size: 2 },
-        { delay: 1.5, top: "60%", left: "49%", size: 3 },
-        { delay: 2.5, top: "70%", left: "53%", size: 2 },
-        { delay: 0.5, top: "40%", left: "58%", size: 3 },
-      ].map((p, i) => (
-        <FloatingParticle key={i} delay={p.delay} top={p.top} left={p.left} size={p.size} />
-      ))}
 
       <div
         style={{
@@ -294,7 +281,7 @@ export default function SectionHero() {
               <span style={{ display: "block" }}>Un site qui vous ressemble,</span>
               <span style={{ display: "block" }}>
                 {"livré en "}
-                <span style={{ fontStyle: "italic", color: "#2C4457" }}>3 semaines</span>
+                <span style={{ fontStyle: "italic", color: "#2C4457" }}>1 à 3 semaines</span>
                 {","}
               </span>
               <span style={{ display: "block" }}>
@@ -388,7 +375,7 @@ export default function SectionHero() {
                   100%
                 </span>
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.12em", color: "#666666" }}>
-                  Sur-mesure
+                  Unique
                 </span>
                 <div style={{ display: "flex", gap: "4px", marginTop: "8px" }}>
                   {[1, 2, 3, 4, 5].map((i) => (
@@ -623,7 +610,7 @@ export default function SectionHero() {
                   Jason Bradley
                 </p>
                 <p style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "#666666", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 14px 0" }}>
-                  Fondateur, Axiome
+                  Fondateur · Axiome
                 </p>
                 <div style={{ width: "30px", height: "1px", background: "#2C4457" }} />
                 <p style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "14px", color: "#2C4457", lineHeight: 1.4, margin: "12px 0 0 0" }}>
@@ -775,7 +762,7 @@ export default function SectionHero() {
             color: "rgba(102, 102, 102, 0.7)",
             marginTop: "2px",
           }}>
-            08 sections
+            Découvrir Axiome
           </span>
         </div>
       </motion.div>
@@ -783,40 +770,6 @@ export default function SectionHero() {
   );
 }
 
-interface FloatingParticleProps {
-  delay: number;
-  top: string;
-  left: string;
-  size?: number;
-}
-
-function FloatingParticle({ delay, top, left, size = 3 }: FloatingParticleProps) {
-  return (
-    <motion.span
-      aria-hidden="true"
-      initial={{ opacity: 0, scale: 0 }}
-      animate={{
-        opacity: [0, 0.8, 0.4, 0.8, 0],
-        y: [-10, -30, -20, -35, -15],
-        x: [0, 5, -3, 2, 0],
-        scale: [0, 1, 0.8, 1, 0.5],
-      }}
-      transition={{ duration: 8 + delay, repeat: Infinity, delay, ease: "easeInOut" }}
-      style={{
-        position: "absolute",
-        top,
-        left,
-        width: `${size}px`,
-        height: `${size}px`,
-        borderRadius: "50%",
-        background: "#C9A96E",
-        boxShadow: "0 0 12px rgba(201, 169, 110, 0.5)",
-        pointerEvents: "none",
-        zIndex: 3,
-      }}
-    />
-  );
-}
 
 function HeroCTAPrimary() {
   const [hovered, setHovered] = useState(false);
@@ -861,7 +814,7 @@ function HeroCTASecondary() {
   const [hovered, setHovered] = useState(false);
   return (
     <Link
-      href="#contact"
+      href="/contact"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{

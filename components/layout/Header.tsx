@@ -13,8 +13,8 @@ interface NavLinkData {
 }
 
 const NAV_LINKS: NavLinkData[] = [
+  { label: "Accueil",     href: "/",            accentColor: "#2C4457" },
   { label: "Offres",      href: "/offres",      accentColor: "#2C4457" },
-  { label: "Tarifs",      href: "/tarifs",      accentColor: "#2C4457" },
   { label: "Maintenance", href: "/maintenance", accentColor: "#2C4457" },
   { label: "Contact",     href: "/contact",     accentColor: "#2C4457" },
 ];

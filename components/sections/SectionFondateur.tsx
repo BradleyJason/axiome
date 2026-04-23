@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import RevealH2 from "@/components/ui/RevealH2";
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -18,7 +19,7 @@ const VALEURS = [
   },
   {
     number: "02",
-    title: "Transparence",
+    title: "Clarté",
     description: "Prix publics, délais tenus, périmètre clair. Vous savez toujours où nous en sommes.",
     accentColor: "#2C4457",
   },
@@ -457,11 +458,7 @@ export default function SectionFondateur() {
 
         {/* Colonne droite : contenu */}
         <div>
-          <motion.h2
-            initial={reduced ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: EASE_EXPO }}
+          <RevealH2
             style={{
               fontFamily: "var(--font-display)",
               fontSize: "clamp(28px, 4.2vw, 44px)",
@@ -489,7 +486,7 @@ export default function SectionFondateur() {
               </svg>
             </span>
             {" ne devrait pas être réservé aux grandes structures."}
-          </motion.h2>
+          </RevealH2>
 
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -505,7 +502,7 @@ export default function SectionFondateur() {
               lineHeight: 1.7,
               margin: 0,
             }}>
-              Ingénieur Data et IA en fin de cycle, j'ai accompagné plusieurs projets à grande échelle avant de vouloir revenir à ce qui me passionne vraiment : la conception de sites web exigeants, pour des clients exigeants.
+              Ingénieur Data et IA de formation, j'ai accompagné plusieurs projets à grande échelle avant de revenir à ce qui me passionne vraiment : la conception de sites web exigeants, pour des clients exigeants.
             </p>
             <p style={{
               fontFamily: "var(--font-body)",

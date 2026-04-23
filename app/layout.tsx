@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: "Axiome Web Studio | Sites web premium pour professionnels exigeants",
     template: "%s | Axiome Web Studio",
   },
-  description: "Studio de création web premium. Un site qui vous ressemble, livré en 3 semaines et sans vous ruiner. Pour professionnels libéraux, TPE et marques ambitieuses. À partir de 990 euros HT.",
+  description: "Studio de création web premium. Un site qui vous ressemble, livré en 1 à 3 semaines et sans vous ruiner. Pour professionnels libéraux, TPE et marques ambitieuses. À partir de 990 euros HT.",
   keywords: [
     "studio web premium",
     "création site internet",

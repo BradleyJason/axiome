@@ -13,7 +13,7 @@ function FinalCTA() {
 
   return (
     <Link
-      href="/#contact"
+      href="/contact"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -451,7 +451,7 @@ export default function Footer() {
             margin: "0 0 24px 0",
             maxWidth: "280px",
           }}>
-            Studio web solo spécialisé dans les sites premium sur-mesure. Paris et partout en France à distance.
+            Studio web solo spécialisé dans les sites web exigeants. Paris et partout en France à distance.
           </p>
 
           <div style={{ display: "flex", gap: "10px" }}>
@@ -481,9 +481,9 @@ export default function Footer() {
           reduced={reduced}
           links={[
             { label: "Accueil", href: "/" },
-            { label: "Offres", href: "/#offres" },
-            { label: "Tarifs", href: "/#tarifs" },
-            { label: "Contact", href: "/#contact" },
+            { label: "Offres", href: "/offres" },
+            { label: "Tarifs", href: "/tarifs" },
+            { label: "Contact", href: "/contact" },
           ]}
         />
 
@@ -495,7 +495,7 @@ export default function Footer() {
             { label: "Pack Flash", href: "/offres/flash" },
             { label: "Pack Vitrine", href: "/offres/vitrine" },
             { label: "Pack IA Tech", href: "/offres/ia-tech" },
-            { label: "Maintenance", href: "/#maintenance" },
+            { label: "Maintenance", href: "/maintenance" },
           ]}
         />
 

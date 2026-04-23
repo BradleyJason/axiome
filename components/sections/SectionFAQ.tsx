@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { Plus, ArrowRight } from "lucide-react";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import RevealH2 from "@/components/ui/RevealH2";
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -100,7 +101,7 @@ function QuestionItem({
       transition={{ duration: 0.5, ease: EASE_EXPO, delay: index * 0.06 }}
       style={{
         position: "relative",
-        borderBottom: "1px solid rgba(44, 68, 87, 0.12)",
+        borderBottom: isLast ? "none" : "1px solid rgba(44, 68, 87, 0.12)",
         borderTop: index === 0 ? "1px solid rgba(44, 68, 87, 0.12)" : "none",
       }}
     >
@@ -359,7 +360,7 @@ export default function SectionFAQ() {
           </div>
 
           {/* Titre */}
-          <h2 style={{
+          <RevealH2 style={{
             fontFamily: "var(--font-display)",
             fontSize: "clamp(28px, 4.2vw, 44px)",
             fontWeight: 400,
@@ -385,7 +386,7 @@ export default function SectionFAQ() {
               </svg>
             </span>
             {"."}
-          </h2>
+          </RevealH2>
 
           {/* Sous-titre */}
           <p style={{

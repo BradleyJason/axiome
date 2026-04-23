@@ -7,6 +7,7 @@ import { ArrowRight, Check, Clock, Sparkles, Zap, LayoutTemplate, Cpu } from "lu
 import type { LucideIcon } from "lucide-react";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import RevealH2 from "@/components/ui/RevealH2";
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -40,12 +41,12 @@ const PACKS = [
     highlight: true,
     badgeLabel: "Le plus populaire" as string | undefined,
     features: [
-      "Jusqu'à 6 pages sur-mesure",
+      "Jusqu'à 6 pages avec direction artistique",
       "Direction artistique personnalisée",
       "SEO complet, Google Business Profile",
     ],
-    accentColor: "#D4A5A5",
-    accentSoft: "rgba(212, 165, 165, 0.1)",
+    accentColor: "#C9A96E",
+    accentSoft: "rgba(201, 169, 110, 0.08)",
     detailHref: "/offres/vitrine",
     contactHref: "/contact?pack=vitrine",
   },
@@ -114,15 +115,15 @@ function PackCard({ pack, index, reduced, isDesktop }: {
             alignItems: "center",
             gap: "6px",
             padding: "6px 16px",
-            background: "linear-gradient(135deg, #D4A5A5, #B08080)",
-            color: "#FFFFFF",
+            background: "linear-gradient(135deg, #C9A96E, #E8D7B0)",
+            color: "#2C4457",
             borderRadius: "99px",
             fontFamily: "var(--font-body)",
             fontSize: "11px",
             fontWeight: 500,
             textTransform: "uppercase",
             letterSpacing: "0.1em",
-            boxShadow: "0 4px 12px rgba(212, 165, 165, 0.4)",
+            boxShadow: "0 4px 12px rgba(201, 169, 110, 0.4)",
             zIndex: 3,
             whiteSpace: "nowrap",
             pointerEvents: "none",
@@ -248,7 +249,7 @@ function PackCard({ pack, index, reduced, isDesktop }: {
               display: "block",
               marginBottom: "8px",
             }}>
-              A partir de
+              À partir de
             </span>
 
             <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
@@ -320,10 +321,10 @@ function PackCard({ pack, index, reduced, isDesktop }: {
               padding: "14px 20px",
               background: hovered
                 ? (pack.highlight
-                  ? `linear-gradient(135deg, ${pack.accentColor} 0%, #B08080 50%, ${pack.accentColor} 100%)`
+                  ? `linear-gradient(135deg, ${pack.accentColor} 0%, #E8D7B0 50%, ${pack.accentColor} 100%)`
                   : "linear-gradient(135deg, #2C4457 0%, #425D72 50%, #2C4457 100%)")
                 : (pack.highlight
-                  ? `linear-gradient(135deg, ${pack.accentColor}, #B08080)`
+                  ? `linear-gradient(135deg, ${pack.accentColor}, #A88A52)`
                   : "linear-gradient(135deg, #0A0A0A 0%, #2C4457 100%)"),
               color: "#FFFFFF",
               borderRadius: "10px",
@@ -508,11 +509,8 @@ export default function SectionServices() {
           <span style={{ width: "24px", height: "1px", background: "linear-gradient(90deg, #C9A96E, transparent)" }} />
         </motion.div>
 
-        <motion.h2
-          initial={reduced ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: EASE_EXPO, delay: 0.1 }}
+        <RevealH2
+          delay={0.1}
           style={{
             fontFamily: "var(--font-display)",
             fontSize: "clamp(32px, 5vw, 56px)",
@@ -523,7 +521,8 @@ export default function SectionServices() {
             margin: 0,
           }}
         >
-          Trois packs,{" "}
+          {"Trois packs,"}
+          {" "}
           <span style={{ fontStyle: "italic", color: "#2C4457", position: "relative", display: "inline-block" }}>
             zéro surprise
             <svg
@@ -533,8 +532,9 @@ export default function SectionServices() {
             >
               <path d="M 2 5 Q 25 2 50 5 T 100 5 T 150 5 T 198 5" stroke="#C9A96E" strokeWidth="2" fill="none" />
             </svg>
-          </span>.
-        </motion.h2>
+          </span>
+          {"."}
+        </RevealH2>
 
         <motion.p
           initial={reduced ? false : { opacity: 0, y: 10 }}

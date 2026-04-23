@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Clock, ClipboardList, Palette, Users, Code2, Rocket } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import RevealH2 from "@/components/ui/RevealH2";
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -401,11 +402,8 @@ export default function SectionProcessus() {
           <span style={{ width: "24px", height: "1px", background: "linear-gradient(90deg, #C9A96E, transparent)" }} />
         </motion.div>
 
-        <motion.h2
-          initial={reduced ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: EASE_EXPO, delay: 0.1 }}
+        <RevealH2
+          delay={0.1}
           style={{
             fontFamily: "var(--font-display)",
             fontSize: "clamp(32px, 5vw, 52px)",
@@ -423,7 +421,7 @@ export default function SectionProcessus() {
             position: "relative",
             display: "inline-block",
           }}>
-            transparence
+            clarté
             <svg
               style={{ position: "absolute", bottom: "-6px", left: 0, width: "100%", height: "8px" }}
               viewBox="0 0 200 10"
@@ -433,7 +431,7 @@ export default function SectionProcessus() {
             </svg>
           </span>
           {"."}
-        </motion.h2>
+        </RevealH2>
 
         <motion.p
           initial={reduced ? false : { opacity: 0, y: 10 }}

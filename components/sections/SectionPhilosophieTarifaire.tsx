@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import RevealH2 from "@/components/ui/RevealH2";
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -11,7 +12,7 @@ const PRINCIPES = [
     number: "01",
     title: "Transparence",
     tagline: "Prix affichés, pas de simulateur caché.",
-    description: "Chaque pack a son tarif public sur le site. Vous savez avant l'appel combien coûte un site Axiome. Pas de jeu de séduction commerciale pour vous faire monter en gamme.",
+    description: "Chaque pack a son tarif public sur le site. Vous savez avant l'appel combien coûte un site Axiome. Pas de relance, pas d'upsell, pas de devis gonflé après coup.",
     accentColor: "#C9A96E",
     accentSoft: "rgba(201, 169, 110, 0.1)",
   },
@@ -27,7 +28,7 @@ const PRINCIPES = [
     number: "03",
     title: "Respect",
     tagline: "Votre temps vaut plus qu'une mise en scène commerciale.",
-    description: "Je réponds en moins de 24h, je respecte les délais annoncés, et je ne vous facture jamais un appel de découverte. Votre temps et le mien se valent.",
+    description: "Je réponds en moins de 24h, je respecte les délais annoncés, et je ne vous facture jamais un appel de découverte. Le temps est la ressource la plus précieuse des deux côtés.",
     accentColor: "#D4A5A5",
     accentSoft: "rgba(212, 165, 165, 0.1)",
   },
@@ -303,7 +304,7 @@ export default function SectionPhilosophieTarifaire() {
               borderRadius: "2px",
             }}
           />
-          <h2 style={{
+          <RevealH2 style={{
             fontFamily: "var(--font-display)",
             fontSize: "clamp(32px, 5vw, 56px)",
             fontWeight: 400,
@@ -329,7 +330,7 @@ export default function SectionPhilosophieTarifaire() {
               </svg>
             </span>
             {", pas à l'obscurité."}
-          </h2>
+          </RevealH2>
         </motion.div>
 
         {/* Colonne droite : paragraphe + citation + signature */}

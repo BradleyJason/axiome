@@ -3,7 +3,7 @@
 import { useReducedMotion } from "framer-motion";
 
 const WORDS = [
-  "SUR-MESURE",
+  "DISTINCT",
   "PARIS",
   "TRANSPARENT",
   "PREMIUM",
